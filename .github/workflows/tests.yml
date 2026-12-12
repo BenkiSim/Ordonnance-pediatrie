@@ -1,0 +1,21 @@
+name: Tests
+
+# Tests du module sur chaque push, toutes branches confondues, et sur chaque pull request.
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier que data/medicaments.json correspond à scripts/generer-donnees.py
+        run: |
+          python3 scripts/generer-donnees.py
+          git diff --exit-code -- data/medicaments.json
+      - name: Tester le module
+        run: node tests/run-tests.mjs

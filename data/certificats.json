@@ -1,0 +1,185 @@
+{
+ "certificats": [
+  {
+   "id": "sport",
+   "nom": "Absence de contre-indication au sport",
+   "aide": "Pour un mineur, le questionnaire de santé remplace en général le certificat pour la licence et les compétitions (code du sport, depuis 2021) ; certificat utile si une réponse au questionnaire est positive ou si la fédération l'exige.",
+   "champs": [
+    {
+     "cle": "activite",
+     "libelle": "Pratique",
+     "type": "choix",
+     "defaut": "du sport",
+     "options": [
+      "du sport",
+      "du sport en compétition",
+      "de la discipline suivante : [à préciser]",
+      "de la discipline suivante en compétition : [à préciser]"
+     ]
+    }
+   ],
+   "texte": "Je soussigné(e), docteur [nom du médecin], certifie avoir examiné ce jour [nom et prénom de l'enfant], né(e) le [date de naissance], et n'avoir constaté aucun signe clinique apparent contre-indiquant la pratique {activite}.\n\nFait le {date}, pour servir et valoir ce que de droit."
+  },
+  {
+   "id": "eps",
+   "nom": "Inaptitude à l'EPS",
+   "aide": "Modèle du décret n° 88-977 du 11 octobre 1988. En cas d'inaptitude partielle, préciser les activités, mouvements ou efforts à éviter.",
+   "champs": [
+    {
+     "cle": "type",
+     "libelle": "Inaptitude",
+     "type": "choix",
+     "options": [
+      "totale",
+      "partielle"
+     ],
+     "defaut": "totale"
+    },
+    {
+     "cle": "debut",
+     "libelle": "Du",
+     "type": "date",
+     "defaut": "aujourd'hui"
+    },
+    {
+     "cle": "jours",
+     "libelle": "Durée",
+     "type": "jours",
+     "options": [
+      7,
+      15,
+      30,
+      60,
+      90
+     ]
+    },
+    {
+     "cle": "precisions",
+     "libelle": "Précisions (inaptitude partielle)",
+     "type": "texte",
+     "defaut": "sans objet"
+    }
+   ],
+   "texte": "Je soussigné(e), docteur [nom du médecin], certifie avoir, en application du décret n° 88-977 du 11 octobre 1988, examiné ce jour l'élève [nom et prénom de l'enfant], né(e) le [date de naissance], et constaté que son état de santé entraîne une inaptitude {type} à la pratique de l'éducation physique et sportive pour une durée de {jours}, du {debut} au {fin} inclus.\nActivités, mouvements ou efforts à éviter en cas d'inaptitude partielle : {precisions}.\n\nFait le {date}, pour servir et valoir ce que de droit."
+  },
+  {
+   "id": "parent",
+   "nom": "Enfant malade, présence d'un parent",
+   "aide": "Congé pour enfant malade (code du travail, art. L. 1225-61) : 3 jours par an, 5 jours si l'enfant a moins de 1 an ou si le parent assume la charge d'au moins 3 enfants de moins de 16 ans ; la convention collective peut prévoir mieux.",
+   "champs": [
+    {
+     "cle": "debut",
+     "libelle": "À partir du",
+     "type": "date",
+     "defaut": "aujourd'hui"
+    },
+    {
+     "cle": "jours",
+     "libelle": "Durée",
+     "type": "jours",
+     "options": [
+      1,
+      2,
+      3,
+      5
+     ]
+    }
+   ],
+   "texte": "Je soussigné(e), docteur [nom du médecin], certifie que l'état de santé de l'enfant [nom et prénom de l'enfant], né(e) le [date de naissance], nécessite la présence d'un parent à ses côtés pendant {jours}, du {debut} au {fin} inclus.\n\nFait le {date}, pour servir et valoir ce que de droit."
+  },
+  {
+   "id": "retour",
+   "nom": "Retour en collectivité (non-contagion)",
+   "aide": "La plupart des maladies courantes ne justifient ni éviction ni certificat de retour (guide du Haut Conseil de la santé publique) ; certificat parfois demandé par la structure.",
+   "champs": [
+    {
+     "cle": "collectivite",
+     "libelle": "Collectivité",
+     "type": "choix",
+     "options": [
+      "crèche",
+      "école",
+      "collège",
+      "lycée",
+      "assistante maternelle",
+      "centre de loisirs"
+     ],
+     "defaut": "école"
+    },
+    {
+     "cle": "debut",
+     "libelle": "À partir du",
+     "type": "date",
+     "defaut": "aujourd'hui"
+    }
+   ],
+   "texte": "Je soussigné(e), docteur [nom du médecin], certifie avoir examiné ce jour [nom et prénom de l'enfant], né(e) le [date de naissance]. Son état de santé ne contre-indique pas le retour en collectivité ({collectivite}) à partir du {debut}.\n\nFait le {date}, pour servir et valoir ce que de droit."
+  },
+  {
+   "id": "eviction",
+   "nom": "Éviction de collectivité",
+   "aide": "Liste des maladies imposant une éviction et durées : guide du Haut Conseil de la santé publique sur les maladies infectieuses en collectivité, à vérifier pour chaque maladie.",
+   "champs": [
+    {
+     "cle": "collectivite",
+     "libelle": "Collectivité",
+     "type": "choix",
+     "options": [
+      "crèche",
+      "école",
+      "collège",
+      "lycée",
+      "assistante maternelle",
+      "centre de loisirs"
+     ],
+     "defaut": "école"
+    },
+    {
+     "cle": "debut",
+     "libelle": "À partir du",
+     "type": "date",
+     "defaut": "aujourd'hui"
+    },
+    {
+     "cle": "jours",
+     "libelle": "Durée",
+     "type": "jours",
+     "options": [
+      1,
+      2,
+      3,
+      5,
+      7
+     ]
+    }
+   ],
+   "texte": "Je soussigné(e), docteur [nom du médecin], certifie avoir examiné ce jour [nom et prénom de l'enfant], né(e) le [date de naissance], dont l'état de santé nécessite une éviction de collectivité ({collectivite}) pendant {jours}, du {debut} au {fin} inclus.\n\nFait le {date}, pour servir et valoir ce que de droit."
+  },
+  {
+   "id": "absence",
+   "nom": "Absence scolaire",
+   "aide": "Depuis 2009, un certificat médical n'est plus exigé pour justifier une absence scolaire, sauf maladie contagieuse (code de l'éducation, art. D. 131-8).",
+   "champs": [
+    {
+     "cle": "debut",
+     "libelle": "Du",
+     "type": "date",
+     "defaut": "aujourd'hui"
+    },
+    {
+     "cle": "jours",
+     "libelle": "Durée",
+     "type": "jours",
+     "options": [
+      1,
+      2,
+      3,
+      5,
+      7
+     ]
+    }
+   ],
+   "texte": "Je soussigné(e), docteur [nom du médecin], certifie que l'état de santé de [nom et prénom de l'enfant], né(e) le [date de naissance], ne lui permet pas de fréquenter l'établissement scolaire pendant {jours}, du {debut} au {fin} inclus.\n\nFait le {date}, pour servir et valoir ce que de droit."
+  }
+ ]
+}

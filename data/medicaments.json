@@ -1,0 +1,2567 @@
+{
+ "misAJour": "2026-12-12",
+ "avertissement": "Version de démonstration : toutes les lignes sont à valider par un pédiatre avant usage clinique. Doses, durées et remboursements à vérifier.",
+ "pathologies": [
+  {
+   "nom": "Angine",
+   "synonymes": [
+    "scarlatine",
+    "pharyngite",
+    "streptocoque"
+   ]
+  },
+  {
+   "nom": "Otite moyenne aiguë purulente",
+   "synonymes": [
+    "OMA",
+    "otite"
+   ]
+  },
+  {
+   "nom": "Sinusite aiguë",
+   "synonymes": [
+    "sinusite maxillaire"
+   ]
+  },
+  {
+   "nom": "Rhinopharyngite",
+   "synonymes": [
+    "rhume"
+   ]
+  },
+  {
+   "nom": "Laryngite aiguë",
+   "synonymes": [
+    "laryngite sous-glottique",
+    "toux rauque"
+   ],
+   "conseilsDetailles": "- La laryngite donne une toux rauque, une voix cassée et parfois un bruit à l'inspiration, souvent la nuit.\n- Garder l'enfant au calme et le rassurer : l'agitation et les pleurs aggravent la gêne.\n- Donner le traitement prescrit pour la fièvre si besoin.\n- Appeler le 15 si la respiration devient bruyante au repos ou difficile, si l'enfant bave, ne peut plus avaler ou devient pâle ou bleu.\n- Les signes s'améliorent en général en 2 à 3 jours."
+  },
+  {
+   "nom": "Pneumonie",
+   "synonymes": [
+    "pneumopathie",
+    "infection pulmonaire"
+   ]
+  },
+  {
+   "nom": "Pneumonie atypique",
+   "synonymes": [
+    "mycoplasme",
+    "pneumopathie atypique"
+   ]
+  },
+  {
+   "nom": "Bronchiolite",
+   "synonymes": [],
+   "conseilsDetailles": "- La bronchiolite est une infection virale fréquente du nourrisson ; la toux peut durer 2 à 4 semaines.\n- Laver le nez au sérum physiologique avant chaque repas et avant le coucher.\n- Fractionner les repas : proposer de plus petites quantités plus souvent.\n- Coucher l'enfant sur le dos, dans une pièce aérée, non surchauffée et sans tabac.\n- Consulter si l'enfant boit moins de la moitié de ses biberons sur 3 repas consécutifs, respire vite, se creuse en respirant ou fait des pauses respiratoires.\n- Appeler le 15 si l'enfant devient pâle, bleu, très fatigué ou difficile à réveiller."
+  },
+  {
+   "nom": "Crise d'asthme",
+   "synonymes": [
+    "exacerbation d'asthme",
+    "asthme",
+    "bronchospasme"
+   ],
+   "conseilsDetailles": "- Ventoline avec la chambre d'inhalation : 1 bouffée par 2 kg de poids, au plus 10 bouffées par prise, 4 à 6 fois par jour.\n- Poursuivre la Ventoline encore 4 jours après la disparition de la gêne, puis selon les besoins.\n- Agiter le flacon avant chaque bouffée et laisser l'enfant respirer 5 à 10 fois dans la chambre après chaque bouffée.\n- Donner la cortisone le matin, pendant toute la durée prescrite.\n- Appeler le 15 si la gêne ne cède pas après la Ventoline, si l'enfant a du mal à parler ou si ses lèvres deviennent bleues.\n- Consulter le médecin traitant pour faire le point sur le traitement de fond."
+  },
+  {
+   "nom": "Pyélonéphrite aiguë",
+   "synonymes": [
+    "PNA",
+    "infection urinaire fébrile"
+   ]
+  },
+  {
+   "nom": "Cystite",
+   "synonymes": [
+    "infection urinaire basse"
+   ]
+  },
+  {
+   "nom": "Impétigo localisé",
+   "synonymes": [
+    "impétigo"
+   ]
+  },
+  {
+   "nom": "Impétigo étendu",
+   "synonymes": []
+  },
+  {
+   "nom": "Dermohypodermite",
+   "synonymes": [
+    "cellulite",
+    "érysipèle"
+   ]
+  },
+  {
+   "nom": "Morsure",
+   "synonymes": [
+    "morsure de chien",
+    "morsure de chat"
+   ]
+  },
+  {
+   "nom": "Érythème migrant",
+   "synonymes": [
+    "maladie de Lyme",
+    "Lyme",
+    "piqûre de tique"
+   ]
+  },
+  {
+   "nom": "Coqueluche",
+   "synonymes": []
+  },
+  {
+   "nom": "Gastro-entérite aiguë",
+   "synonymes": [
+    "GEA",
+    "diarrhée aiguë",
+    "vomissements"
+   ],
+   "conseilsDetailles": "- Le risque principal est la déshydratation, surtout chez le nourrisson.\n- Donner le soluté de réhydratation orale (SRO) par petites quantités (une cuillère ou une gorgée) toutes les 5 minutes en cas de vomissements, puis à volonté.\n- Ne pas remplacer le SRO par de l'eau seule, des sodas ou des jus de fruits.\n- Poursuivre l'allaitement maternel ; reprendre l'alimentation habituelle dès que les vomissements cessent.\n- Se laver les mains après chaque change ou passage aux toilettes.\n- Consulter en urgence si l'enfant refuse de boire, vomit tout, est somnolent, a les yeux creux, urine peu ou a du sang dans les selles."
+  },
+  {
+   "nom": "Constipation",
+   "synonymes": []
+  },
+  {
+   "nom": "Fièvre",
+   "synonymes": [
+    "hyperthermie"
+   ],
+   "conseilsDetailles": "- La fièvre est une réaction normale à une infection ; elle n'est pas dangereuse en elle-même.\n- Découvrir l'enfant, ne pas trop couvrir, garder la pièce à 19 ou 20 °C.\n- Lui proposer à boire souvent, par petites quantités.\n- Le traitement de la fièvre sert surtout au confort : inutile de réveiller l'enfant pour le donner.\n- Respecter au moins 6 heures entre deux prises de paracétamol et ne pas dépasser 4 prises par 24 heures.\n- Consulter rapidement si l'enfant a moins de 3 mois, si la fièvre dure plus de 48 à 72 heures, s'il est grognon, somnolent, très pâle, ou en cas de taches sur la peau qui ne s'effacent pas à la pression."
+  },
+  {
+   "nom": "Douleur aiguë",
+   "synonymes": [
+    "antalgie"
+   ]
+  },
+  {
+   "nom": "Urticaire aiguë",
+   "synonymes": [
+    "urticaire",
+    "allergie cutanée"
+   ]
+  },
+  {
+   "nom": "Varicelle",
+   "synonymes": [],
+   "conseilsDetailles": "- La varicelle est contagieuse jusqu'à ce que toutes les lésions soient en croûtes.\n- Ne jamais donner d'ibuprofène (Advil) ni d'aspirine : risque d'infection grave de la peau.\n- Couper les ongles courts, douche quotidienne à l'eau tiède avec un savon doux, sécher en tamponnant.\n- Ne pas appliquer de crème, talc ou pommade sur les lésions sans avis médical.\n- Consulter si une lésion devient rouge, chaude, gonflée et douloureuse, si la fièvre réapparaît après quelques jours ou si l'enfant tousse ou respire mal."
+  },
+  {
+   "nom": "Conjonctivite",
+   "synonymes": [
+    "œil rouge"
+   ]
+  },
+  {
+   "nom": "Traumatisme crânien léger",
+   "synonymes": [
+    "choc à la tête",
+    "TC"
+   ],
+   "conseilsDetailles": "- Surveiller l'enfant pendant les 24 heures qui suivent le choc ; il peut dormir, en vérifiant qu'il se réveille normalement.\n- Donner du paracétamol si besoin pour la douleur.\n- Éviter les écrans, le sport et les activités à risque de chute pendant quelques jours.\n- Revenir aux urgences en cas de vomissements répétés, de somnolence anormale, de maux de tête qui s'aggravent, de troubles de l'équilibre, de la parole ou du comportement, de convulsion ou d'écoulement par le nez ou l'oreille."
+  },
+  {
+   "nom": "Entorse de cheville",
+   "synonymes": [
+    "entorse"
+   ],
+   "conseilsDetailles": "- Les premiers jours : repos, glace (20 minutes, 3 à 4 fois par jour, sans contact direct avec la peau) et jambe surélevée.\n- Porter l'orthèse prescrite au moins 7 à 10 jours, tant que la rééducation n'a pas commencé.\n- La rééducation (6 séances) peut débuter vers le 5e jour, quand la douleur a diminué.\n- La consolidation demande environ 1 mois ; pas de sport pendant 60 jours.\n- Consulter en l'absence d'amélioration à 10 jours ou en cas d'entorses à répétition."
+  },
+  {
+   "nom": "Traumatisme du genou",
+   "synonymes": [
+    "entorse du genou",
+    "hémarthrose"
+   ]
+  },
+  {
+   "nom": "Traumatisme du poignet",
+   "synonymes": [
+    "motte de beurre",
+    "fracture en motte de beurre",
+    "entorse du poignet"
+   ]
+  },
+  {
+   "nom": "Traumatisme du coude ou de l'épaule",
+   "synonymes": [
+    "coude",
+    "épaule"
+   ]
+  },
+  {
+   "nom": "Fracture de la clavicule",
+   "synonymes": [
+    "clavicule"
+   ]
+  },
+  {
+   "nom": "Torticolis",
+   "synonymes": []
+  },
+  {
+   "nom": "Traumatisme des doigts",
+   "synonymes": [
+    "doigt",
+    "mallet finger",
+    "entorse du pouce"
+   ]
+  }
+ ],
+ "lignes": [
+  {
+   "id": "para-susp",
+   "nom": "Paracétamol suspension, dose-poids",
+   "molecule": "paracétamol",
+   "famille": "2. Antalgiques et antipyrétiques",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Fièvre",
+    "Douleur aiguë",
+    "Angine",
+    "Otite moyenne aiguë purulente",
+    "Sinusite aiguë",
+    "Rhinopharyngite",
+    "Laryngite aiguë",
+    "Pneumonie",
+    "Pneumonie atypique",
+    "Bronchiolite",
+    "Pyélonéphrite aiguë",
+    "Varicelle",
+    "Gastro-entérite aiguë",
+    "Dermohypodermite",
+    "Morsure",
+    "Coqueluche",
+    "Entorse de cheville",
+    "Traumatisme du genou",
+    "Traumatisme du poignet",
+    "Traumatisme du coude ou de l'épaule",
+    "Fracture de la clavicule",
+    "Torticolis",
+    "Traumatisme des doigts",
+    "Traumatisme crânien léger"
+   ],
+   "ligne": "Doliprane 2,4 % (paracétamol) suspension buvable : 1 dose-poids (pipette graduée au poids de l'enfant, 15 mg/kg) toutes les 6 heures si fièvre ou douleur, sans dépasser 4 prises par 24 heures",
+   "poidsMin": 3,
+   "poidsMax": 26,
+   "ages": [
+    "Nourrisson",
+    "Enfant"
+   ],
+   "statutAMM": "AMM",
+   "ageAMM": "de 3 à 26 kg",
+   "remboursement": "Remboursé",
+   "source": "Protocoles des urgences pédiatriques de la Timone",
+   "statut": "À valider"
+  },
+  {
+   "id": "para-500",
+   "nom": "Paracétamol 500 mg (27 à 50 kg)",
+   "molecule": "paracétamol",
+   "famille": "2. Antalgiques et antipyrétiques",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Fièvre",
+    "Douleur aiguë",
+    "Angine",
+    "Otite moyenne aiguë purulente",
+    "Sinusite aiguë",
+    "Rhinopharyngite",
+    "Laryngite aiguë",
+    "Pneumonie",
+    "Pneumonie atypique",
+    "Bronchiolite",
+    "Pyélonéphrite aiguë",
+    "Varicelle",
+    "Gastro-entérite aiguë",
+    "Dermohypodermite",
+    "Morsure",
+    "Coqueluche",
+    "Entorse de cheville",
+    "Traumatisme du genou",
+    "Traumatisme du poignet",
+    "Traumatisme du coude ou de l'épaule",
+    "Fracture de la clavicule",
+    "Torticolis",
+    "Traumatisme des doigts",
+    "Traumatisme crânien léger"
+   ],
+   "ligne": "Doliprane 500 mg (paracétamol) comprimé : 1 comprimé toutes les 6 heures si fièvre ou douleur, sans dépasser 4 comprimés par 24 heures",
+   "poidsMin": 27,
+   "poidsMax": 50,
+   "ages": [
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "AMM",
+   "ageAMM": "à partir de 27 kg",
+   "remboursement": "Remboursé",
+   "source": "Protocoles des urgences pédiatriques de la Timone",
+   "statut": "À valider"
+  },
+  {
+   "id": "para-1000",
+   "nom": "Paracétamol 1 g (50 kg et plus)",
+   "molecule": "paracétamol",
+   "famille": "2. Antalgiques et antipyrétiques",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Fièvre",
+    "Douleur aiguë",
+    "Angine",
+    "Otite moyenne aiguë purulente",
+    "Sinusite aiguë",
+    "Rhinopharyngite",
+    "Laryngite aiguë",
+    "Pneumonie",
+    "Pneumonie atypique",
+    "Bronchiolite",
+    "Pyélonéphrite aiguë",
+    "Varicelle",
+    "Gastro-entérite aiguë",
+    "Dermohypodermite",
+    "Morsure",
+    "Coqueluche",
+    "Entorse de cheville",
+    "Traumatisme du genou",
+    "Traumatisme du poignet",
+    "Traumatisme du coude ou de l'épaule",
+    "Fracture de la clavicule",
+    "Torticolis",
+    "Traumatisme des doigts",
+    "Traumatisme crânien léger"
+   ],
+   "ligne": "Doliprane 1000 mg (paracétamol) comprimé : 1 comprimé toutes les 6 heures si fièvre ou douleur, sans dépasser 4 comprimés par 24 heures",
+   "poidsMin": 50,
+   "ages": [
+    "Adolescent"
+   ],
+   "statutAMM": "AMM",
+   "ageAMM": "à partir de 50 kg",
+   "remboursement": "Remboursé",
+   "source": "Protocoles des urgences pédiatriques de la Timone",
+   "statut": "À valider"
+  },
+  {
+   "id": "ibu-susp",
+   "nom": "Ibuprofène suspension, dose-poids",
+   "molecule": "ibuprofène",
+   "famille": "2. Antalgiques et antipyrétiques",
+   "situation": "Alternative",
+   "pathologies": [
+    "Fièvre",
+    "Douleur aiguë",
+    "Angine",
+    "Otite moyenne aiguë purulente",
+    "Sinusite aiguë"
+   ],
+   "ligne": "Advil 20 mg/mL (ibuprofène) suspension buvable : 1 dose-poids (pipette graduée au poids de l'enfant, 7,5 mg/kg) toutes les 6 à 8 heures si fièvre mal tolérée ou douleur, sans dépasser 4 prises par 24 heures",
+   "ages": [
+    "Nourrisson",
+    "Enfant"
+   ],
+   "statutAMM": "AMM",
+   "ageAMM": "dès 3 mois",
+   "remboursement": "Remboursé",
+   "consignes": "Ne pas donner en cas de varicelle, de déshydratation ou d'infection de la peau ; à prendre au cours d'un repas.",
+   "source": "Protocoles des urgences pédiatriques de la Timone",
+   "aVerifier": "nombre maximal de prises : 4 par jour (Advil, Timone) ou 3 à 4 prises (Trousseau, 20 à 30 mg/kg/j, max 1200 mg/j).",
+   "statut": "À valider"
+  },
+  {
+   "id": "ibu-susp-trauma",
+   "nom": "Ibuprofène suspension, traumatologie",
+   "molecule": "ibuprofène",
+   "famille": "2. Antalgiques et antipyrétiques",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Entorse de cheville",
+    "Traumatisme du genou",
+    "Traumatisme du poignet",
+    "Traumatisme du coude ou de l'épaule",
+    "Fracture de la clavicule",
+    "Torticolis",
+    "Traumatisme des doigts"
+   ],
+   "ligne": "Advil 20 mg/mL (ibuprofène) suspension buvable : 1 dose-poids (pipette graduée au poids de l'enfant, 7,5 mg/kg) toutes les 6 à 8 heures, sans dépasser 4 prises par 24 heures, pendant {jours} jours",
+   "duree": 3,
+   "durees": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "ages": [
+    "Nourrisson",
+    "Enfant"
+   ],
+   "statutAMM": "AMM",
+   "ageAMM": "dès 3 mois",
+   "remboursement": "Remboursé",
+   "consignes": "Ne pas donner en cas de varicelle, de déshydratation ou d'infection de la peau ; à prendre au cours d'un repas.",
+   "source": "Protocoles des urgences pédiatriques de la Timone",
+   "aVerifier": "nombre maximal de prises : 4 par jour (Advil, Timone) ou 3 à 4 prises (Trousseau, 20 à 30 mg/kg/j, max 1200 mg/j).",
+   "statut": "À valider"
+  },
+  {
+   "id": "ibu-200",
+   "nom": "Ibuprofène 200 mg (12 ans et plus)",
+   "molecule": "ibuprofène",
+   "famille": "2. Antalgiques et antipyrétiques",
+   "situation": "Alternative",
+   "pathologies": [
+    "Fièvre",
+    "Douleur aiguë",
+    "Angine",
+    "Otite moyenne aiguë purulente",
+    "Sinusite aiguë",
+    "Entorse de cheville",
+    "Traumatisme du genou",
+    "Traumatisme du poignet",
+    "Traumatisme du coude ou de l'épaule",
+    "Fracture de la clavicule",
+    "Torticolis",
+    "Traumatisme des doigts"
+   ],
+   "ligne": "Ibuprofène 200 mg comprimé : 2 comprimés (400 mg) toutes les 8 heures si besoin, sans dépasser 6 comprimés (1200 mg) par 24 heures, pendant {jours} jours au plus",
+   "duree": 3,
+   "durees": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "ages": [
+    "Adolescent"
+   ],
+   "statutAMM": "AMM",
+   "ageAMM": "dès 12 ans",
+   "remboursement": "Remboursé",
+   "consignes": "Ne pas donner en cas de varicelle, de déshydratation ou d'infection de la peau ; à prendre au cours d'un repas.",
+   "source": "Protocoles des urgences pédiatriques de la Timone",
+   "statut": "À valider"
+  },
+  {
+   "id": "amox-angine",
+   "nom": "Amoxicilline, angine",
+   "molecule": "amoxicilline",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Angine"
+   ],
+   "ligne": "Clamoxyl 500 mg/5 mL (amoxicilline) poudre pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+   "doseMgKg": 50,
+   "prises": 2,
+   "doseMax": 2000,
+   "duree": 6,
+   "durees": [
+    6
+   ],
+   "aideDuree": "6 jours (GPIP)",
+   "ages": [
+    "Enfant",
+    "Adolescent"
+   ],
+   "source": "Mémo infectio pédiatrique (GPIP) ; Trousseau, antibiothérapie",
+   "concentration": 100,
+   "arrondi": 0.5,
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "statut": "À valider"
+  },
+  {
+   "id": "amox-angine-cp",
+   "nom": "Amoxicilline 1 g, angine (40 kg et plus)",
+   "molecule": "amoxicilline",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Angine"
+   ],
+   "ligne": "Amoxicilline 1 g comprimé dispersible : 1 comprimé matin et soir pendant {jours} jours",
+   "duree": 6,
+   "durees": [
+    6
+   ],
+   "aideDuree": "6 jours (GPIP) ; 50 mg/kg/j, max 2 g/j",
+   "poidsMin": 40,
+   "ages": [
+    "Adolescent"
+   ],
+   "source": "Mémo infectio pédiatrique (GPIP)",
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "statut": "À valider"
+  },
+  {
+   "id": "amox-oma",
+   "nom": "Amoxicilline, OMA",
+   "molecule": "amoxicilline",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Otite moyenne aiguë purulente"
+   ],
+   "ligne": "Clamoxyl 500 mg/5 mL (amoxicilline) poudre pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+   "doseMgKg": 80,
+   "prises": 2,
+   "doseMax": 3000,
+   "durees": [
+    5,
+    10
+   ],
+   "aideDuree": "10 jours avant 2 ans ; 5 jours à partir de 2 ans (GPIP)",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "source": "Mémo infectio pédiatrique (GPIP)",
+   "concentration": 100,
+   "arrondi": 0.5,
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "statut": "À valider"
+  },
+  {
+   "id": "amox-sinusite",
+   "nom": "Amoxicilline, sinusite",
+   "molecule": "amoxicilline",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Sinusite aiguë"
+   ],
+   "ligne": "Clamoxyl 500 mg/5 mL (amoxicilline) poudre pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+   "doseMgKg": 80,
+   "prises": 2,
+   "doseMax": 3000,
+   "duree": 10,
+   "durees": [
+    7,
+    10
+   ],
+   "aideDuree": "10 jours (GPIP)",
+   "ages": [
+    "Enfant",
+    "Adolescent"
+   ],
+   "source": "Mémo infectio pédiatrique (GPIP)",
+   "concentration": 100,
+   "arrondi": 0.5,
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "statut": "À valider"
+  },
+  {
+   "id": "amox-pneumonie",
+   "nom": "Amoxicilline, pneumonie",
+   "molecule": "amoxicilline",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Pneumonie"
+   ],
+   "ligne": "Clamoxyl 500 mg/5 mL (amoxicilline) poudre pour suspension buvable : {mL} mL 3 fois par jour pendant {jours} jours",
+   "doseMgKg": 80,
+   "prises": 3,
+   "doseMax": 3000,
+   "duree": 5,
+   "durees": [
+    5,
+    7,
+    10
+   ],
+   "aideDuree": "5 jours (GPIP) ; 80 à 100 mg/kg/j, max 3 g/j",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "source": "Mémo infectio pédiatrique (GPIP)",
+   "aVerifier": "nombre de prises (2 ou 3 par jour) à confirmer dans le mémo GPIP.",
+   "concentration": 100,
+   "arrondi": 0.5,
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "statut": "À valider"
+  },
+  {
+   "id": "amox-lyme",
+   "nom": "Amoxicilline, érythème migrant",
+   "molecule": "amoxicilline",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Érythème migrant"
+   ],
+   "ligne": "Clamoxyl 500 mg/5 mL (amoxicilline) poudre pour suspension buvable : {mL} mL 3 fois par jour pendant {jours} jours",
+   "doseMgKg": 50,
+   "prises": 3,
+   "doseMax": 3000,
+   "duree": 14,
+   "durees": [
+    14,
+    21
+   ],
+   "aideDuree": "14 jours (GPIP)",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "source": "Mémo infectio pédiatrique (GPIP)",
+   "concentration": 100,
+   "arrondi": 0.5,
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "statut": "À valider"
+  },
+  {
+   "id": "aug-morsure",
+   "nom": "Amoxicilline-acide clavulanique, morsure",
+   "molecule": "amoxicilline et acide clavulanique",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Morsure"
+   ],
+   "ligne": "Augmentin 100 mg/12,5 mg par mL (amoxicilline et acide clavulanique) poudre pour suspension buvable : {mL} mL 3 fois par jour pendant {jours} jours",
+   "duree": 5,
+   "durees": [
+    3,
+    5,
+    7
+   ],
+   "aideDuree": "3 à 7 jours selon la plaie (GPIP)",
+   "concentration": 100,
+   "arrondi": 0.5,
+   "doseMgKg": 80,
+   "prises": 3,
+   "doseMax": 3000,
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+   "consignes": "À prendre en début de repas.",
+   "statut": "À valider"
+  },
+  {
+   "id": "aug-impetigo",
+   "nom": "Amoxicilline-acide clavulanique, impétigo étendu",
+   "molecule": "amoxicilline et acide clavulanique",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Impétigo étendu"
+   ],
+   "ligne": "Augmentin 100 mg/12,5 mg par mL (amoxicilline et acide clavulanique) poudre pour suspension buvable : {mL} mL 3 fois par jour pendant {jours} jours",
+   "duree": 7,
+   "durees": [
+    7
+   ],
+   "aideDuree": "7 jours (GPIP)",
+   "concentration": 100,
+   "arrondi": 0.5,
+   "doseMgKg": 80,
+   "prises": 3,
+   "doseMax": 3000,
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+   "consignes": "À prendre en début de repas.",
+   "statut": "À valider"
+  },
+  {
+   "id": "aug-dhd",
+   "nom": "Amoxicilline-acide clavulanique, dermohypodermite",
+   "molecule": "amoxicilline et acide clavulanique",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Dermohypodermite"
+   ],
+   "ligne": "Augmentin 100 mg/12,5 mg par mL (amoxicilline et acide clavulanique) poudre pour suspension buvable : {mL} mL 3 fois par jour pendant {jours} jours",
+   "duree": 7,
+   "durees": [
+    7,
+    10
+   ],
+   "aideDuree": "7 jours (GPIP)",
+   "concentration": 100,
+   "arrondi": 0.5,
+   "doseMgKg": 80,
+   "prises": 3,
+   "doseMax": 3000,
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+   "consignes": "À prendre en début de repas.",
+   "statut": "À valider"
+  },
+  {
+   "id": "aug-oma",
+   "nom": "Amoxicilline-acide clavulanique, échec d'OMA",
+   "molecule": "amoxicilline et acide clavulanique",
+   "famille": "1. Anti-infectieux",
+   "situation": "Forme sévère ou échec",
+   "pathologies": [
+    "Otite moyenne aiguë purulente"
+   ],
+   "ligne": "Augmentin 100 mg/12,5 mg par mL (amoxicilline et acide clavulanique) poudre pour suspension buvable : {mL} mL 3 fois par jour pendant {jours} jours",
+   "durees": [
+    5,
+    10
+   ],
+   "aideDuree": "10 jours avant 2 ans ; 5 jours à partir de 2 ans",
+   "concentration": 100,
+   "arrondi": 0.5,
+   "doseMgKg": 80,
+   "prises": 3,
+   "doseMax": 3000,
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+   "consignes": "À prendre en début de repas.",
+   "statut": "À valider"
+  },
+  {
+   "id": "cpd-oma",
+   "nom": "Cefpodoxime, OMA (allergie à la pénicilline)",
+   "molecule": "cefpodoxime",
+   "famille": "1. Anti-infectieux",
+   "situation": "Alternative",
+   "pathologies": [
+    "Otite moyenne aiguë purulente"
+   ],
+   "ligne": "Orelox 40 mg/5 mL (cefpodoxime) poudre pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+   "durees": [
+    5,
+    10
+   ],
+   "aideDuree": "10 jours avant 2 ans ; 5 jours à partir de 2 ans (GPIP)",
+   "concentration": 8,
+   "arrondi": 0.5,
+   "doseMgKg": 8,
+   "prises": 2,
+   "doseMax": 400,
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+   "consignes": "Contre-indiqué en cas d'allergie vraie aux céphalosporines.",
+   "statut": "À valider"
+  },
+  {
+   "id": "cpd-angine",
+   "nom": "Cefpodoxime, angine (allergie à la pénicilline)",
+   "molecule": "cefpodoxime",
+   "famille": "1. Anti-infectieux",
+   "situation": "Alternative",
+   "pathologies": [
+    "Angine"
+   ],
+   "ligne": "Orelox 40 mg/5 mL (cefpodoxime) poudre pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+   "duree": 5,
+   "durees": [
+    5
+   ],
+   "aideDuree": "5 jours (GPIP)",
+   "concentration": 8,
+   "arrondi": 0.5,
+   "doseMgKg": 8,
+   "prises": 2,
+   "doseMax": 400,
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+   "consignes": "Contre-indiqué en cas d'allergie vraie aux céphalosporines.",
+   "statut": "À valider"
+  },
+  {
+   "id": "cpd-sinusite",
+   "nom": "Cefpodoxime, sinusite (allergie à la pénicilline)",
+   "molecule": "cefpodoxime",
+   "famille": "1. Anti-infectieux",
+   "situation": "Alternative",
+   "pathologies": [
+    "Sinusite aiguë"
+   ],
+   "ligne": "Orelox 40 mg/5 mL (cefpodoxime) poudre pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+   "duree": 10,
+   "durees": [
+    7,
+    10
+   ],
+   "aideDuree": "10 jours",
+   "concentration": 8,
+   "arrondi": 0.5,
+   "doseMgKg": 8,
+   "prises": 2,
+   "doseMax": 400,
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+   "consignes": "Contre-indiqué en cas d'allergie vraie aux céphalosporines.",
+   "statut": "À valider"
+  },
+  {
+   "id": "cfx-pna",
+   "nom": "Céfixime, relais de pyélonéphrite",
+   "molecule": "céfixime",
+   "famille": "1. Anti-infectieux",
+   "situation": "Alternative",
+   "pathologies": [
+    "Pyélonéphrite aiguë"
+   ],
+   "ligne": "Oroken 100 mg/5 mL (céfixime) poudre pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+   "doseMgKg": 8,
+   "prises": 2,
+   "concentration": 20,
+   "arrondi": 0.5,
+   "doseMax": 400,
+   "durees": [
+    5,
+    7,
+    8,
+    10
+   ],
+   "aideDuree": "10 jours au total en comptant le traitement initial ; relais selon l'antibiogramme (GPIP)",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "AMM",
+   "ageAMM": "dès 6 mois",
+   "remboursement": "Remboursé",
+   "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+   "statut": "À valider"
+  },
+  {
+   "id": "bac-pna",
+   "nom": "Cotrimoxazole, relais de pyélonéphrite",
+   "molecule": "sulfaméthoxazole et triméthoprime",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Pyélonéphrite aiguë"
+   ],
+   "ligne": "Bactrim (sulfaméthoxazole et triméthoprime) suspension buvable 200 mg/40 mg pour 5 mL : {mL} mL matin et soir pendant {jours} jours",
+   "durees": [
+    5,
+    7,
+    8,
+    10
+   ],
+   "aideDuree": "10 jours au total en comptant le traitement initial ; relais selon l'antibiogramme (GPIP)",
+   "doseMgKg": 30,
+   "prises": 2,
+   "concentration": 40,
+   "arrondi": 0.5,
+   "doseMax": 1600,
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "AMM",
+   "ageAMM": "dès 1 mois",
+   "remboursement": "Remboursé",
+   "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+   "consignes": "Boire abondamment pendant le traitement.",
+   "statut": "À valider"
+  },
+  {
+   "id": "bac-cystite",
+   "nom": "Cotrimoxazole, cystite",
+   "molecule": "sulfaméthoxazole et triméthoprime",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Cystite"
+   ],
+   "ligne": "Bactrim (sulfaméthoxazole et triméthoprime) suspension buvable 200 mg/40 mg pour 5 mL : {mL} mL matin et soir pendant {jours} jours",
+   "duree": 5,
+   "durees": [
+    5
+   ],
+   "aideDuree": "5 jours (GPIP)",
+   "doseMgKg": 30,
+   "prises": 2,
+   "concentration": 40,
+   "arrondi": 0.5,
+   "doseMax": 1600,
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "AMM",
+   "ageAMM": "dès 1 mois",
+   "remboursement": "Remboursé",
+   "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+   "consignes": "Boire abondamment pendant le traitement.",
+   "statut": "À valider"
+  },
+  {
+   "id": "fosfo-cystite",
+   "nom": "Fosfomycine, cystite de l'adolescente",
+   "molecule": "fosfomycine trométamol",
+   "famille": "1. Anti-infectieux",
+   "situation": "Alternative",
+   "pathologies": [
+    "Cystite"
+   ],
+   "ligne": "Monuril 3 g (fosfomycine trométamol) granulés pour solution buvable en sachet : 1 sachet en prise unique, à distance des repas, de préférence le soir au coucher après avoir uriné",
+   "ages": [
+    "Adolescent"
+   ],
+   "statutAMM": "AMM",
+   "ageAMM": "dès 12 ans (adolescente)",
+   "remboursement": "Remboursé",
+   "source": "Mémo infectio pédiatrique (GPIP)",
+   "aVerifier": "âge minimal de l'AMM et place chez l'adolescente selon le GPIP.",
+   "statut": "À valider"
+  },
+  {
+   "id": "azi-pneumo",
+   "nom": "Azithromycine, pneumonie atypique",
+   "molecule": "azithromycine",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Pneumonie atypique"
+   ],
+   "ligne": "Zithromax 40 mg/mL (azithromycine) poudre pour suspension buvable : {mL} mL en une prise par jour pendant {jours} jours",
+   "source": "Mémo infectio pédiatrique (GPIP)",
+   "doseMgKg": 20,
+   "prises": 1,
+   "concentration": 40,
+   "arrondi": 0.25,
+   "doseMax": 500,
+   "duree": 3,
+   "durees": [
+    3
+   ],
+   "aideDuree": "3 jours",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "À vérifier",
+   "remboursement": "Remboursé",
+   "consignes": "À prendre en une prise par jour, en dehors des repas.",
+   "statut": "À valider"
+  },
+  {
+   "id": "azi-coqueluche",
+   "nom": "Azithromycine, coqueluche",
+   "molecule": "azithromycine",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Coqueluche"
+   ],
+   "ligne": "Zithromax 40 mg/mL (azithromycine) poudre pour suspension buvable : {mL} mL en une prise par jour pendant {jours} jours",
+   "source": "Mémo infectio pédiatrique (GPIP)",
+   "aVerifier": "posologie différente chez le nouveau-né de moins de 1 mois, non couverte par cette ligne.",
+   "doseMgKg": 20,
+   "prises": 1,
+   "concentration": 40,
+   "arrondi": 0.25,
+   "doseMax": 500,
+   "duree": 3,
+   "durees": [
+    3
+   ],
+   "aideDuree": "3 jours",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "À vérifier",
+   "remboursement": "Remboursé",
+   "consignes": "À prendre en une prise par jour, en dehors des repas.",
+   "statut": "À valider"
+  },
+  {
+   "id": "azi-angine",
+   "nom": "Azithromycine, angine (allergie aux bêtalactamines)",
+   "molecule": "azithromycine",
+   "famille": "1. Anti-infectieux",
+   "situation": "Alternative",
+   "pathologies": [
+    "Angine"
+   ],
+   "ligne": "Zithromax 40 mg/mL (azithromycine) poudre pour suspension buvable : {mL} mL en une prise par jour pendant {jours} jours",
+   "source": "Mémo infectio pédiatrique (GPIP)",
+   "doseMgKg": 20,
+   "prises": 1,
+   "concentration": 40,
+   "arrondi": 0.25,
+   "doseMax": 500,
+   "duree": 3,
+   "durees": [
+    3
+   ],
+   "aideDuree": "3 jours",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "À vérifier",
+   "remboursement": "Remboursé",
+   "consignes": "À prendre en une prise par jour, en dehors des repas.",
+   "statut": "À valider"
+  },
+  {
+   "id": "clari-angine",
+   "nom": "Clarithromycine, angine (allergie aux bêtalactamines)",
+   "molecule": "clarithromycine",
+   "famille": "1. Anti-infectieux",
+   "situation": "Alternative",
+   "pathologies": [
+    "Angine"
+   ],
+   "ligne": "Zeclar 25 mg/mL (clarithromycine) granulés pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+   "doseMgKg": 15,
+   "prises": 2,
+   "concentration": 25,
+   "arrondi": 0.5,
+   "doseMax": 500,
+   "duree": 5,
+   "durees": [
+    5
+   ],
+   "aideDuree": "5 jours (GPIP)",
+   "ages": [
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+   "aVerifier": "dose maximale : 500 mg/j dans l'angine selon Trousseau, 1 g/j dans d'autres sources ; le mémo GPIP cite 15 ou 30 mg/kg/j selon les passages.",
+   "statut": "À valider"
+  },
+  {
+   "id": "mupi-impetigo",
+   "nom": "Mupirocine, impétigo localisé",
+   "molecule": "mupirocine",
+   "famille": "1. Anti-infectieux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Impétigo localisé"
+   ],
+   "ligne": "Mupiderm 2 % (mupirocine) pommade : 2 à 3 applications par jour sur les lésions après lavage à l'eau et au savon, pendant {jours} jours",
+   "duree": 5,
+   "durees": [
+    5,
+    7
+   ],
+   "aideDuree": "5 jours (GPIP)",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "source": "Mémo infectio pédiatrique (GPIP)",
+   "statut": "À valider"
+  },
+  {
+   "id": "doxy-lyme",
+   "nom": "Doxycycline, érythème migrant (8 ans et plus)",
+   "molecule": "doxycycline",
+   "famille": "1. Anti-infectieux",
+   "situation": "Alternative",
+   "pathologies": [
+    "Érythème migrant"
+   ],
+   "ligne": "Doxy 100 mg (doxycycline) comprimé sécable : {unités} comprimé par jour en une prise, au milieu d'un repas avec un grand verre d'eau, pendant {jours} jours",
+   "doseMgKg": 4,
+   "prises": 1,
+   "dosageUnitaire": 100,
+   "arrondi": 0.5,
+   "doseMax": 200,
+   "duree": 14,
+   "durees": [
+    10,
+    14,
+    21
+   ],
+   "aideDuree": "14 jours (GPIP)",
+   "ages": [
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "AMM",
+   "ageAMM": "dès 8 ans",
+   "remboursement": "Remboursé",
+   "source": "Mémo infectio pédiatrique (GPIP)",
+   "consignes": "Éviter l'exposition au soleil ; ne pas s'allonger dans l'heure qui suit la prise.",
+   "statut": "À valider"
+  },
+  {
+   "id": "salbu-asthme",
+   "nom": "Salbutamol, crise d'asthme",
+   "molecule": "salbutamol",
+   "famille": "3. Respiratoire et anti-allergiques",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Crise d'asthme"
+   ],
+   "ligne": "Ventoline 100 microgrammes par dose (salbutamol) suspension pour inhalation en flacon pressurisé, avec chambre d'inhalation : {unités} bouffées 4 à 6 fois par jour, à poursuivre {jours} jours après la disparition des signes",
+   "doseMgKg": 0.05,
+   "prises": 1,
+   "dosageUnitaire": 0.1,
+   "arrondi": 1,
+   "doseMax": 1,
+   "libelleMax": "10 bouffées par prise",
+   "duree": 4,
+   "durees": [
+    4,
+    5,
+    7
+   ],
+   "aideDuree": "4 jours après la disparition des signes (Timone)",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "liees": [
+    "chambre"
+   ],
+   "source": "Protocoles des urgences pédiatriques de la Timone",
+   "consignes": "1 bouffée par 2 kg de poids, au plus 10 bouffées par prise ; consulter si besoin de reprendre la Ventoline moins de 4 heures après.",
+   "statut": "À valider"
+  },
+  {
+   "id": "aerius-1-5",
+   "nom": "Desloratadine sirop, 1 à 5 ans",
+   "molecule": "desloratadine",
+   "famille": "3. Respiratoire et anti-allergiques",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Urticaire aiguë",
+    "Varicelle"
+   ],
+   "ligne": "Aerius 0,5 mg/mL (desloratadine) solution buvable : 2,5 mL une fois par jour pendant {jours} jours",
+   "durees": [
+    3,
+    5,
+    7,
+    10
+   ],
+   "ages": [
+    "Nourrisson",
+    "Enfant"
+   ],
+   "statutAMM": "AMM selon l indication",
+   "indicationsAMM": [
+    "Urticaire aiguë"
+   ],
+   "ageAMM": "dès 1 an",
+   "remboursement": "À vérifier",
+   "source": "Protocoles des urgences pédiatriques de la Timone ; Protocoles des urgences pédiatriques de Trousseau",
+   "statut": "À valider"
+  },
+  {
+   "id": "aerius-6-11",
+   "nom": "Desloratadine sirop, 6 à 11 ans",
+   "molecule": "desloratadine",
+   "famille": "3. Respiratoire et anti-allergiques",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Urticaire aiguë",
+    "Varicelle"
+   ],
+   "ligne": "Aerius 0,5 mg/mL (desloratadine) solution buvable : 5 mL une fois par jour pendant {jours} jours",
+   "durees": [
+    3,
+    5,
+    7,
+    10
+   ],
+   "ages": [
+    "Enfant"
+   ],
+   "statutAMM": "AMM selon l indication",
+   "indicationsAMM": [
+    "Urticaire aiguë"
+   ],
+   "ageAMM": "dès 1 an",
+   "remboursement": "À vérifier",
+   "source": "Protocoles des urgences pédiatriques de la Timone",
+   "statut": "À valider"
+  },
+  {
+   "id": "aerius-cp",
+   "nom": "Desloratadine 5 mg, 12 ans et plus",
+   "molecule": "desloratadine",
+   "famille": "3. Respiratoire et anti-allergiques",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Urticaire aiguë",
+    "Varicelle"
+   ],
+   "ligne": "Aerius 5 mg (desloratadine) comprimé : 1 comprimé une fois par jour pendant {jours} jours",
+   "durees": [
+    3,
+    5,
+    7,
+    10
+   ],
+   "ages": [
+    "Adolescent"
+   ],
+   "statutAMM": "AMM selon l indication",
+   "indicationsAMM": [
+    "Urticaire aiguë"
+   ],
+   "ageAMM": "dès 12 ans",
+   "remboursement": "À vérifier",
+   "source": "Protocoles des urgences pédiatriques de la Timone",
+   "statut": "À valider"
+  },
+  {
+   "id": "pred-5",
+   "nom": "Prednisolone 5 mg, crise d'asthme",
+   "molecule": "prednisolone",
+   "famille": "4. Corticoïdes",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Crise d'asthme"
+   ],
+   "ligne": "Solupred 5 mg (prednisolone) comprimé orodispersible : {unités} comprimés le matin en une prise, à dissoudre dans un peu d'eau, pendant {jours} jours",
+   "doseMgKg": 1,
+   "prises": 1,
+   "dosageUnitaire": 5,
+   "arrondi": 1,
+   "doseMax": 40,
+   "duree": 5,
+   "durees": [
+    3,
+    4,
+    5,
+    7
+   ],
+   "aideDuree": "4 à 7 jours au domicile (Timone)",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "source": "Protocoles des urgences pédiatriques de la Timone",
+   "aVerifier": "dose maximale de 40 mg/j absente du protocole Timone (qui indique 1 mg/kg/j en une prise) ; à confirmer.",
+   "statut": "À valider"
+  },
+  {
+   "id": "pred-20",
+   "nom": "Prednisolone 20 mg, crise d'asthme (30 kg et plus)",
+   "molecule": "prednisolone",
+   "famille": "4. Corticoïdes",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Crise d'asthme"
+   ],
+   "ligne": "Solupred 20 mg (prednisolone) comprimé orodispersible : {unités} comprimés le matin en une prise, à dissoudre dans un peu d'eau, pendant {jours} jours",
+   "doseMgKg": 1,
+   "prises": 1,
+   "dosageUnitaire": 20,
+   "arrondi": 1,
+   "doseMax": 40,
+   "duree": 5,
+   "durees": [
+    3,
+    4,
+    5,
+    7
+   ],
+   "aideDuree": "4 à 7 jours au domicile (Timone)",
+   "poidsMin": 30,
+   "ages": [
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "AMM",
+   "remboursement": "Remboursé",
+   "source": "Protocoles des urgences pédiatriques de la Timone",
+   "aVerifier": "dose maximale de 40 mg/j absente du protocole Timone (qui indique 1 mg/kg/j en une prise) ; à confirmer.",
+   "statut": "À valider"
+  },
+  {
+   "id": "sro",
+   "nom": "Soluté de réhydratation orale",
+   "molecule": "soluté de réhydratation orale",
+   "famille": "5. Digestif",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Gastro-entérite aiguë"
+   ],
+   "ligne": "Adiaril (soluté de réhydratation orale) poudre pour solution buvable : 1 sachet dans 200 mL d'eau faiblement minéralisée, à proposer à volonté par petites quantités très souvent, tant que la diarrhée dure",
+   "ages": [
+    "Nourrisson",
+    "Enfant"
+   ],
+   "statutAMM": "Sans AMM (dispositif ou produit)",
+   "remboursement": "Remboursement sous conditions",
+   "conditionsRemboursement": "enfant de moins de 5 ans.",
+   "consignes": "Solution à conserver au réfrigérateur et à utiliser dans les 24 heures.",
+   "statut": "À valider"
+  },
+  {
+   "id": "macrogol",
+   "nom": "Macrogol 4 g, constipation (6 mois à 8 ans)",
+   "molecule": "macrogol 4000",
+   "famille": "5. Digestif",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Constipation"
+   ],
+   "ligne": "Forlax 4 g (macrogol 4000) poudre pour solution buvable en sachet : 1 sachet par jour le matin dans un verre d'eau ou de lait, dose à adapter (1 à 4 sachets selon l'âge) pour obtenir des selles molles quotidiennes, pendant {jours} jours",
+   "durees": [
+    14,
+    30,
+    60,
+    90
+   ],
+   "aideDuree": "au plus 3 mois chez l'enfant (AMM)",
+   "ages": [
+    "Nourrisson",
+    "Enfant"
+   ],
+   "statutAMM": "AMM",
+   "ageAMM": "de 6 mois à 8 ans",
+   "remboursement": "À vérifier",
+   "aVerifier": "posologie par âge (1 sachet de 6 mois à 1 an, 1 à 2 de 1 à 4 ans, 2 à 4 de 4 à 8 ans) à vérifier dans le RCP.",
+   "statut": "À valider"
+  },
+  {
+   "id": "serum-nez",
+   "nom": "Sérum physiologique, lavage du nez",
+   "molecule": "chlorure de sodium",
+   "famille": "6. Soins locaux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Rhinopharyngite",
+    "Bronchiolite",
+    "Laryngite aiguë",
+    "Sinusite aiguë",
+    "Otite moyenne aiguë purulente"
+   ],
+   "ligne": "Sérum physiologique en unidoses (chlorure de sodium 0,9 %) : lavage du nez plusieurs fois par jour, en particulier avant les repas et le coucher",
+   "ages": [
+    "Nouveau-né",
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "Sans AMM (dispositif ou produit)",
+   "remboursement": "À vérifier",
+   "statut": "À valider"
+  },
+  {
+   "id": "serum-yeux",
+   "nom": "Sérum physiologique, lavage des yeux",
+   "molecule": "chlorure de sodium",
+   "famille": "6. Soins locaux",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Conjonctivite"
+   ],
+   "ligne": "Sérum physiologique en unidoses (chlorure de sodium 0,9 %) : lavage des yeux 4 à 6 fois par jour et à chaque écoulement, une unidose par œil, du coin interne vers le coin externe",
+   "ages": [
+    "Nouveau-né",
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "statutAMM": "Sans AMM (dispositif ou produit)",
+   "remboursement": "À vérifier",
+   "statut": "À valider"
+  },
+  {
+   "id": "chambre",
+   "nom": "Chambre d'inhalation",
+   "molecule": "",
+   "famille": "7. Matériel et dispositifs",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Crise d'asthme"
+   ],
+   "ligne": "Chambre d'inhalation avec masque facial adapté à l'âge (embout buccal à partir de 4 à 6 ans) : 1",
+   "liees": [
+    "salbu-asthme"
+   ],
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "remboursement": "À vérifier",
+   "statut": "À valider"
+  },
+  {
+   "id": "orthese-cheville",
+   "nom": "Orthèse stabilisatrice de cheville",
+   "molecule": "",
+   "famille": "7. Matériel et dispositifs",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Entorse de cheville"
+   ],
+   "ligne": "Orthèse stabilisatrice de cheville à coques latérales, taille adaptée, côté [droit ou gauche] : à porter pendant {jours} jours, puis sevrage progressif pendant la rééducation",
+   "duree": 10,
+   "durees": [
+    7,
+    10,
+    14,
+    21,
+    30
+   ],
+   "aideDuree": "au moins 7 à 10 jours, tant que la rééducation n'a pas débuté ; consolidation en 1 mois (Trousseau)",
+   "source": "Protocoles des urgences pédiatriques de Trousseau",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "remboursement": "À vérifier",
+   "statut": "À valider"
+  },
+  {
+   "id": "chevillere",
+   "nom": "Chevillère de maintien",
+   "molecule": "",
+   "famille": "7. Matériel et dispositifs",
+   "situation": "Alternative",
+   "pathologies": [
+    "Entorse de cheville"
+   ],
+   "ligne": "Chevillère de maintien élastique, taille adaptée, côté [droit ou gauche] : à porter pendant {jours} jours lors des activités",
+   "durees": [
+    7,
+    10,
+    14,
+    21,
+    30
+   ],
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "remboursement": "À vérifier",
+   "statut": "À valider"
+  },
+  {
+   "id": "cannes",
+   "nom": "Paire de cannes anglaises",
+   "molecule": "",
+   "famille": "7. Matériel et dispositifs",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Entorse de cheville",
+    "Traumatisme du genou"
+   ],
+   "ligne": "Paire de cannes anglaises réglables, taille adaptée à l'enfant : appui selon la douleur, pendant {jours} jours",
+   "durees": [
+    5,
+    7,
+    10,
+    14,
+    21
+   ],
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "remboursement": "À vérifier",
+   "statut": "À valider"
+  },
+  {
+   "id": "attelle-poignet",
+   "nom": "Attelle de poignet amovible",
+   "molecule": "",
+   "famille": "7. Matériel et dispositifs",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Traumatisme du poignet"
+   ],
+   "ligne": "Attelle d'immobilisation du poignet amovible, taille adaptée, côté [droit ou gauche] : à porter jour et nuit pendant {jours} jours, retrait par la famille",
+   "duree": 10,
+   "durees": [
+    7,
+    10,
+    14,
+    21
+   ],
+   "aideDuree": "fracture en motte de beurre : 10 jours, sans radiographie de contrôle, reprise du sport à la 3e semaine (Trousseau)",
+   "source": "Protocoles des urgences pédiatriques de Trousseau",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "remboursement": "À vérifier",
+   "statut": "À valider"
+  },
+  {
+   "id": "echarpe",
+   "nom": "Écharpe coude au corps",
+   "molecule": "",
+   "famille": "7. Matériel et dispositifs",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Fracture de la clavicule",
+    "Traumatisme du coude ou de l'épaule"
+   ],
+   "ligne": "Écharpe de maintien du membre supérieur (coude au corps), taille adaptée : à porter pendant {jours} jours",
+   "durees": [
+    7,
+    10,
+    14,
+    21,
+    30
+   ],
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "remboursement": "À vérifier",
+   "statut": "À valider"
+  },
+  {
+   "id": "gilet",
+   "nom": "Gilet d'immobilisation coude au corps",
+   "molecule": "",
+   "famille": "7. Matériel et dispositifs",
+   "situation": "Alternative",
+   "pathologies": [
+    "Fracture de la clavicule",
+    "Traumatisme du coude ou de l'épaule"
+   ],
+   "ligne": "Gilet d'immobilisation coude au corps, taille adaptée : à porter jour et nuit pendant {jours} jours",
+   "durees": [
+    7,
+    10,
+    14,
+    21,
+    30
+   ],
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "remboursement": "À vérifier",
+   "statut": "À valider"
+  },
+  {
+   "id": "attelle-genou",
+   "nom": "Attelle de genou en extension",
+   "molecule": "",
+   "famille": "7. Matériel et dispositifs",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Traumatisme du genou"
+   ],
+   "ligne": "Attelle de genou en extension (type Zimmer), taille adaptée, côté [droit ou gauche] : à porter pendant {jours} jours",
+   "durees": [
+    7,
+    10,
+    14,
+    21
+   ],
+   "aideDuree": "hémarthrose sans lésion osseuse : attelle et béquillage jusqu'à la consultation de chirurgie à 2 ou 3 semaines (Trousseau)",
+   "source": "Protocoles des urgences pédiatriques de Trousseau",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "remboursement": "À vérifier",
+   "statut": "À valider"
+  },
+  {
+   "id": "collier",
+   "nom": "Collier cervical souple",
+   "molecule": "",
+   "famille": "7. Matériel et dispositifs",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Torticolis"
+   ],
+   "ligne": "Collier cervical souple en mousse, taille adaptée : à porter pendant {jours} jours, à retirer progressivement",
+   "durees": [
+    3,
+    5,
+    7
+   ],
+   "aVerifier": "indication et durée à valider (page torticolis du protocole Trousseau non exploitée).",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "remboursement": "À vérifier",
+   "statut": "À valider"
+  },
+  {
+   "id": "attelle-doigt",
+   "nom": "Attelle de doigt",
+   "molecule": "",
+   "famille": "7. Matériel et dispositifs",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Traumatisme des doigts"
+   ],
+   "ligne": "Attelle de doigt (attelle dorsale ou syndactylie), doigt [à préciser], côté [droit ou gauche] : à porter en permanence pendant {jours} jours",
+   "durees": [
+    10,
+    21,
+    30,
+    42
+   ],
+   "aideDuree": "Mallet finger : attelle en hyperextension de l'IPD pendant 6 semaines sans la retirer ; fracture du col non déplacée : syndactylie et attelle 1 mois (Trousseau)",
+   "source": "Protocoles des urgences pédiatriques de Trousseau",
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "remboursement": "À vérifier",
+   "statut": "À valider"
+  },
+  {
+   "id": "fauteuil",
+   "nom": "Location de fauteuil roulant",
+   "molecule": "",
+   "famille": "7. Matériel et dispositifs",
+   "situation": "Alternative",
+   "pathologies": [
+    "Traumatisme du genou"
+   ],
+   "ligne": "Location de fauteuil roulant manuel adapté à la taille de l'enfant : pendant {jours} jours",
+   "durees": [
+    7,
+    14,
+    21,
+    30
+   ],
+   "ages": [
+    "Nourrisson",
+    "Enfant",
+    "Adolescent"
+   ],
+   "remboursement": "À vérifier",
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-fievre",
+   "nom": "Découvrir l'enfant et lui proposer souvent à boire ; consult…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Fièvre"
+   ],
+   "ligne": "Découvrir l'enfant et lui proposer souvent à boire ; consulter rapidement avant 3 mois, si la fièvre dure plus de 48 à 72 heures ou si l'enfant change de comportement",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-antibio",
+   "nom": "Donner l'antibiotique jusqu'au bout du traitement, même si l…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Angine",
+    "Otite moyenne aiguë purulente",
+    "Sinusite aiguë",
+    "Pneumonie",
+    "Pneumonie atypique",
+    "Pyélonéphrite aiguë",
+    "Cystite",
+    "Impétigo étendu",
+    "Dermohypodermite",
+    "Morsure",
+    "Érythème migrant",
+    "Coqueluche"
+   ],
+   "ligne": "Donner l'antibiotique jusqu'au bout du traitement, même si l'enfant va mieux ; reconsulter si la fièvre persiste 48 heures après le début du traitement",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-asthme",
+   "nom": "Consulter en urgence si la Ventoline ne soulage pas, si elle…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Crise d'asthme"
+   ],
+   "ligne": "Consulter en urgence si la Ventoline ne soulage pas, si elle doit être reprise moins de 4 heures après ou si l'enfant a du mal à parler ; consultation de suivi chez le médecin traitant",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-bronchiolite",
+   "nom": "Lavages de nez avant les biberons, fractionner les repas ; c…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Bronchiolite"
+   ],
+   "ligne": "Lavages de nez avant les biberons, fractionner les repas ; consulter si l'enfant boit moins de la moitié de ses biberons, respire vite ou fait des pauses respiratoires",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-gea",
+   "nom": "Proposer le soluté de réhydratation par petites quantités tr…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Gastro-entérite aiguë"
+   ],
+   "ligne": "Proposer le soluté de réhydratation par petites quantités très souvent et reprendre l'alimentation habituelle dès que possible ; consulter en cas de vomissements persistants, de refus de boire ou de somnolence",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-entorse",
+   "nom": "Repos, glace 20 minutes 3 à 4 fois par jour et jambe surélev…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Entorse de cheville"
+   ],
+   "ligne": "Repos, glace 20 minutes 3 à 4 fois par jour et jambe surélevée les premiers jours ; arrêt du sport pendant 60 jours ; consulter si aucune amélioration à J10",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-trauma",
+   "nom": "Glace et membre surélevé les premiers jours ; consulter en u…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Traumatisme du genou",
+    "Traumatisme du poignet",
+    "Traumatisme du coude ou de l'épaule",
+    "Fracture de la clavicule",
+    "Traumatisme des doigts"
+   ],
+   "ligne": "Glace et membre surélevé les premiers jours ; consulter en urgence en cas de douleur croissante, de fourmillements ou de doigts froids, pâles ou bleus",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-tc",
+   "nom": "Surveillance par un adulte pendant 24 heures ; consulter en…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Traumatisme crânien léger"
+   ],
+   "ligne": "Surveillance par un adulte pendant 24 heures ; consulter en urgence en cas de vomissements répétés, de somnolence anormale, de maux de tête qui s'aggravent ou de troubles de l'équilibre ou du comportement",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-laryngite",
+   "nom": "Garder l'enfant au calme et le rassurer ; consulter en urgen…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Laryngite aiguë"
+   ],
+   "ligne": "Garder l'enfant au calme et le rassurer ; consulter en urgence si la respiration devient bruyante au repos ou difficile, ou si l'enfant bave ou ne peut plus avaler",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-varicelle",
+   "nom": "Ne jamais donner d'ibuprofène ni d'aspirine ; ongles coupés…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Varicelle"
+   ],
+   "ligne": "Ne jamais donner d'ibuprofène ni d'aspirine ; ongles coupés courts, douche quotidienne à l'eau tiède et au savon doux ; consulter si une lésion devient rouge, chaude et douloureuse ou si la fièvre réapparaît",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-rhino",
+   "nom": "Lavages de nez plusieurs fois par jour ; le nez qui coule et…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Rhinopharyngite"
+   ],
+   "ligne": "Lavages de nez plusieurs fois par jour ; le nez qui coule et la toux peuvent durer 7 à 10 jours ; consulter en cas de fièvre de plus de 3 jours, de gêne respiratoire ou de douleur d'oreille",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-constipation",
+   "nom": "Boire suffisamment, manger des fruits et des légumes ; passa…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Constipation"
+   ],
+   "ligne": "Boire suffisamment, manger des fruits et des légumes ; passage aux toilettes à heure régulière après les repas, pieds posés sur un marchepied",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-morsure",
+   "nom": "Laver la plaie à l'eau et au savon chaque jour ; consulter s…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Morsure"
+   ],
+   "ligne": "Laver la plaie à l'eau et au savon chaque jour ; consulter si la plaie devient rouge, chaude, gonflée ou douloureuse, ou en cas de fièvre",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-conjonctivite",
+   "nom": "Se laver les mains avant et après les soins, une compresse p…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Conjonctivite"
+   ],
+   "ligne": "Se laver les mains avant et après les soins, une compresse par œil ; consulter si l'œil devient douloureux, si la paupière gonfle ou si l'enfant voit moins bien",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-urticaire",
+   "nom": "Éviter le facteur déclenchant s'il est identifié ; appeler l…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Urticaire aiguë"
+   ],
+   "ligne": "Éviter le facteur déclenchant s'il est identifié ; appeler le 15 en cas de gonflement des lèvres ou de la langue, de gêne respiratoire ou de malaise",
+   "ages": [],
+   "statut": "À valider"
+  },
+  {
+   "id": "cs-iu",
+   "nom": "Boire abondamment et uriner régulièrement, sans se retenir…",
+   "molecule": "",
+   "famille": "8. Conseils",
+   "situation": "Traitement de base",
+   "pathologies": [
+    "Pyélonéphrite aiguë",
+    "Cystite"
+   ],
+   "ligne": "Boire abondamment et uriner régulièrement, sans se retenir ; consulter si la fièvre persiste après 48 heures de traitement",
+   "ages": [],
+   "statut": "À valider"
+  }
+ ],
+ "examens": [
+  {
+   "id": "fn3-sang",
+   "nom": "Bilan sanguin de la fièvre avant 3 mois",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : NFS, plaquettes, CRP, procalcitonine, hémoculture",
+   "pathologies": [
+    "Fièvre du nourrisson de moins de 3 mois"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Fièvre du nourrisson de moins de 3 mois",
+   "source": "Protocoles des urgences pédiatriques de Trousseau"
+  },
+  {
+   "id": "fn3-urine",
+   "nom": "BU et ECBU par sondage",
+   "type": "Biologie",
+   "ligne": "Bandelette urinaire et ECBU par sondage urinaire",
+   "pathologies": [
+    "Fièvre du nourrisson de moins de 3 mois"
+   ],
+   "ordre": 20,
+   "statut": "À valider",
+   "groupe": "Fièvre du nourrisson de moins de 3 mois",
+   "source": "Protocoles des urgences pédiatriques de Trousseau"
+  },
+  {
+   "id": "sepsis-sang",
+   "nom": "Bilan sanguin du sepsis",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : NFS, plaquettes, CRP, procalcitonine, hémoculture, ionogramme sanguin, urée, créatinine, gaz du sang veineux, lactate, glycémie, TP, TCA, fibrinogène, ASAT, ALAT, bilirubine",
+   "pathologies": [
+    "Sepsis"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Sepsis",
+   "source": "Protocoles des urgences pédiatriques de Trousseau"
+  },
+  {
+   "id": "iu-urine",
+   "nom": "BU et ECBU",
+   "type": "Biologie",
+   "ligne": "Bandelette urinaire et ECBU (par sondage avant l'acquisition de la propreté)",
+   "pathologies": [
+    "Pyélonéphrite aiguë"
+   ],
+   "ordre": 20,
+   "statut": "À valider",
+   "groupe": "Infection urinaire fébrile",
+   "source": "Mémo infectio pédiatrique (GPIP)"
+  },
+  {
+   "id": "iu-sang",
+   "nom": "Bilan sanguin de l'infection urinaire fébrile",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : NFS, CRP, procalcitonine, créatinine, hémoculture (avant 3 mois ou signes de gravité)",
+   "pathologies": [
+    "Pyélonéphrite aiguë"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Infection urinaire fébrile",
+   "source": "Mémo infectio pédiatrique (GPIP)"
+  },
+  {
+   "id": "iu-echo",
+   "nom": "Échographie rénale et des voies urinaires",
+   "type": "Imagerie",
+   "ligne": "Échographie rénale et des voies urinaires",
+   "pathologies": [
+    "Pyélonéphrite aiguë"
+   ],
+   "ordre": 60,
+   "statut": "À valider",
+   "groupe": "Infection urinaire fébrile"
+  },
+  {
+   "id": "cystite-ecbu",
+   "nom": "ECBU (cystite)",
+   "type": "Biologie",
+   "ligne": "Bandelette urinaire et ECBU avec antibiogramme",
+   "pathologies": [
+    "Cystite"
+   ],
+   "ordre": 20,
+   "statut": "À valider"
+  },
+  {
+   "id": "deshy-sang",
+   "nom": "Bilan sanguin de la déshydratation",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : ionogramme sanguin, urée, créatinine, glycémie, gaz du sang veineux",
+   "pathologies": [
+    "Déshydratation",
+    "Gastro-entérite aiguë"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Déshydratation",
+   "source": "Protocoles des urgences pédiatriques de Trousseau"
+  },
+  {
+   "id": "copro",
+   "nom": "Coproculture",
+   "type": "Biologie",
+   "ligne": "Coproculture (diarrhée glairo-sanglante, fièvre élevée ou retour de voyage)",
+   "pathologies": [
+    "Gastro-entérite aiguë"
+   ],
+   "ordre": 30,
+   "statut": "À valider"
+  },
+  {
+   "id": "ioa-sang",
+   "nom": "Bilan sanguin de la boiterie fébrile",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : NFS, plaquettes, CRP, 2 hémocultures, CPK",
+   "pathologies": [
+    "Boiterie fébrile ou infection ostéo-articulaire"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Boiterie fébrile ou infection ostéo-articulaire",
+   "source": "Protocoles des urgences pédiatriques de Trousseau"
+  },
+  {
+   "id": "ioa-radio",
+   "nom": "Radiographie du segment douloureux",
+   "type": "Imagerie",
+   "ligne": "Radiographie du segment douloureux de face et de profil, et du bassin de face",
+   "pathologies": [
+    "Boiterie fébrile ou infection ostéo-articulaire"
+   ],
+   "ordre": 60,
+   "statut": "À valider",
+   "groupe": "Boiterie fébrile ou infection ostéo-articulaire",
+   "source": "Protocoles des urgences pédiatriques de Trousseau"
+  },
+  {
+   "id": "ioa-echo",
+   "nom": "Échographie de hanche",
+   "type": "Imagerie",
+   "ligne": "Échographie de hanche (recherche d'épanchement)",
+   "pathologies": [
+    "Boiterie fébrile ou infection ostéo-articulaire"
+   ],
+   "ordre": 61,
+   "statut": "À valider",
+   "groupe": "Boiterie fébrile ou infection ostéo-articulaire",
+   "source": "Protocoles des urgences pédiatriques de Trousseau"
+  },
+  {
+   "id": "boit-sang",
+   "nom": "Bilan sanguin de la boiterie non fébrile",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : NFS, plaquettes, CRP",
+   "pathologies": [
+    "Boiterie non fébrile"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Boiterie non fébrile"
+  },
+  {
+   "id": "boit-radio",
+   "nom": "Radiographies du bassin et des hanches",
+   "type": "Imagerie",
+   "ligne": "Radiographies du bassin de face et des deux hanches de profil",
+   "pathologies": [
+    "Boiterie non fébrile"
+   ],
+   "ordre": 60,
+   "statut": "À valider",
+   "groupe": "Boiterie non fébrile"
+  },
+  {
+   "id": "pneumo-radio",
+   "nom": "Radiographie de thorax",
+   "type": "Imagerie",
+   "ligne": "Radiographie de thorax de face",
+   "pathologies": [
+    "Pneumonie",
+    "Pneumonie atypique"
+   ],
+   "ordre": 60,
+   "statut": "À valider",
+   "groupe": "Pneumonie",
+   "source": "Mémo infectio pédiatrique (GPIP)"
+  },
+  {
+   "id": "purpf-sang",
+   "nom": "Bilan sanguin du purpura fébrile",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : NFS, plaquettes, CRP, procalcitonine, hémoculture, TP, TCA, fibrinogène",
+   "pathologies": [
+    "Purpura fébrile"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Purpura fébrile",
+   "source": "Protocoles des urgences pédiatriques de Trousseau",
+   "aVerifier": "ne jamais retarder l'antibiothérapie en cas de purpura fulminans."
+  },
+  {
+   "id": "purpnf-sang",
+   "nom": "Bilan sanguin du purpura non fébrile",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : NFS, plaquettes, frottis sanguin, TP, TCA, fibrinogène",
+   "pathologies": [
+    "Purpura non fébrile"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Purpura non fébrile"
+  },
+  {
+   "id": "purpnf-bu",
+   "nom": "Bandelette urinaire (purpura)",
+   "type": "Biologie",
+   "ligne": "Bandelette urinaire (hématurie, protéinurie)",
+   "pathologies": [
+    "Purpura non fébrile"
+   ],
+   "ordre": 20,
+   "statut": "À valider",
+   "groupe": "Purpura non fébrile"
+  },
+  {
+   "id": "anemie-sang",
+   "nom": "Bilan sanguin de l'anémie",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : NFS, plaquettes, réticulocytes, frottis sanguin, ferritine, CRP",
+   "pathologies": [
+    "Anémie"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Anémie"
+  },
+  {
+   "id": "hemolyse-sang",
+   "nom": "Bilan d'hémolyse",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : NFS, réticulocytes, LDH, haptoglobine, bilirubine totale et libre, test de Coombs direct, groupe sanguin, rhésus, RAI",
+   "pathologies": [
+    "Hémolyse"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Hémolyse"
+  },
+  {
+   "id": "kawa-sang",
+   "nom": "Bilan sanguin de Kawasaki",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : NFS, plaquettes, CRP, VS, albumine, natrémie, ASAT, ALAT, gamma-GT",
+   "pathologies": [
+    "Kawasaki"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Kawasaki"
+  },
+  {
+   "id": "kawa-bu",
+   "nom": "Bandelette urinaire (leucocyturie)",
+   "type": "Biologie",
+   "ligne": "Bandelette urinaire (leucocyturie aseptique)",
+   "pathologies": [
+    "Kawasaki"
+   ],
+   "ordre": 20,
+   "statut": "À valider",
+   "groupe": "Kawasaki"
+  },
+  {
+   "id": "kawa-echo",
+   "nom": "Échocardiographie",
+   "type": "Autre examen",
+   "ligne": "Échocardiographie (coronaires)",
+   "pathologies": [
+    "Kawasaki"
+   ],
+   "ordre": 70,
+   "statut": "À valider",
+   "groupe": "Kawasaki"
+  },
+  {
+   "id": "malaise-sang",
+   "nom": "Bilan sanguin du malaise",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : glycémie, ionogramme sanguin, calcium, magnésium",
+   "pathologies": [
+    "Malaise ou première convulsion non fébrile"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Malaise ou première convulsion non fébrile",
+   "source": "Protocoles des urgences pédiatriques de Trousseau"
+  },
+  {
+   "id": "malaise-ecg",
+   "nom": "Électrocardiogramme",
+   "type": "Autre examen",
+   "ligne": "Électrocardiogramme (QT corrigé)",
+   "pathologies": [
+    "Malaise ou première convulsion non fébrile"
+   ],
+   "ordre": 70,
+   "statut": "À valider",
+   "groupe": "Malaise ou première convulsion non fébrile"
+  },
+  {
+   "id": "abdo-sang",
+   "nom": "Bilan sanguin de la douleur abdominale",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : NFS, CRP, lipase, ASAT, ALAT, bêta-HCG (adolescente)",
+   "pathologies": [
+    "Douleur abdominale aiguë"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Douleur abdominale aiguë",
+   "source": "Protocoles des urgences pédiatriques de Trousseau"
+  },
+  {
+   "id": "abdo-bu",
+   "nom": "Bandelette urinaire (douleur abdominale)",
+   "type": "Biologie",
+   "ligne": "Bandelette urinaire",
+   "pathologies": [
+    "Douleur abdominale aiguë"
+   ],
+   "ordre": 20,
+   "statut": "À valider",
+   "groupe": "Douleur abdominale aiguë"
+  },
+  {
+   "id": "abdo-echo",
+   "nom": "Échographie abdominale",
+   "type": "Imagerie",
+   "ligne": "Échographie abdominale et pelvienne (appendicite, invagination)",
+   "pathologies": [
+    "Douleur abdominale aiguë"
+   ],
+   "ordre": 60,
+   "statut": "À valider",
+   "groupe": "Douleur abdominale aiguë"
+  },
+  {
+   "id": "acido-sang",
+   "nom": "Bilan sanguin de l'acidocétose",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : glycémie, cétonémie, gaz du sang veineux, ionogramme sanguin, urée, créatinine, phosphore, calcium",
+   "pathologies": [
+    "Acidocétose diabétique"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Acidocétose diabétique"
+  },
+  {
+   "id": "ictere-sang",
+   "nom": "Bilan sanguin de l'ictère du nourrisson",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : bilirubine totale et libre (et conjuguée), NFS, réticulocytes, groupe sanguin, rhésus, test de Coombs direct, ASAT, ALAT, gamma-GT",
+   "pathologies": [
+    "Ictère du nourrisson"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Ictère du nourrisson"
+  },
+  {
+   "id": "intox-sang",
+   "nom": "Bilan sanguin de l'intoxication",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : paracétamolémie, alcoolémie, glycémie, ionogramme sanguin, gaz du sang veineux, lactate",
+   "pathologies": [
+    "Intoxication"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Intoxication"
+  },
+  {
+   "id": "intox-ecg",
+   "nom": "Électrocardiogramme (intoxication)",
+   "type": "Autre examen",
+   "ligne": "Électrocardiogramme",
+   "pathologies": [
+    "Intoxication"
+   ],
+   "ordre": 70,
+   "statut": "À valider",
+   "groupe": "Intoxication"
+  },
+  {
+   "id": "mni-sang",
+   "nom": "Bilan sanguin de la mononucléose",
+   "type": "Biologie",
+   "ligne": "Prélèvement sanguin : NFS, plaquettes, frottis sanguin, MNI-test, sérologie EBV, ASAT, ALAT",
+   "pathologies": [
+    "Mononucléose"
+   ],
+   "ordre": 10,
+   "statut": "À valider",
+   "groupe": "Mononucléose"
+  },
+  {
+   "id": "coq-pcr",
+   "nom": "PCR coqueluche",
+   "type": "Biologie",
+   "ligne": "PCR Bordetella pertussis sur aspiration ou écouvillonnage nasopharyngé",
+   "pathologies": [
+    "Coqueluche"
+   ],
+   "ordre": 30,
+   "statut": "À valider",
+   "groupe": "Coqueluche"
+  },
+  {
+   "id": "rx-cheville",
+   "nom": "Radiographie de cheville",
+   "type": "Imagerie",
+   "ligne": "Radiographie de la cheville [droite ou gauche] de face et de profil",
+   "pathologies": [
+    "Entorse de cheville"
+   ],
+   "ordre": 60,
+   "statut": "À valider",
+   "aVerifier": "indication selon les critères d'Ottawa."
+  },
+  {
+   "id": "kine-cheville",
+   "nom": "Rééducation de la cheville",
+   "type": "Kinésithérapie",
+   "ligne": "Rééducation de la cheville [droite ou gauche] : 6 séances de travail proprioceptif, renforcement des muscles éverseurs et sevrage progressif de l'orthèse, à débuter à partir du 5e jour",
+   "pathologies": [
+    "Entorse de cheville"
+   ],
+   "ordre": 80,
+   "statut": "À valider",
+   "source": "Protocoles des urgences pédiatriques de Trousseau"
+  },
+  {
+   "id": "rx-poignet",
+   "nom": "Radiographie du poignet",
+   "type": "Imagerie",
+   "ligne": "Radiographie du poignet [droit ou gauche] de face et de profil",
+   "pathologies": [
+    "Traumatisme du poignet"
+   ],
+   "ordre": 60,
+   "statut": "À valider"
+  },
+  {
+   "id": "rx-genou",
+   "nom": "Radiographie du genou",
+   "type": "Imagerie",
+   "ligne": "Radiographie du genou [droit ou gauche] de face et de profil",
+   "pathologies": [
+    "Traumatisme du genou"
+   ],
+   "ordre": 60,
+   "statut": "À valider",
+   "source": "Protocoles des urgences pédiatriques de Trousseau"
+  },
+  {
+   "id": "rx-coude",
+   "nom": "Radiographie du coude",
+   "type": "Imagerie",
+   "ligne": "Radiographie du coude [droit ou gauche] de face et de profil",
+   "pathologies": [
+    "Traumatisme du coude ou de l'épaule"
+   ],
+   "ordre": 60,
+   "statut": "À valider"
+  },
+  {
+   "id": "rx-clavicule",
+   "nom": "Radiographie de la clavicule",
+   "type": "Imagerie",
+   "ligne": "Radiographie de la clavicule [droite ou gauche] de face",
+   "pathologies": [
+    "Fracture de la clavicule"
+   ],
+   "ordre": 60,
+   "statut": "À valider"
+  },
+  {
+   "id": "rx-doigt",
+   "nom": "Radiographie du doigt",
+   "type": "Imagerie",
+   "ligne": "Radiographie de la main [droite ou gauche] de face et de trois quarts",
+   "pathologies": [
+    "Traumatisme des doigts"
+   ],
+   "ordre": 60,
+   "statut": "À valider",
+   "source": "Protocoles des urgences pédiatriques de Trousseau"
+  },
+  {
+   "id": "ide-plaie",
+   "nom": "Soins de plaie à domicile",
+   "type": "Soins infirmiers",
+   "ligne": "Soins infirmiers à domicile : nettoyage et pansement de la plaie tous les 2 jours jusqu'à cicatrisation",
+   "pathologies": [
+    "Morsure"
+   ],
+   "ordre": 90,
+   "statut": "À valider"
+  }
+ ],
+ "packs": [
+  {
+   "id": "pk-angine",
+   "nom": "Angine bactérienne",
+   "pathologies": [
+    "Angine"
+   ],
+   "lignes": [
+    "amox-angine",
+    "para-susp",
+    "cs-antibio"
+   ],
+   "statut": "À valider"
+  },
+  {
+   "id": "pk-oma",
+   "nom": "OMA purulente",
+   "pathologies": [
+    "Otite moyenne aiguë purulente"
+   ],
+   "lignes": [
+    "amox-oma",
+    "para-susp",
+    "serum-nez",
+    "cs-antibio"
+   ],
+   "statut": "À valider"
+  },
+  {
+   "id": "pk-asthme",
+   "nom": "Sortie après crise d'asthme",
+   "pathologies": [
+    "Crise d'asthme"
+   ],
+   "lignes": [
+    "salbu-asthme",
+    "chambre",
+    "pred-5",
+    "cs-asthme"
+   ],
+   "statut": "À valider"
+  },
+  {
+   "id": "pk-gea",
+   "nom": "Gastro-entérite du nourrisson",
+   "pathologies": [
+    "Gastro-entérite aiguë"
+   ],
+   "lignes": [
+    "sro",
+    "para-susp",
+    "cs-gea"
+   ],
+   "statut": "À valider"
+  },
+  {
+   "id": "pk-bronchiolite",
+   "nom": "Bronchiolite à domicile",
+   "pathologies": [
+    "Bronchiolite"
+   ],
+   "lignes": [
+    "serum-nez",
+    "para-susp",
+    "cs-bronchiolite"
+   ],
+   "statut": "À valider"
+  },
+  {
+   "id": "pk-fievre",
+   "nom": "Fièvre de l'enfant",
+   "pathologies": [
+    "Fièvre"
+   ],
+   "lignes": [
+    "para-susp",
+    "cs-fievre"
+   ],
+   "statut": "À valider"
+  },
+  {
+   "id": "pk-entorse",
+   "nom": "Entorse de cheville bénigne",
+   "pathologies": [
+    "Entorse de cheville"
+   ],
+   "lignes": [
+    "orthese-cheville",
+    "cannes",
+    "para-susp",
+    "ibu-susp-trauma",
+    "cs-entorse"
+   ],
+   "examens": [
+    "kine-cheville"
+   ],
+   "statut": "À valider"
+  },
+  {
+   "id": "pk-poignet",
+   "nom": "Motte de beurre du poignet",
+   "pathologies": [
+    "Traumatisme du poignet"
+   ],
+   "lignes": [
+    "attelle-poignet",
+    "para-susp",
+    "ibu-susp-trauma",
+    "cs-trauma"
+   ],
+   "statut": "À valider"
+  }
+ ]
+}
