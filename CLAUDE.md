@@ -15,7 +15,8 @@ Module d'aide à la prescription inspiré du module d'ordonnance de dermatologie
 
 - `index.html` : tout le module (HTML, CSS, JS), sans dépendance ni CDN. Compatible iframe Notion : boutons d'au moins 42 px, pas d'`alert()`, copie avec repli sur `execCommand`.
 - Logique pure entre `// === LOGIQUE DEBUT ===` et `// === LOGIQUE FIN ===`, sans accès au DOM : c'est elle que testent les tests (`node:vm`).
-- `scripts/generer-donnees.py` : source des données. `data/medicaments.json` en est généré (`python3 scripts/generer-donnees.py`) ; ne pas modifier le JSON à la main.
+- Source des données : les bases Notion de la page « Ordonnances de pédiatrie générale et urgences » (WikiPédiatrie) : Pathologies, Médicaments et matériel, Examens, Packs. `scripts/export-notion.mjs` les exporte vers `data/medicaments.json` (workflow `publier.yml`, chaque nuit et à la demande) ; ne pas modifier le JSON à la main. Pour changer une donnée, la modifier dans Notion.
+- Le jeton Notion n'existe que dans le secret GitHub `NOTION_TOKEN`. Ne jamais le demander, l'afficher ni l'écrire dans un fichier.
 - `data/certificats.json` : certificats (texte avec champs `{cle}`, champs `date`, `jours`, `choix`, `texte` ; `{fin}` et `{date}` calculés).
 - `fiches/fiches.json` et `fiches/pdf/` : fiches conseils en PDF (voir `fiches/pdf/LISEZMOI.md`). Les fiches texte viennent du champ `conseilsDetailles` des pathologies.
 
@@ -37,5 +38,5 @@ Familles : 1 Anti-infectieux, 2 Antalgiques et antipyrétiques, 3 Respiratoire e
 ## Publication
 
 - `.github/workflows/tests.yml` : tests sur chaque push de toutes les branches.
-- `.github/workflows/publier.yml` : tests puis GitHub Pages sur `main`.
+- `.github/workflows/publier.yml` : export Notion, tests, enregistrement des données puis GitHub Pages (push sur `main`, chaque nuit, à la demande).
 - Commits en français.

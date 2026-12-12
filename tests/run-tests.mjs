@@ -377,8 +377,49 @@ for (const f of fiches) {
   try { await access(new URL("fiches/pdf/" + f.fichier, racine)); } catch (e) { echecs.push("Fiche PDF absente : fiches/pdf/" + f.fichier); }
   n++;
 }
+// ---------- Export de la base Notion (scripts/export-notion.mjs), sans appel réseau ----------
+const X = await import(new URL("scripts/export-notion.mjs", racine));
+const scriptExport = await lire("scripts/export-notion.mjs");
+const txt = (s) => ({ type: "rich_text", rich_text: s == null ? [] : [{ plain_text: String(s) }] });
+const rel = (ids) => ({ type: "relation", relation: ids.map((id) => ({ id })) });
+const tables = { pathologies: new Map([["p1", "Crise d'asthme"], ["p2", "Infection urinaire"]]),
+  lignes: new Map([["a1", "salbu"], ["a2", "chambre"]]), examens: new Map([["e1", "kine"]]) };
+test("Export Notion : durées proposées lues dans le texte", () => {
+  assert.deepEqual(Array.from(X.lireDurees("5, 10")), [5, 10]);
+  assert.deepEqual(Array.from(X.lireDurees("10 ; 5 ; 5")), [5, 10]);
+  assert.deepEqual(Array.from(X.lireDurees("")), []);
+});
+test("Export Notion : ligne convertie (identifiant, relations, liens dans les deux sens, champs vides retirés)", () => {
+  const page = { id: "a2", properties: { Nom: { type: "title", title: [{ plain_text: "Chambre d'inhalation" }] }, Identifiant: txt("chambre"),
+    "Ligne d'ordonnance": txt("Chambre d'inhalation : 1"), Famille: { type: "select", select: { name: "7. Matériel et dispositifs" } },
+    "Durées proposées": txt(""), "Durée par défaut (jours)": { type: "number", number: null }, Pathologies: rel(["p1"]),
+    "Lignes liées": rel([]), "Lignes liées (retour)": rel(["a1"]) } };
+  const l = X.convertirLigne(page, tables);
+  assert.equal(l.id, "chambre");
+  assert.deepEqual(Array.from(l.pathologies), ["Crise d'asthme"]);
+  assert.deepEqual(Array.from(l.liees), ["salbu"]);
+  assert.equal(l.molecule, "");
+  assert.ok(!("durees" in l) && !("duree" in l));
+  assert.equal(X.convertirLigne({ id: "z", properties: { Identifiant: txt("vide") } }, tables), null);
+});
+test("Export Notion : examen rattaché à son cadre, pack traduit en identifiants", () => {
+  const e = X.convertirExamen({ id: "e1", properties: { Nom: { type: "title", title: [{ plain_text: "ECBU" }] }, Identifiant: txt("iu-urine"),
+    "Ligne d'ordonnance": txt("ECBU"), "Cadre diagnostique": txt("Infection urinaire fébrile"), Pathologies: rel(["p2"]) } }, tables);
+  assert.deepEqual(Array.from(e.pathologies), ["Infection urinaire fébrile", "Infection urinaire"]);
+  assert.equal(e.type, "Autre examen");
+  const k = X.convertirPack({ id: "k", properties: { Nom: { type: "title", title: [{ plain_text: "Entorse" }] }, Identifiant: txt("pk"),
+    Lignes: rel(["a1", "a2"]), Examens: rel(["e1"]), Pathologie: rel(["p1"]) } }, tables);
+  assert.deepEqual(Array.from(k.lignes), ["salbu", "chambre"]);
+  assert.deepEqual(Array.from(k.examens), ["kine"]);
+});
+test("Export Notion : un export vide ou incohérent est refusé", () => {
+  assert.ok(X.erreursExport({ pathologies: [], lignes: [], examens: [], packs: [] }).length >= 2);
+  const l = { id: "x", pathologies: ["A"] };
+  assert.ok(X.erreursExport({ pathologies: [{ nom: "A" }], lignes: [l, l], examens: [], packs: [] }).some((m) => m.includes("double")));
+  assert.deepEqual(X.erreursExport({ pathologies: donnees.pathologies, lignes: donnees.lignes, examens: donnees.examens, packs: donnees.packs }), []);
+});
 test("Aucun tiret long dans le module ni dans les données", () => {
-  for (const [nom, texte] of [["index.html", html], ["data/medicaments.json", JSON.stringify(donnees)], ["data/certificats.json", JSON.stringify(certificats)]]) {
+  for (const [nom, texte] of [["index.html", html], ["scripts/export-notion.mjs", scriptExport], ["data/medicaments.json", JSON.stringify(donnees)], ["data/certificats.json", JSON.stringify(certificats)]]) {
     assert.ok(!texte.includes("\u2014"), "tiret long dans " + nom);
   }
 });

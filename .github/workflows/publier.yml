@@ -1,14 +1,19 @@
 name: Publier
 
-# Publication sur GitHub Pages à chaque push sur main, ou à la demande (onglet Actions, bouton "Run workflow").
-# Un test en échec bloque la mise en ligne.
+# Synchronise la base Notion puis publie sur GitHub Pages. Un test en échec bloque la mise en ligne.
+# Déclencheurs :
+# - chaque push sur main ;
+# - chaque nuit (synchronisation de la base Notion) ;
+# - à la demande : onglet Actions, "Publier", bouton "Run workflow".
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "23 2 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -27,8 +32,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Exporter la base Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ]; then
+            echo "::warning::Secret NOTION_TOKEN absent : synchronisation Notion ignorée, publication des données existantes."
+          else
+            node scripts/export-notion.mjs
+          fi
       - name: Tester le module
         run: node tests/run-tests.mjs
+      - name: Enregistrer les données mises à jour
+        run: |
+          if git diff --quiet -- data/; then
+            echo "Données inchangées."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/medicaments.json
+            git commit -m "Synchronisation de la base Notion"
+            git push
+          fi
       - name: Préparer le site
         run: |
           mkdir -p _site
