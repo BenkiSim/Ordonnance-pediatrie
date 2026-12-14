@@ -373,6 +373,10 @@ test("Données : certificats complets", () => {
 test("Données : fiches PDF déclarées présentes dans fiches/pdf/", () => {
   assert.equal(M.fichesPdfValides(fiches).length, fiches.length, "fiche mal déclarée dans fiches/fiches.json");
 });
+test("Données : pathologies des fiches PDF présentes dans la base", () => {
+  const noms = new Set(donnees.pathologies.map((p) => p.nom));
+  for (const f of fiches) for (const p of f.pathologies || []) assert.ok(noms.has(p), "pathologie inconnue dans fiches/fiches.json : " + p + " (" + f.fichier + ")");
+});
 for (const f of fiches) {
   try { await access(new URL("fiches/pdf/" + f.fichier, racine)); } catch (e) { echecs.push("Fiche PDF absente : fiches/pdf/" + f.fichier); }
   n++;

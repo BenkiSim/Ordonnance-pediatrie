@@ -1,3 +1,9 @@
 {
- "fiches": []
+ "fiches": [
+  { "titre": "Asthme : plan d'action", "fichier": "asthme-plan-action.pdf", "pathologies": ["Crise d'asthme"] },
+  { "titre": "Utilisation d'une chambre d'inhalation", "fichier": "chambre-inhalation.pdf", "pathologies": ["Crise d'asthme"] },
+  { "titre": "Bronchiolite : traitement à domicile", "fichier": "bronchiolite.pdf", "pathologies": ["Bronchiolite"] },
+  { "titre": "Constipation de l'enfant", "fichier": "constipation.pdf", "pathologies": ["Constipation"] },
+  { "titre": "Anaphylaxie : plan d'action (PAI)", "fichier": "anaphylaxie-plan-action.pdf", "pathologies": ["Urticaire aiguë"] }
+ ]
 }
