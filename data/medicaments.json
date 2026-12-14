@@ -1,8 +1,17 @@
 {
-  "misAJour": "2026-12-12",
+  "misAJour": "2026-12-14",
   "avertissement": "Version de démonstration : toutes les lignes sont à valider par un pédiatre avant usage clinique. Doses, durées et remboursements à vérifier.",
   "source": "Notion, WikiPédiatrie : Ordonnances de pédiatrie générale et urgences",
   "pathologies": [
+    {
+      "nom": "Adénite cervicale aiguë",
+      "synonymes": [
+        "adénite",
+        "adénopathie cervicale",
+        "ganglion du cou"
+      ],
+      "conseilsDetailles": "- Donner l'antibiotique jusqu'au bout du traitement.\n- Reconsulter dans 48 à 72 heures si la fièvre persiste, si le ganglion grossit ou en cas de difficulté à ouvrir la bouche, à avaler, à respirer ou à tourner la tête.\n- Consultation de contrôle une semaine après la fin de l'antibiotique : le ganglion met longtemps à disparaître.\n- Pas d'ibuprofène."
+    },
     {
       "nom": "Angine",
       "synonymes": [
@@ -119,6 +128,13 @@
         "morsure de chien",
         "morsure de chat"
       ]
+    },
+    {
+      "nom": "Otite externe",
+      "synonymes": [
+        "otite du baigneur"
+      ],
+      "conseilsDetailles": "- Tiédir le flacon dans la main avant l'instillation, tête penchée sur le côté pendant quelques minutes.\n- Pas de piscine ni de baignade pendant 7 à 10 jours.\n- Protéger l'oreille de l'eau sous la douche.\n- Reconsulter si la douleur augmente, si l'oreille coule ou en cas de fièvre."
     },
     {
       "nom": "Otite moyenne aiguë purulente",
@@ -241,6 +257,70 @@
       ]
     },
     {
+      "id": "aug-adenite",
+      "nom": "Amoxicilline-acide clavulanique, adénite (TDR négatif)",
+      "molecule": "amoxicilline et acide clavulanique",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Augmentin 100 mg/12,5 mg par mL (amoxicilline et acide clavulanique) poudre pour suspension buvable : {mL} mL 3 fois par jour pendant {jours} jours",
+      "doseMgKg": 80,
+      "prises": 3,
+      "concentration": 100,
+      "arrondi": 0.5,
+      "doseMax": 3000,
+      "duree": 10,
+      "durees": [
+        10
+      ],
+      "aideDuree": "10 jours si TDR streptocoque négatif (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "consignes": "À prendre en début de repas.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Nombre de prises : 3 sur la page adénite de Trousseau nov. 2026, 2 sur la page antibiothérapie du même livret.",
+      "pathologies": [
+        "Adénite cervicale aiguë"
+      ]
+    },
+    {
+      "id": "aug-cystite",
+      "nom": "Amoxicilline-acide clavulanique, cystite",
+      "molecule": "amoxicilline et acide clavulanique",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Augmentin 100 mg/12,5 mg par mL (amoxicilline et acide clavulanique) poudre pour suspension buvable : {mL} mL 3 fois par jour pendant {jours} jours",
+      "doseMgKg": 80,
+      "prises": 3,
+      "concentration": 100,
+      "arrondi": 0.5,
+      "doseMax": 3000,
+      "duree": 5,
+      "durees": [
+        5
+      ],
+      "aideDuree": "5 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "consignes": "À prendre en début de repas.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "1re intention sur la page cystite de Trousseau nov. 2026, mais alternative sur la page antibiothérapie du même livret (qui place le cotrimoxazole en premier). Pas chez le garçon pubère (diffusion prostatique insuffisante).",
+      "pathologies": [
+        "Cystite"
+      ]
+    },
+    {
       "id": "aug-dhd",
       "nom": "Amoxicilline-acide clavulanique, dermohypodermite",
       "molecule": "amoxicilline et acide clavulanique",
@@ -278,17 +358,18 @@
       "molecule": "amoxicilline et acide clavulanique",
       "famille": "1. Anti-infectieux",
       "situation": "Forme sévère ou échec",
-      "ligne": "Augmentin 100 mg/12,5 mg par mL (amoxicilline et acide clavulanique) poudre pour suspension buvable : {mL} mL 3 fois par jour pendant {jours} jours",
+      "ligne": "Augmentin 100 mg/12,5 mg par mL (amoxicilline et acide clavulanique) poudre pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
       "doseMgKg": 80,
-      "prises": 3,
+      "prises": 2,
       "concentration": 100,
       "arrondi": 0.5,
       "doseMax": 3000,
+      "duree": 10,
       "durees": [
         5,
         10
       ],
-      "aideDuree": "10 jours avant 2 ans ; 5 jours à partir de 2 ans",
+      "aideDuree": "Échec de l'amoxicilline : 10 jours ; otite et conjonctivite associées : 10 jours avant 2 ans, 5 jours après (Trousseau nov. 2026)",
       "ages": [
         "Nourrisson",
         "Enfant",
@@ -297,8 +378,9 @@
       "statutAMM": "AMM",
       "remboursement": "Remboursé",
       "consignes": "À prendre en début de repas.",
-      "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Modifié d'après Trousseau nov. 2026 : 80 mg/kg/j en 2 prises (3 prises auparavant).",
       "pathologies": [
         "Otite moyenne aiguë purulente"
       ]
@@ -352,7 +434,7 @@
         5,
         7
       ],
-      "aideDuree": "3 à 7 jours selon la plaie (GPIP)",
+      "aideDuree": "5 à 7 jours, sauf dermabrasion (Trousseau nov. 2026) ; 3 à 7 jours selon la plaie (GPIP)",
       "ages": [
         "Nourrisson",
         "Enfant",
@@ -361,10 +443,71 @@
       "statutAMM": "AMM",
       "remboursement": "Remboursé",
       "consignes": "À prendre en début de repas.",
-      "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
       "pathologies": [
         "Morsure"
+      ]
+    },
+    {
+      "id": "aug-sinusite",
+      "nom": "Amoxicilline-acide clavulanique, sinusite (échec ou origine dentaire)",
+      "molecule": "amoxicilline et acide clavulanique",
+      "famille": "1. Anti-infectieux",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Augmentin 100 mg/12,5 mg par mL (amoxicilline et acide clavulanique) poudre pour suspension buvable : {mL} mL 3 fois par jour pendant {jours} jours",
+      "doseMgKg": 80,
+      "prises": 3,
+      "concentration": 100,
+      "arrondi": 0.5,
+      "doseMax": 3000,
+      "duree": 10,
+      "durees": [
+        10
+      ],
+      "aideDuree": "10 jours ; aussi en 1re intention pour une sinusite frontale ou sphénoïdale non compliquée, avec consultation à 48 heures (Trousseau nov. 2026)",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "consignes": "À prendre en début de repas.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "pathologies": [
+        "Sinusite aiguë"
+      ]
+    },
+    {
+      "id": "amox-adenite",
+      "nom": "Amoxicilline, adénite (TDR positif)",
+      "molecule": "amoxicilline",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Clamoxyl 500 mg/5 mL (amoxicilline) poudre pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+      "doseMgKg": 50,
+      "prises": 2,
+      "concentration": 100,
+      "arrondi": 0.5,
+      "doseMax": 2000,
+      "duree": 8,
+      "durees": [
+        8,
+        10
+      ],
+      "aideDuree": "8 à 10 jours si TDR streptocoque positif (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "pathologies": [
+        "Adénite cervicale aiguë"
       ]
     },
     {
@@ -413,7 +556,7 @@
         14,
         21
       ],
-      "aideDuree": "14 jours (GPIP)",
+      "aideDuree": "14 jours pour un érythème migrant, 21 jours pour un lymphocytome borrélien ; 1re intention sous 20 kg, au-delà en cas d'allergie à la doxycycline (Trousseau nov. 2026)",
       "ages": [
         "Nourrisson",
         "Enfant",
@@ -421,8 +564,9 @@
       ],
       "statutAMM": "AMM",
       "remboursement": "Remboursé",
-      "source": "Mémo infectio pédiatrique (GPIP)",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Dose maximale : 4 g/j selon Trousseau nov. 2026 (cas de l'allergie à la doxycycline), 3 g/j sur cette ligne.",
       "pathologies": [
         "Érythème migrant"
       ]
@@ -463,9 +607,9 @@
       "molecule": "amoxicilline",
       "famille": "1. Anti-infectieux",
       "situation": "Traitement de base",
-      "ligne": "Clamoxyl 500 mg/5 mL (amoxicilline) poudre pour suspension buvable : {mL} mL 3 fois par jour pendant {jours} jours",
+      "ligne": "Clamoxyl 500 mg/5 mL (amoxicilline) poudre pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
       "doseMgKg": 80,
-      "prises": 3,
+      "prises": 2,
       "concentration": 100,
       "arrondi": 0.5,
       "doseMax": 3000,
@@ -475,7 +619,7 @@
         7,
         10
       ],
-      "aideDuree": "5 jours (GPIP) ; 80 à 100 mg/kg/j, max 3 g/j",
+      "aideDuree": "5 jours ; 80 à 100 mg/kg/j en 2 prises, max 3 g/j (Trousseau nov. 2026 ; GPIP)",
       "ages": [
         "Nourrisson",
         "Enfant",
@@ -483,9 +627,8 @@
       ],
       "statutAMM": "AMM",
       "remboursement": "Remboursé",
-      "source": "Mémo infectio pédiatrique (GPIP)",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
-      "aVerifier": "nombre de prises (2 ou 3 par jour) à confirmer dans le mémo GPIP.",
       "pathologies": [
         "Pneumonie"
       ]
@@ -518,6 +661,34 @@
       "statut": "À valider",
       "pathologies": [
         "Sinusite aiguë"
+      ]
+    },
+    {
+      "id": "azyter-conj",
+      "nom": "Azithromycine collyre, conjonctivite (facteur de risque ou gravité)",
+      "molecule": "azithromycine",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Azyter 15 mg/g (azithromycine) collyre en récipient unidose : 1 goutte dans chaque œil atteint matin et soir pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        3
+      ],
+      "aideDuree": "3 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Nouveau-né",
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "consignes": "Réservé aux facteurs de risque ou signes de gravité ; en 1re intention, lavage au sérum physiologique seul. Prélèvement bactériologique et avis ophtalmologique.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Doublon de molécule avec les lignes d'azithromycine buvable : vérifier que le module ne signale pas à tort un doublon.",
+      "pathologies": [
+        "Conjonctivite"
       ]
     },
     {
@@ -584,11 +755,44 @@
       ]
     },
     {
+      "id": "azi-lyme",
+      "nom": "Azithromycine, érythème migrant (allergie)",
+      "molecule": "azithromycine",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Zithromax 40 mg/mL (azithromycine) poudre pour suspension buvable : {mL} mL en une prise par jour pendant {jours} jours",
+      "doseMgKg": 20,
+      "prises": 1,
+      "concentration": 40,
+      "arrondi": 0.25,
+      "doseMax": 500,
+      "duree": 5,
+      "durees": [
+        5,
+        10
+      ],
+      "aideDuree": "5 jours pour un érythème migrant, 10 jours pour un lymphocytome borrélien (Trousseau nov. 2026)",
+      "poidsMax": 20,
+      "ages": [
+        "Nourrisson",
+        "Enfant"
+      ],
+      "statutAMM": "À vérifier",
+      "remboursement": "Remboursé",
+      "consignes": "À prendre en une prise par jour, en dehors des repas.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Dose maximale de 500 mg/j non précisée par Trousseau pour cette indication ; indication hors du cadre habituel de l'AMM à confirmer.",
+      "pathologies": [
+        "Érythème migrant"
+      ]
+    },
+    {
       "id": "azi-pneumo",
       "nom": "Azithromycine, pneumonie atypique",
       "molecule": "azithromycine",
       "famille": "1. Anti-infectieux",
-      "situation": "Traitement de base",
+      "situation": "Alternative",
       "ligne": "Zithromax 40 mg/mL (azithromycine) poudre pour suspension buvable : {mL} mL en une prise par jour pendant {jours} jours",
       "doseMgKg": 20,
       "prises": 1,
@@ -608,10 +812,42 @@
       "statutAMM": "À vérifier",
       "remboursement": "Remboursé",
       "consignes": "À prendre en une prise par jour, en dehors des repas.",
-      "source": "Mémo infectio pédiatrique (GPIP)",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 place la clarithromycine en 1re intention et l'azithromycine en alternative (ligne passée de Traitement de base à Alternative).",
       "pathologies": [
         "Pneumonie atypique"
+      ]
+    },
+    {
+      "id": "cfx-cystite",
+      "nom": "Céfixime, cystite",
+      "molecule": "céfixime",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Oroken 100 mg/5 mL (céfixime) poudre pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+      "doseMgKg": 8,
+      "prises": 2,
+      "concentration": 20,
+      "arrondi": 0.5,
+      "doseMax": 400,
+      "duree": 5,
+      "durees": [
+        5
+      ],
+      "aideDuree": "5 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "dès 6 mois",
+      "remboursement": "Remboursé",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "pathologies": [
+        "Cystite"
       ]
     },
     {
@@ -674,6 +910,7 @@
       "consignes": "Contre-indiqué en cas d'allergie vraie aux céphalosporines.",
       "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Dose maximale : 200 mg/j dans l'angine selon Trousseau nov. 2026 (page angine), 400 mg/j sur cette ligne ; la page antibiothérapie du même livret ne donne pas de maximum. À trancher.",
       "pathologies": [
         "Angine"
       ]
@@ -764,11 +1001,71 @@
       ],
       "statutAMM": "AMM",
       "remboursement": "Remboursé",
-      "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
-      "aVerifier": "dose maximale : 500 mg/j dans l'angine selon Trousseau, 1 g/j dans d'autres sources ; le mémo GPIP cite 15 ou 30 mg/kg/j selon les passages.",
       "pathologies": [
         "Angine"
+      ]
+    },
+    {
+      "id": "clari-coqueluche",
+      "nom": "Clarithromycine, coqueluche",
+      "molecule": "clarithromycine",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Zeclar 25 mg/mL (clarithromycine) granulés pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+      "doseMgKg": 15,
+      "prises": 2,
+      "concentration": 25,
+      "arrondi": 0.5,
+      "doseMax": 1000,
+      "duree": 7,
+      "durees": [
+        7
+      ],
+      "aideDuree": "7 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Posologie chez le nouveau-né non couverte par cette ligne.",
+      "pathologies": [
+        "Coqueluche"
+      ]
+    },
+    {
+      "id": "clari-pneumo",
+      "nom": "Clarithromycine, pneumonie atypique",
+      "molecule": "clarithromycine",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Zeclar 25 mg/mL (clarithromycine) granulés pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+      "doseMgKg": 15,
+      "prises": 2,
+      "concentration": 25,
+      "arrondi": 0.5,
+      "doseMax": 1000,
+      "duree": 5,
+      "durees": [
+        5,
+        7
+      ],
+      "aideDuree": "5 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "pathologies": [
+        "Pneumonie atypique"
       ]
     },
     {
@@ -799,8 +1096,42 @@
       "consignes": "Boire abondamment pendant le traitement.",
       "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Place du cotrimoxazole incohérente dans Trousseau nov. 2026 : 1re intention sur la page antibiothérapie, alternative (allergie ou antibiogramme) sur la page cystite, qui place l'amoxicilline et acide clavulanique en 1re intention.",
       "pathologies": [
         "Cystite"
+      ]
+    },
+    {
+      "id": "bac-morsure",
+      "nom": "Cotrimoxazole, morsure (allergie, avant 8 ans)",
+      "molecule": "sulfaméthoxazole et triméthoprime",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Bactrim (sulfaméthoxazole et triméthoprime) suspension buvable 200 mg/40 mg pour 5 mL : {mL} mL matin et soir pendant {jours} jours",
+      "doseMgKg": 30,
+      "prises": 2,
+      "concentration": 40,
+      "arrondi": 0.5,
+      "doseMax": 1600,
+      "duree": 5,
+      "durees": [
+        5,
+        7
+      ],
+      "aideDuree": "5 à 7 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant"
+      ],
+      "statutAMM": "À vérifier",
+      "ageAMM": "dès 1 mois",
+      "remboursement": "Remboursé",
+      "consignes": "Boire abondamment pendant le traitement.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 donne 30 mg/kg/j sans préciser le nombre de prises (2 prises retenues comme pour les autres indications). Après 8 ans, Trousseau propose la doxycycline 4 mg/kg/j.",
+      "pathologies": [
+        "Morsure"
       ]
     },
     {
@@ -842,20 +1173,21 @@
       "nom": "Doxycycline, érythème migrant (8 ans et plus)",
       "molecule": "doxycycline",
       "famille": "1. Anti-infectieux",
-      "situation": "Alternative",
-      "ligne": "Doxy 100 mg (doxycycline) comprimé sécable : {unités} comprimé par jour en une prise, au milieu d'un repas avec un grand verre d'eau, pendant {jours} jours",
+      "situation": "Traitement de base",
+      "ligne": "Doxy 100 mg (doxycycline) comprimé sécable : {unités} comprimé matin et soir, au milieu d'un repas avec un grand verre d'eau, pendant {jours} jours",
       "doseMgKg": 4,
-      "prises": 1,
+      "prises": 2,
       "dosageUnitaire": 100,
       "arrondi": 0.5,
       "doseMax": 200,
-      "duree": 14,
+      "duree": 10,
       "durees": [
         10,
         14,
         21
       ],
-      "aideDuree": "14 jours (GPIP)",
+      "aideDuree": "10 jours pour un érythème migrant unique, 14 jours s'il est multiple, 21 jours pour un lymphocytome borrélien (Trousseau nov. 2026)",
+      "poidsMin": 20,
       "ages": [
         "Enfant",
         "Adolescent"
@@ -864,8 +1196,9 @@
       "ageAMM": "dès 8 ans",
       "remboursement": "Remboursé",
       "consignes": "Éviter l'exposition au soleil ; ne pas s'allonger dans l'heure qui suit la prise.",
-      "source": "Mémo infectio pédiatrique (GPIP)",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Modifié d'après Trousseau nov. 2026 : 1re intention à partir de 20 kg, 4 mg/kg/j en 2 prises (max 200 mg/j), 10 jours ; la ligne précédente indiquait 1 prise et 14 jours. Comprimé de 100 mg sécable : arrondi imprécis sous 25 kg. Avant 6 ans, Trousseau demande d'écrire « doxycycline diluable, seule galénique disponible, non substituable ».",
       "pathologies": [
         "Érythème migrant"
       ]
@@ -883,9 +1216,9 @@
       "statutAMM": "AMM",
       "ageAMM": "dès 12 ans (adolescente)",
       "remboursement": "Remboursé",
-      "source": "Mémo infectio pédiatrique (GPIP)",
+      "consignes": "Réservé à l'adolescente de plus de 12 ans ; inefficace sur Staphylococcus saprophyticus.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
-      "aVerifier": "âge minimal de l'AMM et place chez l'adolescente selon le GPIP.",
       "pathologies": [
         "Cystite"
       ]
@@ -939,12 +1272,12 @@
       "consignes": "Ne pas donner en cas de varicelle, de déshydratation ou d'infection de la peau ; à prendre au cours d'un repas.",
       "source": "Protocoles des urgences pédiatriques de la Timone",
       "statut": "À valider",
+      "aVerifier": "Sinusite retirée : AINS contre-indiqués dans la sinusite selon Trousseau nov. 2026 ; AINS déconseillés aussi en cas de pneumopathie et d'adénite.",
       "pathologies": [
         "Fièvre",
         "Douleur aiguë",
         "Angine",
         "Otite moyenne aiguë purulente",
-        "Sinusite aiguë",
         "Entorse de cheville",
         "Traumatisme du genou",
         "Traumatisme du poignet",
@@ -971,13 +1304,12 @@
       "consignes": "Ne pas donner en cas de varicelle, de déshydratation ou d'infection de la peau ; à prendre au cours d'un repas.",
       "source": "Protocoles des urgences pédiatriques de la Timone",
       "statut": "À valider",
-      "aVerifier": "nombre maximal de prises : 4 par jour (Advil, Timone) ou 3 à 4 prises (Trousseau, 20 à 30 mg/kg/j, max 1200 mg/j).",
+      "aVerifier": "Nombre maximal de prises : 4 par jour (Advil, Timone) ou 3 à 4 prises (Trousseau, 20 à 30 mg/kg/j, max 1200 mg/j). Sinusite retirée : AINS contre-indiqués dans la sinusite selon Trousseau nov. 2026 ; AINS déconseillés aussi en cas de pneumopathie et d'adénite.",
       "pathologies": [
         "Fièvre",
         "Douleur aiguë",
         "Angine",
-        "Otite moyenne aiguë purulente",
-        "Sinusite aiguë"
+        "Otite moyenne aiguë purulente"
       ]
     },
     {
@@ -1266,6 +1598,38 @@
       "consignes": "1 bouffée par 2 kg de poids, au plus 10 bouffées par prise ; consulter si besoin de reprendre la Ventoline moins de 4 heures après.",
       "source": "Protocoles des urgences pédiatriques de la Timone",
       "statut": "À valider",
+      "aVerifier": "Schéma de sortie différent selon les protocoles : Timone au poids (1 bouffée par 2 kg, 4 à 6 fois par jour) ; Trousseau nov. 2026 à dose fixe (4 bouffées 4 fois par jour pendant 7 jours, voir la ligne salbu-sortie).",
+      "pathologies": [
+        "Crise d'asthme"
+      ],
+      "liees": [
+        "chambre"
+      ]
+    },
+    {
+      "id": "salbu-sortie",
+      "nom": "Salbutamol, sortie après crise d'asthme (dose fixe)",
+      "molecule": "salbutamol",
+      "famille": "3. Respiratoire et anti-allergiques",
+      "situation": "Alternative",
+      "ligne": "Ventoline 100 microgrammes par dose (salbutamol) suspension pour inhalation en flacon pressurisé, avec chambre d'inhalation : 4 bouffées 4 fois par jour pendant {jours} jours, puis selon le plan d'action",
+      "duree": 7,
+      "durees": [
+        5,
+        7
+      ],
+      "aideDuree": "7 jours, décroissance selon la sévérité de la crise ; consultation chez le médecin traitant à 48 à 72 heures (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "consignes": "Toujours avec la chambre d'inhalation ; consulter si besoin de reprendre la Ventoline moins de 4 heures après.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Schéma à dose fixe de Trousseau, différent du schéma au poids de la Timone (ligne salbu-asthme) : choisir l'un des deux.",
       "pathologies": [
         "Crise d'asthme"
       ],
@@ -1292,7 +1656,7 @@
         5,
         7
       ],
-      "aideDuree": "4 à 7 jours au domicile (Timone)",
+      "aideDuree": "3 à 5 jours au total (Trousseau nov. 2026) ; 4 à 7 jours au domicile (Timone)",
       "poidsMin": 30,
       "ages": [
         "Enfant",
@@ -1300,11 +1664,45 @@
       ],
       "statutAMM": "AMM",
       "remboursement": "Remboursé",
-      "source": "Protocoles des urgences pédiatriques de la Timone",
+      "consignes": "Contre-indication relative en cas de varicelle ou de drépanocytose.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Protocoles des urgences pédiatriques de la Timone",
       "statut": "À valider",
-      "aVerifier": "dose maximale de 40 mg/j absente du protocole Timone (qui indique 1 mg/kg/j en une prise) ; à confirmer.",
+      "aVerifier": "Trousseau nov. 2026 indique 1 à 2 mg/kg/j (max 40 mg) ; la ligne calcule 1 mg/kg/j.",
       "pathologies": [
         "Crise d'asthme"
+      ]
+    },
+    {
+      "id": "pred-20-laryngite",
+      "nom": "Prednisolone 20 mg, laryngite (30 kg et plus)",
+      "molecule": "prednisolone",
+      "famille": "4. Corticoïdes",
+      "situation": "Traitement de base",
+      "ligne": "Solupred 20 mg (prednisolone) comprimé orodispersible : {unités} comprimés le matin en une prise, à dissoudre dans un peu d'eau, pendant {jours} jours",
+      "doseMgKg": 1,
+      "prises": 1,
+      "dosageUnitaire": 20,
+      "arrondi": 1,
+      "doseMax": 40,
+      "duree": 2,
+      "durees": [
+        1,
+        2
+      ],
+      "aideDuree": "1 mg/kg/j pendant 2 jours selon la sévérité, après la dose donnée aux urgences (Trousseau nov. 2026)",
+      "poidsMin": 30,
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "consignes": "Contre-indiqué en cas de varicelle ou de drépanocytose.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Dose maximale de 40 mg/j reprise de l'asthme, non précisée par Trousseau pour la laryngite.",
+      "pathologies": [
+        "Laryngite aiguë"
       ]
     },
     {
@@ -1326,7 +1724,7 @@
         5,
         7
       ],
-      "aideDuree": "4 à 7 jours au domicile (Timone)",
+      "aideDuree": "3 à 5 jours au total (Trousseau nov. 2026) ; 4 à 7 jours au domicile (Timone)",
       "ages": [
         "Nourrisson",
         "Enfant",
@@ -1334,11 +1732,72 @@
       ],
       "statutAMM": "AMM",
       "remboursement": "Remboursé",
-      "source": "Protocoles des urgences pédiatriques de la Timone",
+      "consignes": "Contre-indication relative en cas de varicelle ou de drépanocytose.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Protocoles des urgences pédiatriques de la Timone",
       "statut": "À valider",
-      "aVerifier": "dose maximale de 40 mg/j absente du protocole Timone (qui indique 1 mg/kg/j en une prise) ; à confirmer.",
+      "aVerifier": "Trousseau nov. 2026 indique 1 à 2 mg/kg/j (max 40 mg) ; la ligne calcule 1 mg/kg/j.",
       "pathologies": [
         "Crise d'asthme"
+      ]
+    },
+    {
+      "id": "pred-5-laryngite",
+      "nom": "Prednisolone 5 mg, laryngite",
+      "molecule": "prednisolone",
+      "famille": "4. Corticoïdes",
+      "situation": "Traitement de base",
+      "ligne": "Solupred 5 mg (prednisolone) comprimé orodispersible : {unités} comprimés le matin en une prise, à dissoudre dans un peu d'eau, pendant {jours} jours",
+      "doseMgKg": 1,
+      "prises": 1,
+      "dosageUnitaire": 5,
+      "arrondi": 1,
+      "doseMax": 40,
+      "duree": 2,
+      "durees": [
+        1,
+        2
+      ],
+      "aideDuree": "1 mg/kg/j pendant 2 jours selon la sévérité, après la dose donnée aux urgences (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "consignes": "Contre-indiqué en cas de varicelle ou de drépanocytose.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Dose maximale de 40 mg/j reprise de l'asthme, non précisée par Trousseau pour la laryngite.",
+      "pathologies": [
+        "Laryngite aiguë"
+      ]
+    },
+    {
+      "id": "macrogol-10",
+      "nom": "Macrogol 10 g, constipation (8 ans et plus)",
+      "molecule": "macrogol 4000",
+      "famille": "5. Digestif",
+      "situation": "Traitement de base",
+      "ligne": "Forlax 10 g (macrogol 4000) poudre pour solution buvable en sachet : 1 sachet par jour le matin dans un verre d'eau, dose à adapter pour obtenir des selles molles quotidiennes, pendant {jours} jours",
+      "durees": [
+        14,
+        30,
+        60,
+        90
+      ],
+      "aideDuree": "Au moins 2 mois, décroissance après 1 mois sans symptôme (Trousseau nov. 2026) ; au plus 3 mois chez l'enfant (AMM)",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "à partir de 8 ans",
+      "remboursement": "À vérifier",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Âge de l'AMM et posologie à vérifier dans le RCP ; Trousseau nov. 2026 cite les sachets de 4 g et de 10 g et une dose de départ de 0,5 à 1 g/kg/j.",
+      "pathologies": [
+        "Constipation"
       ]
     },
     {
@@ -1354,7 +1813,7 @@
         60,
         90
       ],
-      "aideDuree": "au plus 3 mois chez l'enfant (AMM)",
+      "aideDuree": "Au moins 2 mois, décroissance après 1 mois sans symptôme (Trousseau nov. 2026) ; au plus 3 mois chez l'enfant (AMM)",
       "ages": [
         "Nourrisson",
         "Enfant"
@@ -1362,8 +1821,9 @@
       "statutAMM": "AMM",
       "ageAMM": "de 6 mois à 8 ans",
       "remboursement": "À vérifier",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; RCP",
       "statut": "À valider",
-      "aVerifier": "posologie par âge (1 sachet de 6 mois à 1 an, 1 à 2 de 1 à 4 ans, 2 à 4 de 4 à 8 ans) à vérifier dans le RCP.",
+      "aVerifier": "Posologie par âge à vérifier dans le RCP ; Trousseau nov. 2026 propose de commencer à 0,5 à 1 g/kg/j puis d'augmenter. Durée : Trousseau recommande au moins 2 mois, l'AMM limite à 3 mois.",
       "pathologies": [
         "Constipation"
       ]
@@ -1386,6 +1846,32 @@
       "statut": "À valider",
       "pathologies": [
         "Gastro-entérite aiguë"
+      ]
+    },
+    {
+      "id": "ciloxadex-oe",
+      "nom": "Ciprofloxacine et dexaméthasone, otite externe",
+      "molecule": "ciprofloxacine et dexaméthasone",
+      "famille": "6. Soins locaux",
+      "situation": "Traitement de base",
+      "ligne": "Ciloxadex (ciprofloxacine et dexaméthasone) solution pour instillation auriculaire : 4 à 5 gouttes dans l'oreille [droite ou gauche] matin et soir pendant {jours} jours",
+      "duree": 7,
+      "durees": [
+        7
+      ],
+      "aideDuree": "7 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "consignes": "Pas de piscine ni de baignade pendant 7 à 10 jours.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Âge minimal de l'AMM, nom exact de la spécialité et remboursement à vérifier.",
+      "pathologies": [
+        "Otite externe"
       ]
     },
     {
@@ -1528,7 +2014,8 @@
         "Crise d'asthme"
       ],
       "liees": [
-        "salbu-asthme"
+        "salbu-asthme",
+        "salbu-sortie"
       ],
       "molecule": ""
     },
