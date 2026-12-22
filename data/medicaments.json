@@ -1,5 +1,5 @@
 {
-  "misAJour": "2026-12-14",
+  "misAJour": "2026-12-22",
   "avertissement": "Version de démonstration : toutes les lignes sont à valider par un pédiatre avant usage clinique. Doses, durées et remboursements à vérifier.",
   "source": "Notion, WikiPédiatrie : Ordonnances de pédiatrie générale et urgences",
   "pathologies": [
@@ -40,6 +40,20 @@
       "synonymes": []
     },
     {
+      "nom": "Corps étranger ou érosion superficielle de l'œil",
+      "synonymes": [
+        "corps étranger oculaire",
+        "corps étranger cornéen",
+        "érosion cornéenne",
+        "ulcère cornéen traumatique",
+        "kératite",
+        "coup d'ongle dans l'œil",
+        "ophtalmie des neiges",
+        "gaz lacrymogène"
+      ],
+      "conseilsDetailles": "- Ne pas frotter l'œil.\n- Mettre le collyre ou la pommade après s'être lavé les mains.\n- Consulter un ophtalmologiste en urgence en cas de baisse de la vision, de douleur qui augmente, de pus, ou si l'œil n'est pas guéri au bout de 48 heures.\n- Tout corps étranger projeté par un marteau ou un outil (bricolage) doit être vu en urgence par un ophtalmologiste."
+    },
+    {
       "nom": "Crise d'asthme",
       "synonymes": [
         "exacerbation d'asthme",
@@ -68,11 +82,31 @@
       ]
     },
     {
+      "nom": "Dysménorrhée",
+      "synonymes": [
+        "règles douloureuses",
+        "douleurs de règles",
+        "dysménorrhée primaire"
+      ],
+      "conseilsDetailles": "- Prendre le traitement dès le début des douleurs ou des règles.\n- Bouillotte chaude sur le ventre.\n- Consulter si les douleurs sont très intenses, ne cèdent pas au traitement, empêchent d'aller en cours, ou en cas de fièvre ou de pertes anormales."
+    },
+    {
       "nom": "Entorse de cheville",
       "synonymes": [
         "entorse"
       ],
       "conseilsDetailles": "- Les premiers jours : repos, glace (20 minutes, 3 à 4 fois par jour, sans contact direct avec la peau) et jambe surélevée.\n- Porter l'orthèse prescrite au moins 7 à 10 jours, tant que la rééducation n'a pas commencé.\n- La rééducation (6 séances) peut débuter vers le 5e jour, quand la douleur a diminué.\n- La consolidation demande environ 1 mois ; pas de sport pendant 60 jours.\n- Consulter en l'absence d'amélioration à 10 jours ou en cas d'entorses à répétition."
+    },
+    {
+      "nom": "Épigastralgies",
+      "synonymes": [
+        "douleur épigastrique",
+        "mal à l'estomac",
+        "dyspepsie",
+        "gastrite",
+        "brûlures d'estomac"
+      ],
+      "conseilsDetailles": "- Repas réguliers, éviter les aliments gras, épicés, les boissons gazeuses et la caféine.\n- Pas d'ibuprofène ni d'aspirine.\n- Revenir aux urgences en cas de vomissements répétés ou verts, de sang dans les vomissements ou les selles, de selles noires, de douleur intense ou qui réveille la nuit, ou de perte de poids."
     },
     {
       "nom": "Érythème migrant",
@@ -165,6 +199,17 @@
       ]
     },
     {
+      "nom": "Reflux gastro-oesophagien de l'enfant",
+      "synonymes": [
+        "RGO",
+        "reflux",
+        "pyrosis",
+        "brûlures d'estomac",
+        "régurgitations"
+      ],
+      "conseilsDetailles": "- Prendre l'Inexium le matin, à jeun, 30 minutes avant le petit déjeuner.\n- Arrêt progressif sur une semaine à la fin du traitement.\n- Consulter si les symptômes persistent après une semaine de traitement ou reviennent à l'arrêt, ou en cas de vomissements de sang ou de perte de poids."
+    },
+    {
       "nom": "Rhinopharyngite",
       "synonymes": [
         "rhume"
@@ -175,6 +220,18 @@
       "synonymes": [
         "sinusite maxillaire"
       ]
+    },
+    {
+      "nom": "Stomatite et gingivostomatite herpétique",
+      "synonymes": [
+        "gingivostomatite",
+        "stomatite",
+        "aphtose",
+        "aphtes",
+        "herpès buccal",
+        "primo-infection herpétique"
+      ],
+      "conseilsDetailles": "- Proposer souvent à boire, des aliments froids, mixés et non acides.\n- Donner l'antalgique de façon régulière, 20 minutes avant les repas.\n- Consulter en urgence si l'enfant ne boit plus, urine moins, est très fatigué ou si la fièvre persiste plus de 5 jours.\n- Ne pas toucher les lésions et se laver les mains (contagion, risque pour les yeux)."
     },
     {
       "nom": "Torticolis",
@@ -232,6 +289,120 @@
     }
   ],
   "lignes": [
+    {
+      "id": "aciclovir-stomatite",
+      "nom": "Aciclovir suspension, gingivostomatite herpétique",
+      "molecule": "aciclovir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Zovirax 200 mg/5 mL (aciclovir) suspension buvable : 5 mL (200 mg) 4 fois par jour pendant {jours} jours",
+      "duree": 5,
+      "durees": [
+        5
+      ],
+      "aideDuree": "5 jours, à débuter dans les 72 premières heures (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant"
+      ],
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "consignes": "Bien boire pendant le traitement.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 : pas de consensus chez l'immunocompétent ; débuté dans les 72 heures, il réduirait la durée des symptômes. Dose fixe de 200 mg 4 fois par jour quel que soit le poids, à valider ; statut AMM dans cette indication à vérifier.",
+      "pathologies": [
+        "Stomatite et gingivostomatite herpétique"
+      ]
+    },
+    {
+      "id": "aciclovir-varicelle",
+      "nom": "Aciclovir suspension, varicelle à risque",
+      "molecule": "aciclovir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Zovirax 200 mg/5 mL (aciclovir) suspension buvable : {mL} mL 4 fois par jour pendant {jours} jours",
+      "doseMgKg": 80,
+      "prises": 4,
+      "concentration": 40,
+      "arrondi": 0.5,
+      "doseMax": 3200,
+      "duree": 5,
+      "durees": [
+        5,
+        7
+      ],
+      "aideDuree": "5 à 7 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM selon l indication",
+      "remboursement": "À vérifier",
+      "consignes": "Bien boire pendant le traitement.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 : 20 mg/kg/6 h per os, au plus 3200 mg/j, 5 à 7 jours, dans la varicelle à risque ou après contage d'un sujet à risque. Indications précises, âge et AMM à vérifier ; pas d'indication dans la varicelle simple de l'enfant sain.",
+      "pathologies": [
+        "Varicelle"
+      ]
+    },
+    {
+      "id": "fucidine-impetigo",
+      "nom": "Acide fusidique crème, impétigo localisé",
+      "molecule": "acide fusidique",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Fucidine 2 % (acide fusidique) crème : 1 application sur les lésions après nettoyage à l'eau et au savon, 2 fois par jour pendant {jours} jours",
+      "duree": 5,
+      "durees": [
+        5,
+        7
+      ],
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "consignes": "Seulement si moins de 3 sites et moins de 5 % de la surface corporelle ; sinon antibiotique par voie orale.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Durée non précisée par Trousseau (5 jours proposés par analogie avec la mupirocine) ; remboursement à vérifier. La mupirocine reste le traitement de base (moins de résistances).",
+      "pathologies": [
+        "Impétigo localisé"
+      ]
+    },
+    {
+      "id": "fucithalmic",
+      "nom": "Acide fusidique gel ophtalmique, conjonctivite bactérienne",
+      "molecule": "acide fusidique",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Fucithalmic 1 % (acide fusidique) gel ophtalmique : 1 goutte dans [l'œil atteint ou les deux yeux] matin et soir pendant {jours} jours",
+      "duree": 6,
+      "durees": [
+        6,
+        7
+      ],
+      "aideDuree": "6 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "consignes": "Ne jamais associer deux collyres antibiotiques.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 écrit « Fucithalmic pommade » : la spécialité est un gel ophtalmique (collyre en gel), à vérifier. Âge de l'AMM et remboursement à vérifier.",
+      "pathologies": [
+        "Conjonctivite"
+      ]
+    },
     {
       "id": "amox-angine-cp",
       "nom": "Amoxicilline 1 g, angine (40 kg et plus)",
@@ -689,6 +860,33 @@
       "aVerifier": "Doublon de molécule avec les lignes d'azithromycine buvable : vérifier que le module ne signale pas à tort un doublon.",
       "pathologies": [
         "Conjonctivite"
+      ]
+    },
+    {
+      "id": "azyter-oeil",
+      "nom": "Azithromycine collyre, kératite ou érosion cornéenne",
+      "molecule": "azithromycine",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Azyter 15 mg/g (azithromycine) collyre en récipient unidose : 1 goutte dans l'œil [droit ou gauche] matin et soir pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        3
+      ],
+      "aideDuree": "3 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "consignes": "Si le test à la fluorescéine est positif (kératite, érosion), ou après gaz lacrymogène. Tout corps étranger non retiré par le lavage est adressé en ophtalmologie.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Statut AMM dans cette indication (traumatisme cornéen) et remboursement à vérifier.",
+      "pathologies": [
+        "Corps étranger ou érosion superficielle de l'œil"
       ]
     },
     {
@@ -1250,6 +1448,33 @@
       ]
     },
     {
+      "id": "rifamycine-collyre",
+      "nom": "Rifamycine collyre, conjonctivite bactérienne",
+      "molecule": "rifamycine",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Rifamycine Chibret (rifamycine) collyre : 1 goutte dans [l'œil atteint ou les deux yeux] 4 fois par jour pendant {jours} jours",
+      "duree": 7,
+      "durees": [
+        7
+      ],
+      "aideDuree": "7 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "consignes": "Colore les larmes en orange ; retirer les lentilles. Ne jamais associer deux collyres antibiotiques.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Nom exact de la spécialité, âge de l'AMM et remboursement à vérifier.",
+      "pathologies": [
+        "Conjonctivite"
+      ]
+    },
+    {
       "id": "ibu-200",
       "nom": "Ibuprofène 200 mg (12 ans et plus)",
       "molecule": "ibuprofène",
@@ -1284,6 +1509,43 @@
         "Traumatisme du coude ou de l'épaule",
         "Fracture de la clavicule",
         "Torticolis",
+        "Traumatisme des doigts",
+        "Stomatite et gingivostomatite herpétique",
+        "Dysménorrhée"
+      ]
+    },
+    {
+      "id": "ibu-400",
+      "nom": "Ibuprofène 400 mg (40 kg et plus)",
+      "molecule": "ibuprofène",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Traitement de base",
+      "ligne": "Ibuprofène 400 mg comprimé : 1 comprimé 3 fois par jour au cours des repas si douleur, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "poidsMin": 40,
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "consignes": "Pas en cas de varicelle, de déshydratation ou de pneumopathie ; ne pas associer à un autre anti-inflammatoire ni à l'aspirine.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 : 30 mg/kg/j en 3 à 4 prises, soit 1200 mg/j à 40 kg. Poids ou âge minimal selon la spécialité (30 kg ou 12 ans selon les RCP), à vérifier.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Dysménorrhée",
+        "Entorse de cheville",
+        "Traumatisme du genou",
+        "Traumatisme du poignet",
+        "Traumatisme du coude ou de l'épaule",
+        "Fracture de la clavicule",
+        "Torticolis",
         "Traumatisme des doigts"
       ]
     },
@@ -1309,7 +1571,8 @@
         "Fièvre",
         "Douleur aiguë",
         "Angine",
-        "Otite moyenne aiguë purulente"
+        "Otite moyenne aiguë purulente",
+        "Stomatite et gingivostomatite herpétique"
       ]
     },
     {
@@ -1345,6 +1608,95 @@
         "Fracture de la clavicule",
         "Torticolis",
         "Traumatisme des doigts"
+      ]
+    },
+    {
+      "id": "morphine-actiskenan",
+      "nom": "Morphine orale Actiskenan, douleur intense",
+      "molecule": "morphine",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Actiskenan (sulfate de morphine) comprimé orodispersible, en associant les dosages de 1, 2,5, 5 et 10 mg : {mg} mg 4 fois par jour, en espaçant les prises d'au moins 4 heures, 20 minutes avant les repas, si douleur intense, pendant {jours} jours",
+      "doseMgKg": 0.8,
+      "prises": 4,
+      "arrondi": 1,
+      "duree": 2,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "aideDuree": "2 jours, voire 3, au plus 5 (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "6 mois et plus",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance sécurisée"
+      ],
+      "consignes": "Après une dose d'essai aux urgences, prescription par un senior. Laxatif dès le début du traitement. Surveiller la vigilance et la respiration ; consulter en urgence si l'enfant est difficile à réveiller.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 : 0,2 mg/kg/prise 3 à 4 fois par jour ; 0,4 à 0,5 mg/kg en dose unique aux urgences. La ligne calcule 0,2 mg/kg 4 fois par jour, arrondi au mg, sans dose maximale. Posologie à écrire en toutes lettres sur l'ordonnance sécurisée. Remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Stomatite et gingivostomatite herpétique",
+        "Traumatisme du genou",
+        "Traumatisme du poignet",
+        "Traumatisme du coude ou de l'épaule",
+        "Fracture de la clavicule"
+      ],
+      "liees": [
+        "macrogol"
+      ]
+    },
+    {
+      "id": "morphine-oramorph",
+      "nom": "Morphine orale Oramorph, douleur intense",
+      "molecule": "morphine",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Oramorph 10 mg/5 mL (sulfate de morphine) solution buvable en récipient unidose : {mL} mL 4 fois par jour, en espaçant les prises d'au moins 4 heures, 20 minutes avant les repas, si douleur intense, pendant {jours} jours",
+      "doseMgKg": 0.8,
+      "prises": 4,
+      "concentration": 2,
+      "arrondi": 0.5,
+      "duree": 2,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "aideDuree": "2 jours, voire 3, au plus 5 (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "6 mois et plus",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance sécurisée"
+      ],
+      "consignes": "Après une dose d'essai aux urgences, prescription par un senior. Verser l'unidose dans un verre et prélever la dose à la seringue. Laxatif dès le début du traitement. Surveiller la vigilance et la respiration ; consulter en urgence si l'enfant est difficile à réveiller.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 : 0,2 mg/kg/prise 3 à 4 fois par jour (stomatite) ; dose initiale 0,5 à 1 mg/kg/j en 6 prises (antalgie). La ligne calcule 0,2 mg/kg 4 fois par jour, sans dose maximale. Sur ordonnance sécurisée, la posologie doit être écrite en toutes lettres : relire la ligne avant impression. Remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Stomatite et gingivostomatite herpétique",
+        "Traumatisme du genou",
+        "Traumatisme du poignet",
+        "Traumatisme du coude ou de l'épaule",
+        "Fracture de la clavicule"
+      ],
+      "liees": [
+        "macrogol"
       ]
     },
     {
@@ -1387,7 +1739,10 @@
         "Fracture de la clavicule",
         "Torticolis",
         "Traumatisme des doigts",
-        "Traumatisme crânien léger"
+        "Traumatisme crânien léger",
+        "Stomatite et gingivostomatite herpétique",
+        "Dysménorrhée",
+        "Corps étranger ou érosion superficielle de l'œil"
       ]
     },
     {
@@ -1432,7 +1787,47 @@
         "Fracture de la clavicule",
         "Torticolis",
         "Traumatisme des doigts",
-        "Traumatisme crânien léger"
+        "Traumatisme crânien léger",
+        "Stomatite et gingivostomatite herpétique",
+        "Dysménorrhée",
+        "Corps étranger ou érosion superficielle de l'œil"
+      ]
+    },
+    {
+      "id": "para-codeine",
+      "nom": "Paracétamol et codéine, adolescent (plus de 12 ans)",
+      "molecule": "paracétamol et codéine",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Paracétamol 500 mg et codéine 30 mg comprimé : 1 comprimé toutes les 6 heures si douleur, sans dépasser 4 comprimés par 24 heures, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "poidsMin": 30,
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "plus de 12 ans",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance sécurisée"
+      ],
+      "consignes": "Uniquement après 12 ans et après échec du paracétamol ou de l'ibuprofène ; jamais après amygdalectomie ou adénoïdectomie. Ne pas associer à un autre médicament contenant du paracétamol.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; ANSM 2013",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 : codéine 0,5 mg/kg/4 à 6 h, jusqu'à 1 mg/kg/prise, au plus 6 mg/kg/j. Dose fixe de 30 mg par prise : poids minimal de 30 kg choisi pour ne pas dépasser 1 mg/kg/prise, à valider. Spécialité, remboursement et obligation d'ordonnance sécurisée à vérifier.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Entorse de cheville",
+        "Traumatisme du genou",
+        "Traumatisme du poignet",
+        "Traumatisme du coude ou de l'épaule",
+        "Fracture de la clavicule",
+        "Traumatisme des doigts"
       ]
     },
     {
@@ -1477,7 +1872,88 @@
         "Fracture de la clavicule",
         "Torticolis",
         "Traumatisme des doigts",
-        "Traumatisme crânien léger"
+        "Traumatisme crânien léger",
+        "Stomatite et gingivostomatite herpétique",
+        "Corps étranger ou érosion superficielle de l'œil"
+      ]
+    },
+    {
+      "id": "phloro-lyoc",
+      "nom": "Phloroglucinol (Spasfon Lyoc), douleurs abdominales",
+      "molecule": "phloroglucinol",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Spasfon Lyoc 80 mg (phloroglucinol) lyophilisat oral, à faire fondre dans un demi-verre d'eau ou sous la langue : {unités} lyophilisat par prise, jusqu'à 3 fois par jour si douleurs abdominales, pendant {jours} jours",
+      "doseMgKg": 6,
+      "prises": 3,
+      "dosageUnitaire": 80,
+      "arrondi": 0.5,
+      "doseMax": 480,
+      "duree": 3,
+      "durees": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "poidsMin": 20,
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 cite le Spasfon à 2 mg/kg/8 h (protocole de douleur post-opératoire) et dans la dysménorrhée, sans posologie orale pédiatrique dédiée. Posologie, âge minimal et remboursement à vérifier dans le RCP. Arrondi au demi-lyophilisat ; poids minimal de 20 kg choisi pour que le demi-lyophilisat ne dépasse pas la dose calculée.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Gastro-entérite aiguë",
+        "Dysménorrhée"
+      ]
+    },
+    {
+      "id": "tramadol-gouttes",
+      "nom": "Tramadol gouttes, douleur intense (3 ans et plus)",
+      "molecule": "tramadol",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Tramadol 100 mg/mL solution buvable en gouttes (1 goutte = 2,5 mg) : {unités} gouttes 4 fois par jour, en espaçant les prises d'au moins 6 heures, si douleur intense, pendant {jours} jours",
+      "doseMgKg": 4,
+      "prises": 4,
+      "dosageUnitaire": 2.5,
+      "arrondi": 1,
+      "doseMax": 400,
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "aideDuree": "2 à 3 jours en cas de douleur intense (Trousseau nov. 2026)",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "3 ans et plus",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance sécurisée"
+      ],
+      "consignes": "Contre-indiqué avant 3 ans ; prudence en cas d'épilepsie. Somnolence, nausées et constipation possibles. Ne pas associer à la codéine ni à un autre morphinique.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 : 1 mg/kg/6 h aux urgences ; 1 à 2 mg/kg/prise 4 fois par jour, au plus 8 mg/kg/j, dans la stomatite. La ligne calcule 1 mg/kg/prise. Dose maximale de 400 mg/j reprise de l'adulte. Spécialité (Topalgic, Contramal), remboursement et obligation d'ordonnance sécurisée à vérifier.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Stomatite et gingivostomatite herpétique",
+        "Entorse de cheville",
+        "Traumatisme du genou",
+        "Traumatisme du poignet",
+        "Traumatisme du coude ou de l'épaule",
+        "Fracture de la clavicule",
+        "Traumatisme des doigts"
       ]
     },
     {
@@ -1566,6 +2042,67 @@
       ],
       "indicationsAMM": [
         "Urticaire aiguë"
+      ]
+    },
+    {
+      "id": "hydroxyzine",
+      "nom": "Hydroxyzine sirop, prurit (plus de 30 mois)",
+      "molecule": "hydroxyzine",
+      "famille": "3. Respiratoire et anti-allergiques",
+      "situation": "Alternative",
+      "ligne": "Atarax 2 mg/mL (hydroxyzine) sirop : {mL} mL le soir si démangeaisons, pendant {jours} jours",
+      "doseMgKg": 1,
+      "prises": 1,
+      "concentration": 2,
+      "arrondi": 0.5,
+      "duree": 5,
+      "durees": [
+        3,
+        5,
+        7
+      ],
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "plus de 30 mois",
+      "remboursement": "À vérifier",
+      "consignes": "Contre-indiqué en cas d'allongement congénital du QT ; ne pas associer à d'autres médicaments allongeant le QT. Somnolence fréquente.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 : 1 mg/kg/j sans préciser le nombre de prises ; la ligne propose une prise le soir. Dose maximale et remboursement à vérifier.",
+      "pathologies": [
+        "Urticaire aiguë",
+        "Varicelle"
+      ]
+    },
+    {
+      "id": "zalerg",
+      "nom": "Kétotifène collyre, conjonctivite allergique",
+      "molecule": "kétotifène",
+      "famille": "3. Respiratoire et anti-allergiques",
+      "situation": "Alternative",
+      "ligne": "Zalerg 0,25 mg/mL (kétotifène) collyre en récipient unidose : 1 goutte dans chaque œil matin et soir pendant {jours} jours",
+      "duree": 10,
+      "durees": [
+        7,
+        10,
+        14
+      ],
+      "aideDuree": "10 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "3 ans et plus (à vérifier)",
+      "remboursement": "À vérifier",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Concentration, âge minimal de l'AMM et remboursement à vérifier. Réservé à la conjonctivite allergique (pathologie rattachée par défaut à Conjonctivite).",
+      "pathologies": [
+        "Conjonctivite"
       ]
     },
     {
@@ -1773,6 +2310,93 @@
       ]
     },
     {
+      "id": "gaviscon",
+      "nom": "Alginate (Gaviscon), épigastralgies",
+      "molecule": "alginate de sodium et bicarbonate de sodium",
+      "famille": "5. Digestif",
+      "situation": "Traitement de base",
+      "ligne": "Gaviscon suspension buvable : 1 sachet ou 5 mL 3 à 4 fois par jour, après les repas et au coucher, pendant {jours} jours",
+      "duree": 10,
+      "durees": [
+        7,
+        10,
+        14
+      ],
+      "aideDuree": "En attendant le résultat de la recherche d'Helicobacter pylori, 7 à 10 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "consignes": "À distance des autres médicaments (2 heures).",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 donne « 1 sachet ou 5 mL » : un sachet contient 10 mL, soit le double ; dose selon l'âge (réduite avant 18 mois) et remboursement à vérifier.",
+      "pathologies": [
+        "Épigastralgies"
+      ]
+    },
+    {
+      "id": "inexium-10",
+      "nom": "Ésoméprazole 10 mg, reflux (moins de 20 kg)",
+      "molecule": "ésoméprazole",
+      "famille": "5. Digestif",
+      "situation": "Traitement de base",
+      "ligne": "Inexium 10 mg (ésoméprazole) granulés gastrorésistants pour suspension buvable en sachet : 1 sachet par jour le matin à jeun, dispersé dans un peu d'eau, pendant {jours} jours, puis arrêt progressif sur une semaine",
+      "duree": 28,
+      "durees": [
+        28,
+        42,
+        56
+      ],
+      "aideDuree": "4 à 8 semaines, puis sevrage progressif sur 1 semaine (Trousseau nov. 2026)",
+      "poidsMax": 20,
+      "ages": [
+        "Nourrisson",
+        "Enfant"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "1 an et plus (à vérifier)",
+      "remboursement": "À vérifier",
+      "consignes": "Réservé au reflux de l'enfant de plus de 1 an avec pyrosis, épigastralgies ou cassure pondérale ; avis gastro-pédiatrique si échec après une semaine.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Âge minimal de l'AMM et remboursement à vérifier.",
+      "pathologies": [
+        "Reflux gastro-oesophagien de l'enfant"
+      ]
+    },
+    {
+      "id": "inexium-20",
+      "nom": "Ésoméprazole 20 mg, reflux (20 kg et plus)",
+      "molecule": "ésoméprazole",
+      "famille": "5. Digestif",
+      "situation": "Traitement de base",
+      "ligne": "Inexium 10 mg (ésoméprazole) granulés gastrorésistants pour suspension buvable en sachet : 2 sachets en une prise par jour le matin à jeun, dispersés dans un peu d'eau, pendant {jours} jours, puis arrêt progressif sur une semaine",
+      "duree": 28,
+      "durees": [
+        28,
+        42,
+        56
+      ],
+      "aideDuree": "4 à 8 semaines, puis sevrage progressif sur 1 semaine (Trousseau nov. 2026)",
+      "poidsMin": 20,
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "consignes": "Réservé au reflux de l'enfant avec pyrosis, épigastralgies ou cassure pondérale ; avis gastro-pédiatrique si échec après une semaine.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 donne 20 mg/j au-dessus de 20 kg sans préciser la forme : 2 sachets de 10 mg proposés ; à partir de 12 ans, un comprimé de 20 mg est possible. Remboursement à vérifier.",
+      "pathologies": [
+        "Reflux gastro-oesophagien de l'enfant"
+      ]
+    },
+    {
       "id": "macrogol-10",
       "nom": "Macrogol 10 g, constipation (8 ans et plus)",
       "molecule": "macrogol 4000",
@@ -1826,6 +2450,172 @@
       "aVerifier": "Posologie par âge à vérifier dans le RCP ; Trousseau nov. 2026 propose de commencer à 0,5 à 1 g/kg/j puis d'augmenter. Durée : Trousseau recommande au moins 2 mois, l'AMM limite à 3 mois.",
       "pathologies": [
         "Constipation"
+      ],
+      "liees": [
+        "morphine-oramorph",
+        "morphine-actiskenan"
+      ]
+    },
+    {
+      "id": "vogalene",
+      "nom": "Métopimazine (Vogalène) solution buvable, vomissements",
+      "molecule": "métopimazine",
+      "famille": "5. Digestif",
+      "situation": "Alternative",
+      "ligne": "Vogalène 1 mg/mL (métopimazine) solution buvable : {mL} mL 3 fois par jour avant les repas si vomissements, pendant {jours} jours",
+      "doseMgKg": 1,
+      "prises": 3,
+      "concentration": 1,
+      "arrondi": 0.5,
+      "doseMax": 30,
+      "duree": 2,
+      "durees": [
+        1,
+        2,
+        3
+      ],
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "consignes": "Somnolence possible ; consulter en urgence en cas de mouvements anormaux, de torticolis ou de contracture de la mâchoire.",
+      "source": "À compléter (RCP)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 ne recommande aucun antiémétique au retour à domicile dans la gastro-entérite (ondansétron en dose unique aux urgences seulement) et ne cite la métopimazine que parmi les causes de syndrome extrapyramidal. Posologie (1 mg/kg/j en 3 prises), concentration (1 mg/mL), dose maximale (30 mg/j), âge minimal et remboursement non sourcés : à vérifier dans le RCP avant toute utilisation.",
+      "pathologies": [
+        "Gastro-entérite aiguë"
+      ]
+    },
+    {
+      "id": "microlax-bebe",
+      "nom": "Microlavement bébé, constipation (moins de 3 ans)",
+      "molecule": "sorbitol et citrate de sodium",
+      "famille": "5. Digestif",
+      "situation": "Alternative",
+      "ligne": "Microlax bébé (sorbitol et citrate de sodium) solution rectale en récipient unidose : 1 canule en n'introduisant que la moitié de l'embout, si pas de selles, au plus 1 fois par jour, pendant {jours} jours",
+      "duree": 2,
+      "durees": [
+        1,
+        2,
+        3
+      ],
+      "ages": [
+        "Nourrisson"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "moins de 3 ans (à vérifier)",
+      "remboursement": "À vérifier",
+      "consignes": "Usage ponctuel ; le traitement de fond reste le macrogol.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 le cite pour l'évacuation d'un fécalome. Limite d'âge et remboursement à vérifier.",
+      "pathologies": [
+        "Constipation"
+      ]
+    },
+    {
+      "id": "microlax",
+      "nom": "Microlavement, constipation (3 ans et plus)",
+      "molecule": "sorbitol et citrate de sodium",
+      "famille": "5. Digestif",
+      "situation": "Alternative",
+      "ligne": "Microlax (sorbitol et citrate de sodium) solution rectale en récipient unidose : 1 canule si pas de selles, au plus 1 fois par jour, pendant {jours} jours",
+      "duree": 2,
+      "durees": [
+        1,
+        2,
+        3
+      ],
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "consignes": "Usage ponctuel ; le traitement de fond reste le macrogol.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 le cite pour l'évacuation d'un fécalome. Remboursement à vérifier.",
+      "pathologies": [
+        "Constipation"
+      ]
+    },
+    {
+      "id": "racecadotril-10",
+      "nom": "Racécadotril 10 mg (Tiorfan nourrissons), moins de 13 kg",
+      "molecule": "racécadotril",
+      "famille": "5. Digestif",
+      "situation": "Alternative",
+      "ligne": "Tiorfan 10 mg nourrissons (racécadotril) poudre orale en sachet : {unités} sachets 3 fois par jour, à mélanger à un biberon ou à un aliment, tant que dure la diarrhée, pendant {jours} jours au plus",
+      "doseMgKg": 4.5,
+      "prises": 3,
+      "dosageUnitaire": 10,
+      "arrondi": 1,
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "aideDuree": "Jusqu'au retour de selles normales, 7 jours au plus (RCP, à vérifier)",
+      "poidsMax": 13,
+      "ages": [
+        "Nourrisson",
+        "Enfant"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "3 mois et plus (à vérifier)",
+      "remboursement": "À vérifier",
+      "consignes": "En complément du soluté de réhydratation orale, jamais à sa place.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; RCP",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 : diminuerait légèrement la durée et le volume des selles, prescription non systématique. Posologie de 1,5 mg/kg par prise 3 fois par jour, seuil de 13 kg entre les sachets de 10 et de 30 mg, âge minimal de 3 mois et durée maximale de 7 jours repris du RCP de mémoire, à vérifier. Remboursement à vérifier.",
+      "pathologies": [
+        "Gastro-entérite aiguë"
+      ],
+      "liees": [
+        "sro"
+      ]
+    },
+    {
+      "id": "racecadotril-30",
+      "nom": "Racécadotril 30 mg (Tiorfan enfants), 13 kg et plus",
+      "molecule": "racécadotril",
+      "famille": "5. Digestif",
+      "situation": "Alternative",
+      "ligne": "Tiorfan 30 mg enfants (racécadotril) poudre orale en sachet : {unités} sachets 3 fois par jour, à mélanger à un aliment ou à un verre d'eau, tant que dure la diarrhée, pendant {jours} jours au plus",
+      "doseMgKg": 4.5,
+      "prises": 3,
+      "dosageUnitaire": 30,
+      "arrondi": 1,
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "aideDuree": "Jusqu'au retour de selles normales, 7 jours au plus (RCP, à vérifier)",
+      "poidsMin": 13,
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "consignes": "En complément du soluté de réhydratation orale, jamais à sa place.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; RCP",
+      "statut": "À valider",
+      "aVerifier": "Trousseau nov. 2026 : prescription non systématique. Posologie de 1,5 mg/kg par prise 3 fois par jour, seuil de 13 kg et durée maximale de 7 jours repris du RCP de mémoire, à vérifier. Au-delà de 27 kg, la ligne donne 2 sachets par prise. Remboursement à vérifier.",
+      "pathologies": [
+        "Gastro-entérite aiguë"
+      ],
+      "liees": [
+        "sro"
       ]
     },
     {
@@ -1846,6 +2636,10 @@
       "statut": "À valider",
       "pathologies": [
         "Gastro-entérite aiguë"
+      ],
+      "liees": [
+        "racecadotril-10",
+        "racecadotril-30"
       ]
     },
     {
@@ -1875,6 +2669,110 @@
       ]
     },
     {
+      "id": "collyre-lubrifiant",
+      "nom": "Collyre lubrifiant en unidose, cicatrisant",
+      "molecule": "hyaluronate de sodium",
+      "famille": "6. Soins locaux",
+      "situation": "Traitement de base",
+      "ligne": "Collyre lubrifiant sans conservateur en récipient unidose (Vismed ou Théalose) : 1 à 2 gouttes dans l'œil [droit ou gauche] 5 à 6 fois par jour pendant {jours} jours",
+      "duree": 5,
+      "durees": [
+        5,
+        6,
+        7
+      ],
+      "aideDuree": "5 à 6 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "Sans AMM (dispositif ou produit)",
+      "remboursement": "À vérifier",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Statut (dispositif médical) et remboursement à vérifier ; le Théalose contient du tréhalose et non de l'hyaluronate.",
+      "pathologies": [
+        "Corps étranger ou érosion superficielle de l'œil"
+      ]
+    },
+    {
+      "id": "emla",
+      "nom": "Crème anesthésiante avant ponction",
+      "molecule": "lidocaïne et prilocaïne",
+      "famille": "6. Soins locaux",
+      "situation": "Traitement de base",
+      "ligne": "Emla 5 % (lidocaïne et prilocaïne) crème : appliquer une couche épaisse sur la zone de ponction, sous pansement occlusif, 1 heure avant la prise de sang ou le soin",
+      "ages": [
+        "Nouveau-né",
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "dès le nouveau-né à terme",
+      "remboursement": "À vérifier",
+      "consignes": "Contre-indiquée en cas de méthémoglobinémie et chez le nourrisson de moins de 3 mois déficitaire en G6PD. Retirer le pansement juste avant le soin.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Quantité maximale et durée d'application maximale selon l'âge à vérifier dans le RCP ; remboursement à vérifier. Trousseau : application de 60 à 90 minutes.",
+      "pathologies": []
+    },
+    {
+      "id": "dacryoserum",
+      "nom": "Dacryosérum, lavage oculaire",
+      "molecule": "acide borique et borate de sodium",
+      "famille": "6. Soins locaux",
+      "situation": "Alternative",
+      "ligne": "Dacryosérum solution pour lavage ophtalmique en flacon de 150 mL : lavage de l'œil 4 fois par jour en pressant directement le flacon, sans compter les gouttes, pendant {jours} jours",
+      "duree": 5,
+      "durees": [
+        3,
+        5,
+        7
+      ],
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Durée non précisée par Trousseau ; composition, âge minimal et remboursement à vérifier.",
+      "pathologies": [
+        "Conjonctivite",
+        "Corps étranger ou érosion superficielle de l'œil"
+      ]
+    },
+    {
+      "id": "oflocet-oe",
+      "nom": "Ofloxacine auriculaire, otite externe",
+      "molecule": "ofloxacine",
+      "famille": "6. Soins locaux",
+      "situation": "Traitement de base",
+      "ligne": "Oflocet 1,5 mg/0,5 mL (ofloxacine) solution auriculaire en récipient unidose : 1 unidose dans l'oreille [droite ou gauche] matin et soir pendant {jours} jours",
+      "duree": 7,
+      "durees": [
+        7
+      ],
+      "aideDuree": "7 jours (Trousseau nov. 2026)",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "consignes": "Utilisable même si le tympan est perforé (contrairement au Polydexa et aux autres aminosides, contre-indiqués). Tiédir l'unidose dans la main avant l'instillation. Pas de piscine ni de baignade pendant 7 à 10 jours.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Âge minimal de l'AMM chez l'enfant et remboursement à vérifier. Trousseau nov. 2026 le propose aussi dans l'otorrhée simple sans fièvre et sur aérateur.",
+      "pathologies": [
+        "Otite externe"
+      ]
+    },
+    {
       "id": "serum-yeux",
       "nom": "Sérum physiologique, lavage des yeux",
       "molecule": "chlorure de sodium",
@@ -1891,7 +2789,8 @@
       "remboursement": "À vérifier",
       "statut": "À valider",
       "pathologies": [
-        "Conjonctivite"
+        "Conjonctivite",
+        "Corps étranger ou érosion superficielle de l'œil"
       ]
     },
     {
@@ -1916,6 +2815,35 @@
         "Laryngite aiguë",
         "Sinusite aiguë",
         "Otite moyenne aiguë purulente"
+      ]
+    },
+    {
+      "id": "vitamine-a-pommade",
+      "nom": "Vitamine A pommade ophtalmique, cicatrisant",
+      "molecule": "rétinol",
+      "famille": "6. Soins locaux",
+      "situation": "Traitement de base",
+      "ligne": "Vitamine A Dulcis pommade ophtalmique : 1 grain de riz dans le cul-de-sac conjonctival inférieur de l'œil [droit ou gauche] le soir au coucher pendant {jours} jours",
+      "duree": 5,
+      "durees": [
+        3,
+        5,
+        7,
+        10
+      ],
+      "aideDuree": "5 à 6 jours après un traumatisme (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "statut": "À valider",
+      "aVerifier": "Nom exact de la spécialité et remboursement à vérifier ; Trousseau indique 2 à 3 applications par jour pendant 3 à 10 jours (page œil rouge) et 1 application le soir pendant 5 à 6 jours (traumatisme).",
+      "pathologies": [
+        "Corps étranger ou érosion superficielle de l'œil"
       ]
     },
     {
