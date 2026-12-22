@@ -20,6 +20,7 @@ const NOMS = ["arrondirAuPas", "calculerDose", "genererTexteLigne", "construireO
   "cleProduit", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
   "fichesPdfChoisies", "htmlFiche", "fusionnerEdition", "nomAffiche", "surfaceCorporelle", "aDuree", "optionsDuree", "dureeChoisie",
   "remplacerJours", "dureeLigneJours", "texteDuree", "genererCertificat", "ajouterJours", "formatDate", "lireDateISO", "estMateriel", "aBesoinDuPoids", "filtrerPoids",
+  "lignesARetirer", "pathologiesParCategorie",
   "TITRE_CONSEILS", "MENTION_HORS_AMM", "PREFIXE_CONSIGNES", "NOMS_UNITES", "GROUPES_BIOLOGIE", "TYPES_EXAMENS"];
 vm.runInContext(html.slice(debut, fin) + "\n;globalThis.__ = { " + NOMS.join(", ") + " };", ctx);
 const M = ctx.__;
@@ -421,6 +422,22 @@ test("Export Notion : un export vide ou incohérent est refusé", () => {
   const l = { id: "x", pathologies: ["A"] };
   assert.ok(X.erreursExport({ pathologies: [{ nom: "A" }], lignes: [l, l], examens: [], packs: [] }).some((m) => m.includes("double")));
   assert.deepEqual(X.erreursExport({ pathologies: donnees.pathologies, lignes: donnees.lignes, examens: donnees.examens, packs: donnees.packs }), []);
+});
+test("Retrait d'une pathologie : seules ses lignes quittent l'ordonnance", () => {
+  const sel = new Map([["a", "Angine"], ["b", "Fièvre"], ["c", null], ["d", "angine"]]);
+  assert.deepEqual(Array.from(M.lignesARetirer(sel, "Angine")), ["a", "d"]);
+  assert.deepEqual(Array.from(M.lignesARetirer(sel, "Otite")), []);
+});
+test("Pathologies rangées par catégorie, Autres en dernier", () => {
+  const g = M.pathologiesParCategorie([{ nom: "Otite", categories: ["ORL", "Infectiologie"] }, { nom: "Angine", categories: ["ORL"] }, { nom: "Morsure" }]);
+  assert.deepEqual(Array.from(g, (x) => x.categorie), ["Infectiologie", "ORL", "Autres"]);
+  assert.deepEqual(Array.from(g[1].pathologies), ["Angine", "Otite"]);
+  assert.deepEqual(Array.from(g[2].pathologies), ["Morsure"]);
+});
+test("Export Notion : catégories des pathologies exportées", () => {
+  const r = X.convertirPathologie({ properties: { Nom: { type: "title", title: [{ plain_text: "Angine" }] },
+    "Catégories": { type: "multi_select", multi_select: [{ name: "ORL" }] } } });
+  assert.deepEqual(Array.from(r.categories), ["ORL"]);
 });
 test("Aucun tiret long dans le module ni dans les données", () => {
   for (const [nom, texte] of [["index.html", html], ["scripts/export-notion.mjs", scriptExport], ["data/medicaments.json", JSON.stringify(donnees)], ["data/certificats.json", JSON.stringify(certificats)]]) {

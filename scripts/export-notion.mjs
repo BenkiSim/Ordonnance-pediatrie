@@ -107,6 +107,8 @@ export function convertirPathologie(page) {
   if (!nom) return null;
   const synonymes = (valeur(p["Synonymes"]) || "").split(/[;\n]/).map((x) => x.trim()).filter(Boolean);
   const res = { nom, synonymes };
+  const categories = valeur(p["Catégories"]);
+  if (Array.isArray(categories) && categories.length) res.categories = categories;
   const conseils = texteMultiligne(valeur(p["Conseils détaillés"]));
   if (conseils) res.conseilsDetailles = conseils;
   return res;
