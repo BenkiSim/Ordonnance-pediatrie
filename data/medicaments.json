@@ -10,6 +10,10 @@
         "adénopathie cervicale",
         "ganglion du cou"
       ],
+      "categories": [
+        "ORL",
+        "Infectiologie"
+      ],
       "conseilsDetailles": "- Donner l'antibiotique jusqu'au bout du traitement.\n- Reconsulter dans 48 à 72 heures si la fièvre persiste, si le ganglion grossit ou en cas de difficulté à ouvrir la bouche, à avaler, à respirer ou à tourner la tête.\n- Consultation de contrôle une semaine après la fin de l'antibiotique : le ganglion met longtemps à disparaître.\n- Pas d'ibuprofène."
     },
     {
@@ -18,26 +22,43 @@
         "scarlatine",
         "pharyngite",
         "streptocoque"
+      ],
+      "categories": [
+        "Infectiologie",
+        "ORL"
       ]
     },
     {
       "nom": "Bronchiolite",
       "synonymes": [],
+      "categories": [
+        "Pneumologie"
+      ],
       "conseilsDetailles": "- La bronchiolite est une infection virale fréquente du nourrisson ; la toux peut durer 2 à 4 semaines.\n- Laver le nez au sérum physiologique avant chaque repas et avant le coucher.\n- Fractionner les repas : proposer de plus petites quantités plus souvent.\n- Coucher l'enfant sur le dos, dans une pièce aérée, non surchauffée et sans tabac.\n- Consulter si l'enfant boit moins de la moitié de ses biberons sur 3 repas consécutifs, respire vite, se creuse en respirant ou fait des pauses respiratoires.\n- Appeler le 15 si l'enfant devient pâle, bleu, très fatigué ou difficile à réveiller."
     },
     {
       "nom": "Conjonctivite",
       "synonymes": [
         "œil rouge"
+      ],
+      "categories": [
+        "Ophtalmologie"
       ]
     },
     {
       "nom": "Constipation",
-      "synonymes": []
+      "synonymes": [],
+      "categories": [
+        "Gastro-entérologie"
+      ]
     },
     {
       "nom": "Coqueluche",
-      "synonymes": []
+      "synonymes": [],
+      "categories": [
+        "Infectiologie",
+        "Pneumologie"
+      ]
     },
     {
       "nom": "Corps étranger ou érosion superficielle de l'œil",
@@ -51,6 +72,10 @@
         "ophtalmie des neiges",
         "gaz lacrymogène"
       ],
+      "categories": [
+        "Ophtalmologie",
+        "Traumatologie"
+      ],
       "conseilsDetailles": "- Ne pas frotter l'œil.\n- Mettre le collyre ou la pommade après s'être lavé les mains.\n- Consulter un ophtalmologiste en urgence en cas de baisse de la vision, de douleur qui augmente, de pus, ou si l'œil n'est pas guéri au bout de 48 heures.\n- Tout corps étranger projeté par un marteau ou un outil (bricolage) doit être vu en urgence par un ophtalmologiste."
     },
     {
@@ -60,12 +85,19 @@
         "asthme",
         "bronchospasme"
       ],
+      "categories": [
+        "Pneumologie"
+      ],
       "conseilsDetailles": "- Ventoline avec la chambre d'inhalation : 1 bouffée par 2 kg de poids, au plus 10 bouffées par prise, 4 à 6 fois par jour.\n- Poursuivre la Ventoline encore 4 jours après la disparition de la gêne, puis selon les besoins.\n- Agiter le flacon avant chaque bouffée et laisser l'enfant respirer 5 à 10 fois dans la chambre après chaque bouffée.\n- Donner la cortisone le matin, pendant toute la durée prescrite.\n- Appeler le 15 si la gêne ne cède pas après la Ventoline, si l'enfant a du mal à parler ou si ses lèvres deviennent bleues.\n- Consulter le médecin traitant pour faire le point sur le traitement de fond."
     },
     {
       "nom": "Cystite",
       "synonymes": [
         "infection urinaire basse"
+      ],
+      "categories": [
+        "Infectiologie",
+        "Néphrologie et urologie"
       ]
     },
     {
@@ -73,12 +105,29 @@
       "synonymes": [
         "cellulite",
         "érysipèle"
+      ],
+      "categories": [
+        "Infectiologie"
       ]
     },
     {
       "nom": "Douleur aiguë",
       "synonymes": [
         "antalgie"
+      ],
+      "categories": [
+        "Symptômes"
+      ]
+    },
+    {
+      "nom": "Douleurs neuropathiques",
+      "synonymes": [
+        "douleur neuropathique",
+        "neuropathie",
+        "DN4"
+      ],
+      "categories": [
+        "Symptômes"
       ]
     },
     {
@@ -88,12 +137,18 @@
         "douleurs de règles",
         "dysménorrhée primaire"
       ],
+      "categories": [
+        "Symptômes"
+      ],
       "conseilsDetailles": "- Prendre le traitement dès le début des douleurs ou des règles.\n- Bouillotte chaude sur le ventre.\n- Consulter si les douleurs sont très intenses, ne cèdent pas au traitement, empêchent d'aller en cours, ou en cas de fièvre ou de pertes anormales."
     },
     {
       "nom": "Entorse de cheville",
       "synonymes": [
         "entorse"
+      ],
+      "categories": [
+        "Traumatologie"
       ],
       "conseilsDetailles": "- Les premiers jours : repos, glace (20 minutes, 3 à 4 fois par jour, sans contact direct avec la peau) et jambe surélevée.\n- Porter l'orthèse prescrite au moins 7 à 10 jours, tant que la rééducation n'a pas commencé.\n- La rééducation (6 séances) peut débuter vers le 5e jour, quand la douleur a diminué.\n- La consolidation demande environ 1 mois ; pas de sport pendant 60 jours.\n- Consulter en l'absence d'amélioration à 10 jours ou en cas d'entorses à répétition."
     },
@@ -106,6 +161,10 @@
         "gastrite",
         "brûlures d'estomac"
       ],
+      "categories": [
+        "Gastro-entérologie",
+        "Symptômes"
+      ],
       "conseilsDetailles": "- Repas réguliers, éviter les aliments gras, épicés, les boissons gazeuses et la caféine.\n- Pas d'ibuprofène ni d'aspirine.\n- Revenir aux urgences en cas de vomissements répétés ou verts, de sang dans les vomissements ou les selles, de selles noires, de douleur intense ou qui réveille la nuit, ou de perte de poids."
     },
     {
@@ -114,6 +173,9 @@
         "maladie de Lyme",
         "Lyme",
         "piqûre de tique"
+      ],
+      "categories": [
+        "Infectiologie"
       ]
     },
     {
@@ -121,12 +183,18 @@
       "synonymes": [
         "hyperthermie"
       ],
+      "categories": [
+        "Symptômes"
+      ],
       "conseilsDetailles": "- La fièvre est une réaction normale à une infection ; elle n'est pas dangereuse en elle-même.\n- Découvrir l'enfant, ne pas trop couvrir, garder la pièce à 19 ou 20 °C.\n- Lui proposer à boire souvent, par petites quantités.\n- Le traitement de la fièvre sert surtout au confort : inutile de réveiller l'enfant pour le donner.\n- Respecter au moins 6 heures entre deux prises de paracétamol et ne pas dépasser 4 prises par 24 heures.\n- Consulter rapidement si l'enfant a moins de 3 mois, si la fièvre dure plus de 48 à 72 heures, s'il est grognon, somnolent, très pâle, ou en cas de taches sur la peau qui ne s'effacent pas à la pression."
     },
     {
       "nom": "Fracture de la clavicule",
       "synonymes": [
         "clavicule"
+      ],
+      "categories": [
+        "Traumatologie"
       ]
     },
     {
@@ -136,16 +204,25 @@
         "diarrhée aiguë",
         "vomissements"
       ],
+      "categories": [
+        "Gastro-entérologie"
+      ],
       "conseilsDetailles": "- Le risque principal est la déshydratation, surtout chez le nourrisson.\n- Donner le soluté de réhydratation orale (SRO) par petites quantités (une cuillère ou une gorgée) toutes les 5 minutes en cas de vomissements, puis à volonté.\n- Ne pas remplacer le SRO par de l'eau seule, des sodas ou des jus de fruits.\n- Poursuivre l'allaitement maternel ; reprendre l'alimentation habituelle dès que les vomissements cessent.\n- Se laver les mains après chaque change ou passage aux toilettes.\n- Consulter en urgence si l'enfant refuse de boire, vomit tout, est somnolent, a les yeux creux, urine peu ou a du sang dans les selles."
     },
     {
       "nom": "Impétigo étendu",
-      "synonymes": []
+      "synonymes": [],
+      "categories": [
+        "Infectiologie"
+      ]
     },
     {
       "nom": "Impétigo localisé",
       "synonymes": [
         "impétigo"
+      ],
+      "categories": [
+        "Infectiologie"
       ]
     },
     {
@@ -154,6 +231,9 @@
         "laryngite sous-glottique",
         "toux rauque"
       ],
+      "categories": [
+        "ORL"
+      ],
       "conseilsDetailles": "- La laryngite donne une toux rauque, une voix cassée et parfois un bruit à l'inspiration, souvent la nuit.\n- Garder l'enfant au calme et le rassurer : l'agitation et les pleurs aggravent la gêne.\n- Donner le traitement prescrit pour la fièvre si besoin.\n- Appeler le 15 si la respiration devient bruyante au repos ou difficile, si l'enfant bave, ne peut plus avaler ou devient pâle ou bleu.\n- Les signes s'améliorent en général en 2 à 3 jours."
     },
     {
@@ -161,12 +241,19 @@
       "synonymes": [
         "morsure de chien",
         "morsure de chat"
+      ],
+      "categories": [
+        "Infectiologie",
+        "Traumatologie"
       ]
     },
     {
       "nom": "Otite externe",
       "synonymes": [
         "otite du baigneur"
+      ],
+      "categories": [
+        "ORL"
       ],
       "conseilsDetailles": "- Tiédir le flacon dans la main avant l'instillation, tête penchée sur le côté pendant quelques minutes.\n- Pas de piscine ni de baignade pendant 7 à 10 jours.\n- Protéger l'oreille de l'eau sous la douche.\n- Reconsulter si la douleur augmente, si l'oreille coule ou en cas de fièvre."
     },
@@ -175,6 +262,10 @@
       "synonymes": [
         "OMA",
         "otite"
+      ],
+      "categories": [
+        "Infectiologie",
+        "ORL"
       ]
     },
     {
@@ -182,6 +273,10 @@
       "synonymes": [
         "pneumopathie",
         "infection pulmonaire"
+      ],
+      "categories": [
+        "Infectiologie",
+        "Pneumologie"
       ]
     },
     {
@@ -189,6 +284,10 @@
       "synonymes": [
         "mycoplasme",
         "pneumopathie atypique"
+      ],
+      "categories": [
+        "Infectiologie",
+        "Pneumologie"
       ]
     },
     {
@@ -196,6 +295,10 @@
       "synonymes": [
         "PNA",
         "infection urinaire fébrile"
+      ],
+      "categories": [
+        "Infectiologie",
+        "Néphrologie et urologie"
       ]
     },
     {
@@ -207,18 +310,28 @@
         "brûlures d'estomac",
         "régurgitations"
       ],
+      "categories": [
+        "Gastro-entérologie"
+      ],
       "conseilsDetailles": "- Prendre l'Inexium le matin, à jeun, 30 minutes avant le petit déjeuner.\n- Arrêt progressif sur une semaine à la fin du traitement.\n- Consulter si les symptômes persistent après une semaine de traitement ou reviennent à l'arrêt, ou en cas de vomissements de sang ou de perte de poids."
     },
     {
       "nom": "Rhinopharyngite",
       "synonymes": [
         "rhume"
+      ],
+      "categories": [
+        "ORL"
       ]
     },
     {
       "nom": "Sinusite aiguë",
       "synonymes": [
         "sinusite maxillaire"
+      ],
+      "categories": [
+        "Infectiologie",
+        "ORL"
       ]
     },
     {
@@ -231,17 +344,27 @@
         "herpès buccal",
         "primo-infection herpétique"
       ],
+      "categories": [
+        "ORL",
+        "Infectiologie"
+      ],
       "conseilsDetailles": "- Proposer souvent à boire, des aliments froids, mixés et non acides.\n- Donner l'antalgique de façon régulière, 20 minutes avant les repas.\n- Consulter en urgence si l'enfant ne boit plus, urine moins, est très fatigué ou si la fièvre persiste plus de 5 jours.\n- Ne pas toucher les lésions et se laver les mains (contagion, risque pour les yeux)."
     },
     {
       "nom": "Torticolis",
-      "synonymes": []
+      "synonymes": [],
+      "categories": [
+        "Traumatologie"
+      ]
     },
     {
       "nom": "Traumatisme crânien léger",
       "synonymes": [
         "choc à la tête",
         "TC"
+      ],
+      "categories": [
+        "Traumatologie"
       ],
       "conseilsDetailles": "- Surveiller l'enfant pendant les 24 heures qui suivent le choc ; il peut dormir, en vérifiant qu'il se réveille normalement.\n- Donner du paracétamol si besoin pour la douleur.\n- Éviter les écrans, le sport et les activités à risque de chute pendant quelques jours.\n- Revenir aux urgences en cas de vomissements répétés, de somnolence anormale, de maux de tête qui s'aggravent, de troubles de l'équilibre, de la parole ou du comportement, de convulsion ou d'écoulement par le nez ou l'oreille."
     },
@@ -251,6 +374,9 @@
         "doigt",
         "mallet finger",
         "entorse du pouce"
+      ],
+      "categories": [
+        "Traumatologie"
       ]
     },
     {
@@ -258,6 +384,9 @@
       "synonymes": [
         "coude",
         "épaule"
+      ],
+      "categories": [
+        "Traumatologie"
       ]
     },
     {
@@ -265,6 +394,9 @@
       "synonymes": [
         "entorse du genou",
         "hémarthrose"
+      ],
+      "categories": [
+        "Traumatologie"
       ]
     },
     {
@@ -273,6 +405,9 @@
         "motte de beurre",
         "fracture en motte de beurre",
         "entorse du poignet"
+      ],
+      "categories": [
+        "Traumatologie"
       ]
     },
     {
@@ -280,11 +415,17 @@
       "synonymes": [
         "urticaire",
         "allergie cutanée"
+      ],
+      "categories": [
+        "Allergologie"
       ]
     },
     {
       "nom": "Varicelle",
       "synonymes": [],
+      "categories": [
+        "Infectiologie"
+      ],
       "conseilsDetailles": "- La varicelle est contagieuse jusqu'à ce que toutes les lésions soient en croûtes.\n- Ne jamais donner d'ibuprofène (Advil) ni d'aspirine : risque d'infection grave de la peau.\n- Couper les ongles courts, douche quotidienne à l'eau tiède avec un savon doux, sécher en tamponnant.\n- Ne pas appliquer de crème, talc ou pommade sur les lésions sans avis médical.\n- Consulter si une lésion devient rouge, chaude, gonflée et douloureuse, si la fièvre réapparaît après quelques jours ou si l'enfant tousse ou respire mal."
     }
   ],
@@ -1475,6 +1616,233 @@
       ]
     },
     {
+      "id": "nifluril-250",
+      "nom": "Acide niflumique 250 mg gélule (12 ans et plus)",
+      "molecule": "acide niflumique",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Nifluril 250 mg (acide niflumique) gélule : 1 gélule 2 à 3 fois par jour au cours des repas si douleur, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "12 ans et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Anti-inflammatoire : ne pas associer à un autre AINS.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Commercialisation et remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Dysménorrhée"
+      ]
+    },
+    {
+      "id": "nifluril-enfant",
+      "nom": "Acide niflumique suppositoire, 30 mois à 12 ans",
+      "molecule": "acide niflumique",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Nifluril 400 mg (acide niflumique) suppositoire : {unités} suppositoire(s) par jour au total, répartis en 2 à 3 prises si douleur, pendant {jours} jours",
+      "doseMgKg": 40,
+      "prises": 1,
+      "dosageUnitaire": 400,
+      "arrondi": 1,
+      "doseMax": 1200,
+      "libelleMax": "3 suppositoires par jour",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "ages": [
+        "Enfant"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "6 mois et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Anti-inflammatoire : pas en cas de varicelle, d'infection sévère ou de déshydratation ; ne pas associer à l'ibuprofène.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "AP-HM : 1 suppositoire par 10 kg de poids et par jour, au plus 3 par jour. La ligne calcule le nombre total par jour. Commercialisation et remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Otite moyenne aiguë purulente",
+        "Angine"
+      ]
+    },
+    {
+      "id": "nifluril-nour",
+      "nom": "Acide niflumique suppositoire, 6 à 30 mois",
+      "molecule": "acide niflumique",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Nifluril 400 mg (acide niflumique) suppositoire sécable : 1 demi-suppositoire 2 fois par jour si douleur, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "ages": [
+        "Nourrisson"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "6 mois et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Anti-inflammatoire : pas en cas de varicelle, d'infection sévère ou de déshydratation ; ne pas associer à l'ibuprofène.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Commercialisation actuelle du Nifluril suppositoire et remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Otite moyenne aiguë purulente",
+        "Angine"
+      ]
+    },
+    {
+      "id": "laroxyl",
+      "nom": "Amitriptyline gouttes, douleur neuropathique",
+      "molecule": "amitriptyline",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Traitement de base",
+      "ligne": "Laroxyl 40 mg/mL (amitriptyline) solution buvable, 1 goutte = 1 mg : {unités} gouttes le soir, pendant {jours} jours",
+      "doseMgKg": 0.3,
+      "prises": 1,
+      "dosageUnitaire": 1,
+      "arrondi": 1,
+      "duree": 30,
+      "durees": [
+        30,
+        90,
+        180
+      ],
+      "aideDuree": "6 mois au moins, puis décroissance progressive (AP-HM)",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "À vérifier",
+      "ageAMM": "6 ans et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Sur avis spécialisé douleur. Somnolence, sécheresse buccale, constipation. ECG à discuter.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Incohérence dans le livret AP-HM, qui écrit « Laroxyl 1 mg/mL » : la solution buvable est dosée à 40 mg/mL, soit 1 goutte = 1 mg, à vérifier. Dose de 0,3 à 1 mg/kg/j : la ligne calcule la dose de départ (0,3). AMM dans la douleur de l'enfant à vérifier.",
+      "pathologies": [
+        "Douleurs neuropathiques"
+      ]
+    },
+    {
+      "id": "anafranil",
+      "nom": "Clomipramine 10 mg, douleur neuropathique",
+      "molecule": "clomipramine",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Anafranil 10 mg (clomipramine) comprimé : {unités} comprimés le soir, pendant {jours} jours",
+      "doseMgKg": 0.5,
+      "prises": 1,
+      "dosageUnitaire": 10,
+      "arrondi": 1,
+      "doseMax": 30,
+      "duree": 30,
+      "durees": [
+        30,
+        90,
+        180
+      ],
+      "aideDuree": "6 mois au moins, puis décroissance progressive (AP-HM)",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "À vérifier",
+      "ageAMM": "6 ans et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Sur avis spécialisé douleur, si l'amitriptyline donne trop de somnolence.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "AP-HM : 0,5 à 1 mg/kg/j, soit 10 à 30 mg/j ; la ligne calcule 0,5 mg/kg/j plafonné à 30 mg. AMM dans cette indication et remboursement à vérifier.",
+      "pathologies": [
+        "Douleurs neuropathiques"
+      ]
+    },
+    {
+      "id": "gabapentine",
+      "nom": "Gabapentine, douleur neuropathique",
+      "molecule": "gabapentine",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Gabapentine (Neurontin) : {mg} mg 3 fois par jour, en augmentant progressivement selon l'avis spécialisé, pendant {jours} jours",
+      "doseMgKg": 10,
+      "prises": 3,
+      "arrondi": 100,
+      "duree": 30,
+      "durees": [
+        30,
+        90,
+        180
+      ],
+      "aideDuree": "6 mois au moins, puis décroissance progressive (AP-HM)",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "Hors AMM",
+      "ageAMM": "6 ans et plus (épilepsie)",
+      "remboursement": "À vérifier",
+      "mention": "Prescription hors autorisation de mise sur le marché",
+      "consignes": "Sur avis spécialisé douleur. Débuter par 100 mg/j puis augmenter.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "AP-HM : 10 à 30 mg/kg/j en 2 à 3 prises, début à 100 mg/j ; la ligne calcule 10 mg/kg/j en 3 prises, arrondi à 100 mg. Forme (gélules de 100, 300, 400 mg) et statut hors AMM chez l'enfant à vérifier.",
+      "pathologies": [
+        "Douleurs neuropathiques"
+      ]
+    },
+    {
+      "id": "ibu-100",
+      "nom": "Ibuprofène 100 mg comprimé (6 ans et plus)",
+      "molecule": "ibuprofène",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Advil 100 mg (ibuprofène) comprimé : 1 comprimé 3 fois par jour au cours des repas si douleur ou fièvre, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "ages": [
+        "Enfant"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "6 ans et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Pas en cas de varicelle, d'infection cutanée ou respiratoire sévère ni de déshydratation ; ne pas associer à un autre anti-inflammatoire.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Dose fixe de 300 mg/j : 15 mg/kg/j à 20 kg, en dessous de la fourchette de 20 à 30 mg/kg/j (AP-HM) dès que le poids dépasse 15 kg. Préférer la suspension dose-poids si besoin. Remboursement à vérifier.",
+      "pathologies": [
+        "Fièvre",
+        "Douleur aiguë",
+        "Entorse de cheville",
+        "Traumatisme du genou",
+        "Traumatisme du poignet",
+        "Traumatisme du coude ou de l'épaule",
+        "Fracture de la clavicule",
+        "Torticolis",
+        "Traumatisme des doigts"
+      ]
+    },
+    {
       "id": "ibu-200",
       "nom": "Ibuprofène 200 mg (12 ans et plus)",
       "molecule": "ibuprofène",
@@ -1536,7 +1904,7 @@
       "consignes": "Pas en cas de varicelle, de déshydratation ou de pneumopathie ; ne pas associer à un autre anti-inflammatoire ni à l'aspirine.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Trousseau nov. 2026 : 30 mg/kg/j en 3 à 4 prises, soit 1200 mg/j à 40 kg. Poids ou âge minimal selon la spécialité (30 kg ou 12 ans selon les RCP), à vérifier.",
+      "aVerifier": "Trousseau nov. 2026 : 30 mg/kg/j en 3 à 4 prises, soit 1200 mg/j à 40 kg. Poids ou âge minimal selon la spécialité (30 kg ou 12 ans selon les RCP), à vérifier. Divergence : AP-HM 2025 indique Advil 400 mg à partir de 15 ans.",
       "pathologies": [
         "Douleur aiguë",
         "Dysménorrhée",
@@ -1608,6 +1976,131 @@
         "Fracture de la clavicule",
         "Torticolis",
         "Traumatisme des doigts"
+      ]
+    },
+    {
+      "id": "ketoprofene",
+      "nom": "Kétoprofène 100 mg (15 ans et plus)",
+      "molecule": "kétoprofène",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Profénid 100 mg (kétoprofène) comprimé : 1 comprimé 2 à 3 fois par jour au cours des repas si douleur, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "15 ans et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Ne pas associer à un autre anti-inflammatoire ; pas en cas de varicelle ni de déshydratation.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Forme exacte (comprimé à libération immédiate ou LP) et remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Dysménorrhée",
+        "Entorse de cheville",
+        "Traumatisme du genou",
+        "Traumatisme du poignet",
+        "Traumatisme du coude ou de l'épaule",
+        "Torticolis"
+      ]
+    },
+    {
+      "id": "mephenesine",
+      "nom": "Méphénésine 500 mg, contracture (15 ans et plus)",
+      "molecule": "méphénésine",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Décontractyl 500 mg (méphénésine) comprimé : 1 à 2 comprimés 3 fois par jour, pendant {jours} jours",
+      "duree": 5,
+      "durees": [
+        3,
+        5,
+        7
+      ],
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "15 ans et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Contractures musculaires aiguës ; somnolence possible.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Commercialisation actuelle de la forme orale et remboursement à vérifier.",
+      "pathologies": [
+        "Torticolis",
+        "Douleur aiguë"
+      ]
+    },
+    {
+      "id": "nifluril-700",
+      "nom": "Morniflumate 700 mg suppositoire (12 ans et plus)",
+      "molecule": "morniflumate",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Nifluril 700 mg (morniflumate) suppositoire : 1 suppositoire 2 fois par jour si douleur, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "12 ans et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Anti-inflammatoire : ne pas associer à un autre AINS.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "AP-HM nomme le Nifluril 700 mg sans préciser la molécule : le suppositoire adulte contient du morniflumate, à vérifier. Commercialisation et remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë"
+      ]
+    },
+    {
+      "id": "morphine-lp",
+      "nom": "Morphine à libération prolongée (Skenan LP)",
+      "molecule": "morphine",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Skenan LP (sulfate de morphine) gélule à libération prolongée, en associant les dosages de 10, 30, 60 et 100 mg : {mg} mg matin et soir à 12 heures d'intervalle, pendant {jours} jours",
+      "doseMgKg": 1,
+      "prises": 2,
+      "arrondi": 10,
+      "duree": 7,
+      "durees": [
+        3,
+        7,
+        14,
+        28
+      ],
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance sécurisée"
+      ],
+      "consignes": "À instaurer seulement après titration par morphine à libération immédiate ; prévoir des interdoses de morphine rapide. Laxatif dès le début. Avaler sans croquer.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "AP-HM : 1 mg/kg/j en 2 prises à 12 heures, augmentation par paliers de 50 % toutes les 24 heures. Arrondi à 10 mg, sans dose maximale. Âge de l'AMM et remboursement à vérifier. Prescription relevant d'un avis douleur spécialisé.",
+      "pathologies": [
+        "Douleur aiguë"
+      ],
+      "liees": [
+        "macrogol"
       ]
     },
     {
@@ -1686,7 +2179,7 @@
       "consignes": "Après une dose d'essai aux urgences, prescription par un senior. Verser l'unidose dans un verre et prélever la dose à la seringue. Laxatif dès le début du traitement. Surveiller la vigilance et la respiration ; consulter en urgence si l'enfant est difficile à réveiller.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Trousseau nov. 2026 : 0,2 mg/kg/prise 3 à 4 fois par jour (stomatite) ; dose initiale 0,5 à 1 mg/kg/j en 6 prises (antalgie). La ligne calcule 0,2 mg/kg 4 fois par jour, sans dose maximale. Sur ordonnance sécurisée, la posologie doit être écrite en toutes lettres : relire la ligne avant impression. Remboursement à vérifier.",
+      "aVerifier": "Trousseau nov. 2026 : 0,2 mg/kg/prise 3 à 4 fois par jour (stomatite) ; dose initiale 0,5 à 1 mg/kg/j en 6 prises (antalgie). AP-HM 2025 : 0,25 à 1 mg/kg/j en 6 à 8 prises, ou dose de charge de 0,3 mg/kg ; AMM 6 mois. La ligne calcule 0,2 mg/kg 4 fois par jour, sans dose maximale. Sur ordonnance sécurisée, la posologie doit être écrite en toutes lettres : relire la ligne avant impression. Remboursement à vérifier.",
       "pathologies": [
         "Douleur aiguë",
         "Stomatite et gingivostomatite herpétique",
@@ -1697,6 +2190,72 @@
       ],
       "liees": [
         "macrogol"
+      ]
+    },
+    {
+      "id": "morphine-sevredol",
+      "nom": "Morphine Sevredol, douleur intense (6 ans et plus)",
+      "molecule": "morphine",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Sevredol 10 mg (sulfate de morphine) comprimé sécable : {unités} comprimé toutes les 4 heures si douleur intense, 6 prises par jour au plus, pendant {jours} jours",
+      "doseMgKg": 1,
+      "prises": 6,
+      "dosageUnitaire": 10,
+      "arrondi": 0.5,
+      "duree": 2,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "poidsMin": 30,
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "6 ans et plus",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance sécurisée"
+      ],
+      "consignes": "Laxatif dès le début du traitement. Surveiller la vigilance et la respiration.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "AP-HM : morphine à action rapide 1 mg/kg/j (ou 0,25 à 1 mg/kg/j en 6 à 8 prises) ; la ligne calcule 1 mg/kg/j en 6 prises, au demi-comprimé près, d'où un poids minimal de 30 kg. Posologie en toutes lettres sur l'ordonnance sécurisée. Remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë"
+      ],
+      "liees": [
+        "macrogol"
+      ]
+    },
+    {
+      "id": "nefopam",
+      "nom": "Néfopam 30 mg comprimé (15 ans et plus)",
+      "molecule": "néfopam",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Acupan 30 mg (néfopam) comprimé : 1 à 2 comprimés 3 fois par jour si douleur, sans dépasser 6 comprimés par jour, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "15 ans et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Contre-indiqué en cas d'épilepsie, d'insuffisance hépatique ou rénale. Effets indésirables : nausées, sueurs, tachycardie, rétention d'urine.",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "AP-HM propose aussi l'ampoule injectable de 20 mg par voie orale (1/2 à 1 ampoule sur un sucre 4 fois par jour) : usage hors AMM, non retenu ici, Trousseau signalant un risque de surdosage par accumulation. Remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë"
       ]
     },
     {
@@ -1819,7 +2378,7 @@
       "consignes": "Uniquement après 12 ans et après échec du paracétamol ou de l'ibuprofène ; jamais après amygdalectomie ou adénoïdectomie. Ne pas associer à un autre médicament contenant du paracétamol.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; ANSM 2013",
       "statut": "À valider",
-      "aVerifier": "Trousseau nov. 2026 : codéine 0,5 mg/kg/4 à 6 h, jusqu'à 1 mg/kg/prise, au plus 6 mg/kg/j. Dose fixe de 30 mg par prise : poids minimal de 30 kg choisi pour ne pas dépasser 1 mg/kg/prise, à valider. Spécialité, remboursement et obligation d'ordonnance sécurisée à vérifier.",
+      "aVerifier": "Trousseau nov. 2026 : codéine 0,5 mg/kg/4 à 6 h, jusqu'à 1 mg/kg/prise, au plus 6 mg/kg/j. AP-HM 2025 : 3 à 6 mg/kg/j en 4 prises ; paracétamol 500 mg et codéine 30 mg, 1 comprimé 4 fois par jour sous 50 kg, jusqu'à 6 par jour au-delà ; AMM Codoliprane 12 ans, Dafalgan codéiné 15 ans. Dose fixe de 30 mg par prise : poids minimal de 30 kg choisi pour ne pas dépasser 1 mg/kg/prise, à valider. Spécialité, remboursement et obligation d'ordonnance sécurisée à vérifier.",
       "pathologies": [
         "Douleur aiguë",
         "Entorse de cheville",
@@ -1828,6 +2387,33 @@
         "Traumatisme du coude ou de l'épaule",
         "Fracture de la clavicule",
         "Traumatisme des doigts"
+      ]
+    },
+    {
+      "id": "izalgi",
+      "nom": "Paracétamol et opium (15 ans et plus)",
+      "molecule": "paracétamol et opium",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Izalgi 500 mg/25 mg (paracétamol et poudre d'opium) gélule : 1 à 2 gélules 3 fois par jour si douleur, sans dépasser 6 gélules par jour, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "15 ans et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Ne pas associer à un autre médicament contenant du paracétamol ni à un autre morphinique.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Dosage, commercialisation, conditions de prescription et remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë"
       ]
     },
     {
@@ -1878,6 +2464,33 @@
       ]
     },
     {
+      "id": "lamaline",
+      "nom": "Paracétamol, opium et caféine (15 ans et plus)",
+      "molecule": "paracétamol, opium et caféine",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Lamaline (paracétamol, opium et caféine) gélule : 1 à 2 gélules 3 fois par jour si douleur, sans dépasser 6 gélules par jour, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "15 ans et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Ne pas associer à un autre médicament contenant du paracétamol ni à un autre morphinique.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Conditions de prescription (ordonnance sécurisée ou non) et remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë"
+      ]
+    },
+    {
       "id": "phloro-lyoc",
       "nom": "Phloroglucinol (Spasfon Lyoc), douleurs abdominales",
       "molecule": "phloroglucinol",
@@ -1905,11 +2518,171 @@
       "remboursement": "À vérifier",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Trousseau nov. 2026 cite le Spasfon à 2 mg/kg/8 h (protocole de douleur post-opératoire) et dans la dysménorrhée, sans posologie orale pédiatrique dédiée. Posologie, âge minimal et remboursement à vérifier dans le RCP. Arrondi au demi-lyophilisat ; poids minimal de 20 kg choisi pour que le demi-lyophilisat ne dépasse pas la dose calculée.",
+      "aVerifier": "Trousseau nov. 2026 cite le Spasfon à 2 mg/kg/8 h (protocole de douleur post-opératoire) et dans la dysménorrhée, sans posologie orale pédiatrique dédiée. AP-HM 2025 : comprimé ou lyophilisat 80 mg, 1 deux fois par jour ; forme injectable 6 mg/kg/j en 3 à 4 prises chez l'enfant. Posologie, âge minimal et remboursement à vérifier dans le RCP. Arrondi au demi-lyophilisat ; poids minimal de 20 kg choisi pour que le demi-lyophilisat ne dépasse pas la dose calculée.",
       "pathologies": [
         "Douleur aiguë",
         "Gastro-entérite aiguë",
         "Dysménorrhée"
+      ]
+    },
+    {
+      "id": "phloro-supp",
+      "nom": "Phloroglucinol suppositoire 150 mg",
+      "molecule": "phloroglucinol",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Spasfon 150 mg (phloroglucinol) suppositoire : 1 suppositoire jusqu'à 3 fois par jour si douleurs abdominales, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "consignes": "Utile en cas de vomissements.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "AP-HM donne 3 suppositoires par jour sans préciser d'âge : posologie adulte probable, âge minimal à vérifier ; ligne limitée à l'adolescent par prudence. Remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Gastro-entérite aiguë",
+        "Dysménorrhée"
+      ]
+    },
+    {
+      "id": "pregabaline",
+      "nom": "Prégabaline 25 mg, douleur neuropathique (avis spécialisé)",
+      "molecule": "prégabaline",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Prégabaline 25 mg (Lyrica) gélule : 1 gélule par jour, puis augmentation progressive selon l'avis spécialisé, pendant {jours} jours",
+      "duree": 30,
+      "durees": [
+        30,
+        90,
+        180
+      ],
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "Hors AMM",
+      "ageAMM": "18 ans et plus",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance sécurisée"
+      ],
+      "mention": "Prescription hors autorisation de mise sur le marché",
+      "consignes": "Sur avis spécialisé douleur uniquement.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "AMM à partir de 18 ans : hors AMM chez l'enfant. Durée maximale de l'ordonnance sécurisée et remboursement à vérifier.",
+      "pathologies": [
+        "Douleurs neuropathiques"
+      ]
+    },
+    {
+      "id": "thiocolchicoside",
+      "nom": "Thiocolchicoside 4 mg, contracture (16 ans et plus)",
+      "molecule": "thiocolchicoside",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Thiocolchicoside 4 mg (Coltramyl, Miorel) : 1 à 2 gélules ou comprimés 2 fois par jour, pendant {jours} jours",
+      "duree": 5,
+      "durees": [
+        3,
+        5,
+        7
+      ],
+      "aideDuree": "7 jours au plus (restriction européenne, à vérifier)",
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "16 ans et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Contractures musculaires aiguës. Contre-indiqué pendant la grossesse ; contraception efficace chez l'adolescente.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Restriction de 2014 (dose maximale de 16 mg/j par voie orale, 7 jours au plus, contre-indication pendant la grossesse) à vérifier ; remboursement à vérifier.",
+      "pathologies": [
+        "Torticolis",
+        "Douleur aiguë"
+      ]
+    },
+    {
+      "id": "tramadol-50",
+      "nom": "Tramadol 50 mg gélule (15 ans et plus)",
+      "molecule": "tramadol",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Tramadol 50 mg gélule : 1 à 2 gélules 3 à 4 fois par jour si douleur, sans dépasser 8 gélules par jour, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "15 ans et plus",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance sécurisée"
+      ],
+      "consignes": "Nausées fréquentes ; somnolence ; prudence en cas d'épilepsie. Ne pas associer à un autre morphinique.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Remboursement et obligation d'ordonnance sécurisée à vérifier.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Douleurs neuropathiques",
+        "Entorse de cheville",
+        "Traumatisme du genou",
+        "Traumatisme du poignet",
+        "Traumatisme du coude ou de l'épaule",
+        "Fracture de la clavicule"
+      ]
+    },
+    {
+      "id": "tramadol-paracetamol",
+      "nom": "Tramadol et paracétamol (12 ans et plus)",
+      "molecule": "tramadol et paracétamol",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Tramadol 37,5 mg et paracétamol 325 mg (Ixprim, Zaldiar) comprimé : 1 à 2 comprimés 3 à 4 fois par jour si douleur, en espaçant les prises d'au moins 6 heures, sans dépasser 8 comprimés par jour, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5
+      ],
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "12 ans et plus",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance sécurisée"
+      ],
+      "consignes": "Ne pas associer à un autre médicament contenant du paracétamol ni à un autre morphinique.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Maximum de 8 comprimés par jour repris du RCP adulte, non indiqué par l'AP-HM ; poids minimal, remboursement et ordonnance sécurisée à vérifier.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Entorse de cheville",
+        "Traumatisme du genou",
+        "Traumatisme du poignet",
+        "Traumatisme du coude ou de l'épaule",
+        "Fracture de la clavicule"
       ]
     },
     {
@@ -1944,7 +2717,7 @@
       "consignes": "Contre-indiqué avant 3 ans ; prudence en cas d'épilepsie. Somnolence, nausées et constipation possibles. Ne pas associer à la codéine ni à un autre morphinique.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Trousseau nov. 2026 : 1 mg/kg/6 h aux urgences ; 1 à 2 mg/kg/prise 4 fois par jour, au plus 8 mg/kg/j, dans la stomatite. La ligne calcule 1 mg/kg/prise. Dose maximale de 400 mg/j reprise de l'adulte. Spécialité (Topalgic, Contramal), remboursement et obligation d'ordonnance sécurisée à vérifier.",
+      "aVerifier": "Trousseau nov. 2026 : 1 mg/kg/6 h aux urgences ; 1 à 2 mg/kg/prise 4 fois par jour, au plus 8 mg/kg/j, dans la stomatite. AP-HM 2025 : 1 à 2 mg/kg 3 à 4 fois par jour, à débuter à 0,5 mg/kg 4 fois par jour ; AMM 3 ans. La ligne calcule 1 mg/kg/prise. Dose maximale de 400 mg/j reprise de l'adulte. Spécialité (Topalgic, Contramal), remboursement et obligation d'ordonnance sécurisée à vérifier.",
       "pathologies": [
         "Douleur aiguë",
         "Stomatite et gingivostomatite herpétique",
@@ -1954,6 +2727,37 @@
         "Traumatisme du coude ou de l'épaule",
         "Fracture de la clavicule",
         "Traumatisme des doigts"
+      ]
+    },
+    {
+      "id": "tramadol-lp",
+      "nom": "Tramadol LP 100 mg (12 ans et plus)",
+      "molecule": "tramadol",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Tramadol LP 100 mg à libération prolongée : 1 comprimé ou gélule matin et soir à 12 heures d'intervalle, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        3,
+        5,
+        7
+      ],
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "12 ans et plus",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance sécurisée"
+      ],
+      "consignes": "Avaler sans croquer. Dose maximale 400 mg/j.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Poids minimal non précisé (200 mg/j, soit 5 mg/kg/j à 40 kg) ; forme et remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë",
+        "Douleurs neuropathiques"
       ]
     },
     {
@@ -2045,6 +2849,40 @@
       ]
     },
     {
+      "id": "hydroxyzine-cp",
+      "nom": "Hydroxyzine 25 mg comprimé (6 ans et plus)",
+      "molecule": "hydroxyzine",
+      "famille": "3. Respiratoire et anti-allergiques",
+      "situation": "Alternative",
+      "ligne": "Atarax 25 mg (hydroxyzine) comprimé sécable : {unités} comprimé le soir si démangeaisons ou anxiété, pendant {jours} jours",
+      "doseMgKg": 1,
+      "prises": 1,
+      "dosageUnitaire": 25,
+      "arrondi": 0.5,
+      "duree": 5,
+      "durees": [
+        3,
+        5,
+        7
+      ],
+      "poidsMin": 20,
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "6 ans et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Contre-indiqué en cas d'allongement congénital du QT ; somnolence fréquente.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "AP-HM : 1 mg/kg/j, réparti en un tiers le matin et deux tiers le soir ; la ligne propose une prise le soir. Dose maximale et remboursement à vérifier.",
+      "pathologies": [
+        "Urticaire aiguë",
+        "Varicelle"
+      ]
+    },
+    {
       "id": "hydroxyzine",
       "nom": "Hydroxyzine sirop, prurit (plus de 30 mois)",
       "molecule": "hydroxyzine",
@@ -2071,7 +2909,7 @@
       "consignes": "Contre-indiqué en cas d'allongement congénital du QT ; ne pas associer à d'autres médicaments allongeant le QT. Somnolence fréquente.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Trousseau nov. 2026 : 1 mg/kg/j sans préciser le nombre de prises ; la ligne propose une prise le soir. Dose maximale et remboursement à vérifier.",
+      "aVerifier": "Trousseau nov. 2026 : 1 mg/kg/j sans préciser le nombre de prises ; la ligne propose une prise le soir. AP-HM 2025 : un tiers le matin, deux tiers le soir ; sirop 2 mg/mL, 30 mois à 6 ans 5 à 10 mL/j, 6 à 10 ans 10 à 15 mL/j, 10 à 15 ans 15 à 20 mL/j. Divergence d'âge AMM du sirop : 3 ans (AP-HM) ou 30 mois (Trousseau). Le livret AP-HM écrit « 0,25 mg le matin et 0,5 mg le soir », probablement une erreur de rédaction. Dose maximale et remboursement à vérifier.",
       "pathologies": [
         "Urticaire aiguë",
         "Varicelle"
@@ -2397,6 +3235,31 @@
       ]
     },
     {
+      "id": "lactulose",
+      "nom": "Lactulose, constipation (dont sous morphine)",
+      "molecule": "lactulose",
+      "famille": "5. Digestif",
+      "situation": "Alternative",
+      "ligne": "Duphalac (lactulose) solution buvable 10 g/15 mL : moins de 1 an 5 mL par jour ; 1 à 6 ans 5 à 10 mL par jour ; 7 à 14 ans 1 sachet de 15 mL par jour ; dès 15 ans 1 à 3 sachets par jour ; dose à adapter pour obtenir des selles molles, pendant {jours} jours",
+      "duree": 14,
+      "durees": [
+        7,
+        14,
+        30
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "consignes": "Ballonnements possibles en début de traitement. Laxatif à associer dès le début d'un traitement morphinique.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Posologie par âge reprise de l'AP-HM : rayer sur l'ordonnance les tranches inutiles, ou modifier le texte. Âge de l'AMM et remboursement à vérifier.",
+      "pathologies": [
+        "Constipation",
+        "Douleur aiguë"
+      ],
+      "ages": []
+    },
+    {
       "id": "macrogol-10",
       "nom": "Macrogol 10 g, constipation (8 ans et plus)",
       "molecule": "macrogol 4000",
@@ -2453,7 +3316,39 @@
       ],
       "liees": [
         "morphine-oramorph",
-        "morphine-actiskenan"
+        "morphine-actiskenan",
+        "morphine-sevredol",
+        "morphine-lp"
+      ]
+    },
+    {
+      "id": "movicol-fecalome",
+      "nom": "Macrogol avec électrolytes, fécalome (2 ans et plus)",
+      "molecule": "macrogol 3350 et électrolytes",
+      "famille": "5. Digestif",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Movicol enfants (macrogol 3350 et électrolytes) sachet : 2 à 3 ans 2 sachets matin et soir ; 4 à 8 ans 3 à 4 sachets matin et soir ; 8 à 15 ans 4 à 5 sachets matin et soir, jusqu'à évacuation du fécalome, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "aideDuree": "7 jours au plus (AP-HM)",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "2 ans et plus",
+      "remboursement": "À vérifier",
+      "consignes": "Arrêter dès l'évacuation du fécalome, puis traitement d'entretien. Consulter en cas de vomissements ou de douleurs abdominales intenses.",
+      "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
+      "statut": "À valider",
+      "aVerifier": "Le livret AP-HM donne le nombre de sachets « matin et soir » : à confronter au RCP (nombre total de sachets par jour, dosage du sachet enfant 6,9 g). Remboursement à vérifier.",
+      "pathologies": [
+        "Constipation"
       ]
     },
     {
@@ -2712,10 +3607,10 @@
       "statutAMM": "AMM",
       "ageAMM": "dès le nouveau-né à terme",
       "remboursement": "À vérifier",
-      "consignes": "Contre-indiquée en cas de méthémoglobinémie et chez le nourrisson de moins de 3 mois déficitaire en G6PD. Retirer le pansement juste avant le soin.",
+      "consignes": "Quantité par site selon l'âge (AP-HM 2025) : 0 à 3 mois 0,5 g, au plus 1 g par 24 h, pose 1 h ; 3 mois à 1 an 0,5 à 1 g, au plus 2 g ; 1 à 6 ans 1 à 2 g, au plus 10 g, pose 1 à 2 h ; 6 à 12 ans 2 g, au plus 20 g ; plus de 12 ans 2 à 3 g, au plus 50 g. Contre-indiquée en cas de méthémoglobinémie, de déficit en G6PD, et avant 3 mois en cas de traitement par métoclopramide ou cotrimoxazole. Retirer le pansement juste avant le soin.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Quantité maximale et durée d'application maximale selon l'âge à vérifier dans le RCP ; remboursement à vérifier. Trousseau : application de 60 à 90 minutes.",
+      "aVerifier": "Tableau par âge repris de l'AP-HM 2025, à confronter au RCP ; remboursement à vérifier. Trousseau : application de 60 à 90 minutes.",
       "pathologies": []
     },
     {
