@@ -1780,10 +1780,7 @@
       "molecule": "gabapentine",
       "famille": "2. Antalgiques et antipyrétiques",
       "situation": "Alternative",
-      "ligne": "Gabapentine (Neurontin) : {mg} mg 3 fois par jour, en augmentant progressivement selon l'avis spécialisé, pendant {jours} jours",
-      "doseMgKg": 10,
-      "prises": 3,
-      "arrondi": 100,
+      "ligne": "Gabapentine 100 mg (Neurontin) gélule : 1 gélule par jour au départ, puis augmentation progressive selon l'avis spécialisé, pendant {jours} jours",
       "duree": 30,
       "durees": [
         30,
@@ -1802,7 +1799,7 @@
       "consignes": "Sur avis spécialisé douleur. Débuter par 100 mg/j puis augmenter.",
       "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
       "statut": "À valider",
-      "aVerifier": "AP-HM : 10 à 30 mg/kg/j en 2 à 3 prises, début à 100 mg/j ; la ligne calcule 10 mg/kg/j en 3 prises, arrondi à 100 mg. Forme (gélules de 100, 300, 400 mg) et statut hors AMM chez l'enfant à vérifier.",
+      "aVerifier": "AP-HM : 10 à 30 mg/kg/j en 2 à 3 prises, début à 100 mg/j. La ligne donne la dose de départ (100 mg/j) : un calcul au poids arrondi à la gélule de 100 mg aboutissait à 300 mg/j dès 14 kg. Schéma d'augmentation à préciser par l'avis spécialisé. Statut hors AMM chez l'enfant à vérifier.",
       "pathologies": [
         "Douleurs neuropathiques"
       ]
