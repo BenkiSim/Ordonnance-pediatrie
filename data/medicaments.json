@@ -654,9 +654,6 @@
       "aVerifier": "En 2 prises, la graduation de la seringue vaut 1,5 fois le poids (1,5 dose-poids, comme écrit par Trousseau) : à expliquer aux parents. Prescrire aussi la ligne de céfixime.",
       "pathologies": [
         "Pyélonéphrite aiguë"
-      ],
-      "liees": [
-        "cfx-pna"
       ]
     },
     {
@@ -1399,9 +1396,6 @@
       "aVerifier": "Pipette graduée en kg (notice) : graduation = poids pour 8 mg/kg/j en 2 prises ; graduation maximale 25 kg (Trousseau : dose max 200 mg par prise = 2 pipettes de 25 kg ; mesurette 5 mL = 25 kg selon le RCP). Pas de 1 kg supposé. Oroken nourrissons 40 mg/5 mL préconisé de 6 à 30 mois. Trousseau nov. 2026 place le céfixime en traitement initial (4 mg/kg 2 fois par jour) des PNA simples après 3 mois, alors que cette ligne est en Alternative.",
       "pathologies": [
         "Pyélonéphrite aiguë"
-      ],
-      "liees": [
-        "aug-pna"
       ]
     },
     {
