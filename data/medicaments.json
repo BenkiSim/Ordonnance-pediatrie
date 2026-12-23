@@ -651,7 +651,7 @@
       "consignes": "À prendre en début de repas.",
       "source": "Trousseau nov. 2026, relais de pyélonéphrite : si tazocilline S, amoxicilline-acide clavulanique (1,5 dose-poids toutes les 12 heures) avec céfixime en 2 prises",
       "statut": "À valider",
-      "aVerifier": "En 2 prises, la graduation de la seringue vaut 1,5 fois le poids (1,5 dose-poids, comme écrit par Trousseau) : à expliquer aux parents. Prescrire aussi la ligne de céfixime.",
+      "aVerifier": "La seringue est graduée pour 3 prises : en 2 prises, 1,5 dose-poids par prise (comme écrit par Trousseau). Prescrire aussi la ligne de céfixime.",
       "pathologies": [
         "Pyélonéphrite aiguë"
       ]
@@ -773,6 +773,9 @@
       "prises": 2,
       "concentration": 100,
       "arrondi": 0.5,
+      "mgParGraduation": 26.7,
+      "pasGraduation": 1,
+      "graduationMax": 30,
       "doseMax": 3000,
       "duree": 10,
       "durees": [
@@ -790,7 +793,7 @@
       "consignes": "À prendre en début de repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
-      "aVerifier": "Modifié d'après Trousseau nov. 2026 : 80 mg/kg/j en 2 prises (3 prises auparavant). L'AMM prévoit 3 prises : en 2 prises, les graduations en kg de la seringue ne correspondent plus au poids (notice), d'où une dose écrite en mL, à mesurer avec une seringue graduée en mL.",
+      "aVerifier": "Modifié d'après Trousseau nov. 2026 : 80 mg/kg/j en 2 prises (3 prises auparavant). La seringue est graduée pour 3 prises : en 2 prises, la dose est de 1,5 dose-poids par prise (graduation égale à 1,5 fois le poids).",
       "pathologies": [
         "Otite moyenne aiguë purulente"
       ]
