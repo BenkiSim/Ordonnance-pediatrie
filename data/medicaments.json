@@ -1,5 +1,5 @@
 {
-  "misAJour": "2026-12-22",
+  "misAJour": "2026-12-23",
   "avertissement": "Version de démonstration : toutes les lignes sont à valider par un pédiatre avant usage clinique. Doses, durées et remboursements à vérifier.",
   "source": "Notion, WikiPédiatrie : Ordonnances de pédiatrie générale et urgences",
   "pathologies": [
@@ -27,6 +27,24 @@
         "Infectiologie",
         "ORL"
       ]
+    },
+    {
+      "nom": "Asthme, traitement de fond",
+      "synonymes": [
+        "asthme persistant",
+        "traitement de fond",
+        "corticoïdes inhalés",
+        "CSI",
+        "asthme du nourrisson",
+        "Flixotide",
+        "Seretide",
+        "Symbicort",
+        "Singulair"
+      ],
+      "categories": [
+        "Pneumologie"
+      ],
+      "conseilsDetailles": "- Le traitement de fond se prend tous les jours, même quand l'enfant va bien. Il ne soulage pas une crise.\n- Utiliser la chambre d'inhalation pour les sprays : agiter, 1 bouffée à la fois, laisser l'enfant respirer 5 à 10 fois dans la chambre.\n- Rincer la bouche ou boire un verre d'eau après la cortisone inhalée.\n- Ventoline en cas de gêne, de toux ou de sifflement ; si elle est nécessaire plus de 2 fois par semaine, l'asthme n'est pas contrôlé : consulter.\n- Éviter le tabac dans l'entourage de l'enfant.\n- Consultation de suivi dans 1 à 3 mois pour adapter le traitement.\n- Appeler le 15 si la gêne ne cède pas après la Ventoline, si l'enfant a du mal à parler ou si ses lèvres deviennent bleues."
     },
     {
       "nom": "Bronchiolite",
@@ -545,6 +563,39 @@
       ]
     },
     {
+      "id": "amikacine-pna",
+      "nom": "Amikacine, pyélonéphrite (hôpital de jour)",
+      "molecule": "amikacine",
+      "famille": "1. Anti-infectieux",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Amikacine : {mg} mg en perfusion intraveineuse de 30 minutes une fois par jour, toutes les 24 heures (à plus ou moins 6 heures), aux urgences ou en hôpital de jour, pendant {jours} jours",
+      "doseMgKg": 15,
+      "prises": 1,
+      "arrondi": 10,
+      "doseMax": 1000,
+      "durees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "aideDuree": "2 à 4 jours en ambulatoire en reconvoquant l'enfant avant 17 h ; 5 jours si aucun relais oral n'est possible (Trousseau nov. 2026)",
+      "ages": [
+        "Nouveau-né",
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "bilan": "Fonction rénale avant traitement.",
+      "source": "Trousseau nov. 2026, pyélonéphrite : amikacine 15 mg/kg/j en 1 IVL (max 1 g/j) si antécédent de PNA à BLSE (amikacine S), uropathie sévère, moins de 3 mois ou déficit immunitaire (avec la ceftriaxone)",
+      "statut": "À valider",
+      "aVerifier": "Réservé à l'usage hospitalier : ligne pour le dossier, pas pour une ordonnance de ville.",
+      "pathologies": [
+        "Pyélonéphrite aiguë"
+      ]
+    },
+    {
       "id": "amox-angine-cp",
       "nom": "Amoxicilline 1 g, angine (40 kg et plus)",
       "molecule": "amoxicilline",
@@ -569,6 +620,46 @@
       ]
     },
     {
+      "id": "aug-pna",
+      "nom": "Amoxicilline et acide clavulanique avec céfixime, relais de pyélonéphrite BLSE",
+      "molecule": "amoxicilline et acide clavulanique",
+      "famille": "1. Anti-infectieux",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Augmentin 100 mg/12,5 mg par mL (amoxicilline et acide clavulanique) poudre pour suspension buvable : {mL} mL matin et soir, en association avec le céfixime, pendant {jours} jours",
+      "doseMgKg": 80,
+      "prises": 2,
+      "concentration": 100,
+      "arrondi": 0.5,
+      "mgParGraduation": 26.7,
+      "pasGraduation": 1,
+      "graduationMax": 30,
+      "doseMax": 3000,
+      "durees": [
+        5,
+        7,
+        8,
+        10
+      ],
+      "aideDuree": "10 jours au total en comptant le traitement initial ; uniquement si la souche est sensible à la pipéracilline-tazobactam (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "consignes": "À prendre en début de repas.",
+      "source": "Trousseau nov. 2026, relais de pyélonéphrite : si tazocilline S, amoxicilline-acide clavulanique (1,5 dose-poids toutes les 12 heures) avec céfixime en 2 prises",
+      "statut": "À valider",
+      "aVerifier": "En 2 prises, la graduation de la seringue vaut 1,5 fois le poids (1,5 dose-poids, comme écrit par Trousseau) : à expliquer aux parents. Prescrire aussi la ligne de céfixime.",
+      "pathologies": [
+        "Pyélonéphrite aiguë"
+      ],
+      "liees": [
+        "cfx-pna"
+      ]
+    },
+    {
       "id": "aug-adenite",
       "nom": "Amoxicilline-acide clavulanique, adénite (TDR négatif)",
       "molecule": "amoxicilline et acide clavulanique",
@@ -579,6 +670,9 @@
       "prises": 3,
       "concentration": 100,
       "arrondi": 0.5,
+      "mgParGraduation": 26.7,
+      "pasGraduation": 1,
+      "graduationMax": 30,
       "doseMax": 3000,
       "duree": 10,
       "durees": [
@@ -595,7 +689,7 @@
       "consignes": "À prendre en début de repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Nombre de prises : 3 sur la page adénite de Trousseau nov. 2026, 2 sur la page antibiothérapie du même livret.",
+      "aVerifier": "Nombre de prises : 3 sur la page adénite de Trousseau nov. 2026, 2 sur la page antibiothérapie du même livret. Seringue graduée en kg (notice) : 1 graduation = 26,7 mg, pour 80 mg/kg/j en 3 prises ; plage 0 à 30 kg (flacon enfants) ou 0 à 15 kg (flacon nourrissons) selon le Vidal ; pas de 1 kg supposé.",
       "pathologies": [
         "Adénite cervicale aiguë"
       ]
@@ -611,6 +705,9 @@
       "prises": 3,
       "concentration": 100,
       "arrondi": 0.5,
+      "mgParGraduation": 26.7,
+      "pasGraduation": 1,
+      "graduationMax": 30,
       "doseMax": 3000,
       "duree": 5,
       "durees": [
@@ -627,7 +724,7 @@
       "consignes": "À prendre en début de repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "1re intention sur la page cystite de Trousseau nov. 2026, mais alternative sur la page antibiothérapie du même livret (qui place le cotrimoxazole en premier). Pas chez le garçon pubère (diffusion prostatique insuffisante).",
+      "aVerifier": "1re intention sur la page cystite de Trousseau nov. 2026, mais alternative sur la page antibiothérapie du même livret (qui place le cotrimoxazole en premier). Pas chez le garçon pubère (diffusion prostatique insuffisante). Seringue graduée en kg (notice) : 1 graduation = 26,7 mg, pour 80 mg/kg/j en 3 prises ; plage 0 à 30 kg (flacon enfants) ou 0 à 15 kg (flacon nourrissons) selon le Vidal ; pas de 1 kg supposé.",
       "pathologies": [
         "Cystite"
       ]
@@ -643,6 +740,9 @@
       "prises": 3,
       "concentration": 100,
       "arrondi": 0.5,
+      "mgParGraduation": 26.7,
+      "pasGraduation": 1,
+      "graduationMax": 30,
       "doseMax": 3000,
       "duree": 7,
       "durees": [
@@ -660,6 +760,7 @@
       "consignes": "À prendre en début de repas.",
       "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Seringue graduée en kg (notice) : 1 graduation = 0,267 mL = 26,7 mg, pour 80 mg/kg/j en 3 prises. Plage 0 à 30 kg (flacon enfants 60 mL) ou 0 à 15 kg (flacon nourrissons 30 mL) selon le Vidal ; pas de 1 kg supposé.",
       "pathologies": [
         "Dermohypodermite"
       ]
@@ -692,7 +793,7 @@
       "consignes": "À prendre en début de repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
-      "aVerifier": "Modifié d'après Trousseau nov. 2026 : 80 mg/kg/j en 2 prises (3 prises auparavant).",
+      "aVerifier": "Modifié d'après Trousseau nov. 2026 : 80 mg/kg/j en 2 prises (3 prises auparavant). L'AMM prévoit 3 prises : en 2 prises, les graduations en kg de la seringue ne correspondent plus au poids (notice), d'où une dose écrite en mL, à mesurer avec une seringue graduée en mL.",
       "pathologies": [
         "Otite moyenne aiguë purulente"
       ]
@@ -708,6 +809,9 @@
       "prises": 3,
       "concentration": 100,
       "arrondi": 0.5,
+      "mgParGraduation": 26.7,
+      "pasGraduation": 1,
+      "graduationMax": 30,
       "doseMax": 3000,
       "duree": 7,
       "durees": [
@@ -724,6 +828,7 @@
       "consignes": "À prendre en début de repas.",
       "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Seringue graduée en kg (notice) : 1 graduation = 0,267 mL = 26,7 mg, pour 80 mg/kg/j en 3 prises. Plage 0 à 30 kg (flacon enfants 60 mL) ou 0 à 15 kg (flacon nourrissons 30 mL) selon le Vidal ; pas de 1 kg supposé.",
       "pathologies": [
         "Impétigo étendu"
       ]
@@ -739,6 +844,9 @@
       "prises": 3,
       "concentration": 100,
       "arrondi": 0.5,
+      "mgParGraduation": 26.7,
+      "pasGraduation": 1,
+      "graduationMax": 30,
       "doseMax": 3000,
       "duree": 5,
       "durees": [
@@ -757,6 +865,7 @@
       "consignes": "À prendre en début de repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Seringue graduée en kg (notice) : 1 graduation = 0,267 mL = 26,7 mg, pour 80 mg/kg/j en 3 prises. Plage 0 à 30 kg (flacon enfants 60 mL) ou 0 à 15 kg (flacon nourrissons 30 mL) selon le Vidal ; pas de 1 kg supposé.",
       "pathologies": [
         "Morsure"
       ]
@@ -772,6 +881,9 @@
       "prises": 3,
       "concentration": 100,
       "arrondi": 0.5,
+      "mgParGraduation": 26.7,
+      "pasGraduation": 1,
+      "graduationMax": 30,
       "doseMax": 3000,
       "duree": 10,
       "durees": [
@@ -787,6 +899,7 @@
       "consignes": "À prendre en début de repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
+      "aVerifier": "Seringue graduée en kg (notice) : 1 graduation = 0,267 mL = 26,7 mg, pour 80 mg/kg/j en 3 prises. Plage 0 à 30 kg (flacon enfants 60 mL) ou 0 à 15 kg (flacon nourrissons 30 mL) selon le Vidal ; pas de 1 kg supposé.",
       "pathologies": [
         "Sinusite aiguë"
       ]
@@ -816,8 +929,10 @@
       ],
       "statutAMM": "AMM",
       "remboursement": "Remboursé",
+      "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
+      "aVerifier": "La cuillère-mesure fournie avec Clamoxyl n'est graduée qu'à 2,5 et 5 mL : une seringue orale graduée en mL est nécessaire pour les doses au demi-mL.",
       "pathologies": [
         "Adénite cervicale aiguë"
       ]
@@ -845,8 +960,10 @@
       ],
       "statutAMM": "AMM",
       "remboursement": "Remboursé",
+      "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
       "source": "Mémo infectio pédiatrique (GPIP) ; Trousseau, antibiothérapie",
       "statut": "À valider",
+      "aVerifier": "La cuillère-mesure fournie avec Clamoxyl n'est graduée qu'à 2,5 et 5 mL : une seringue orale graduée en mL est nécessaire pour les doses au demi-mL.",
       "pathologies": [
         "Angine"
       ]
@@ -876,9 +993,10 @@
       ],
       "statutAMM": "AMM",
       "remboursement": "Remboursé",
+      "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
-      "aVerifier": "Dose maximale : 4 g/j selon Trousseau nov. 2026 (cas de l'allergie à la doxycycline), 3 g/j sur cette ligne.",
+      "aVerifier": "Dose maximale : 4 g/j selon Trousseau nov. 2026 (cas de l'allergie à la doxycycline), 3 g/j sur cette ligne. La cuillère-mesure fournie avec Clamoxyl n'est graduée qu'à 2,5 et 5 mL : une seringue orale graduée en mL est nécessaire pour les doses au demi-mL.",
       "pathologies": [
         "Érythème migrant"
       ]
@@ -907,8 +1025,10 @@
       ],
       "statutAMM": "AMM",
       "remboursement": "Remboursé",
+      "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
       "source": "Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "La cuillère-mesure fournie avec Clamoxyl n'est graduée qu'à 2,5 et 5 mL : une seringue orale graduée en mL est nécessaire pour les doses au demi-mL.",
       "pathologies": [
         "Otite moyenne aiguë purulente"
       ]
@@ -939,10 +1059,46 @@
       ],
       "statutAMM": "AMM",
       "remboursement": "Remboursé",
+      "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "La cuillère-mesure fournie avec Clamoxyl n'est graduée qu'à 2,5 et 5 mL : une seringue orale graduée en mL est nécessaire pour les doses au demi-mL.",
       "pathologies": [
         "Pneumonie"
+      ]
+    },
+    {
+      "id": "amox-pna",
+      "nom": "Amoxicilline, relais de pyélonéphrite",
+      "molecule": "amoxicilline",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Clamoxyl 500 mg/5 mL (amoxicilline) poudre pour suspension buvable : {mL} mL 3 fois par jour pendant {jours} jours",
+      "doseMgKg": 100,
+      "prises": 3,
+      "concentration": 100,
+      "arrondi": 0.5,
+      "doseMax": 3000,
+      "durees": [
+        5,
+        7,
+        8,
+        10
+      ],
+      "aideDuree": "10 jours au total en comptant le traitement initial ; relais selon l'antibiogramme (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
+      "source": "Trousseau nov. 2026, relais de pyélonéphrite : amoxicilline 100 mg/kg/j en 3 prises ; aussi en traitement initial si cocci Gram positif en chaînette (entérocoque)",
+      "statut": "À valider",
+      "aVerifier": "Dose maximale de 3 g/j reprise du chapitre neutropénie de Trousseau, non précisée au chapitre pyélonéphrite.",
+      "pathologies": [
+        "Pyélonéphrite aiguë"
       ]
     },
     {
@@ -969,8 +1125,10 @@
       ],
       "statutAMM": "AMM",
       "remboursement": "Remboursé",
+      "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
       "source": "Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "La cuillère-mesure fournie avec Clamoxyl n'est graduée qu'à 2,5 et 5 mL : une seringue orale graduée en mL est nécessaire pour les doses au demi-mL.",
       "pathologies": [
         "Sinusite aiguë"
       ]
@@ -1041,6 +1199,9 @@
       "prises": 1,
       "concentration": 40,
       "arrondi": 0.25,
+      "mgParGraduation": 20,
+      "pasGraduation": 0.5,
+      "graduationMax": 25,
       "doseMax": 500,
       "duree": 3,
       "durees": [
@@ -1057,6 +1218,7 @@
       "consignes": "À prendre en une prise par jour, en dehors des repas.",
       "source": "Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Seringue de 12,5 mL graduée en kg tous les 0,5 kg (notice) : graduation = poids pour 20 mg/kg/j ; au-delà de 25 kg, graduation « 25 kg » = 500 mg.",
       "pathologies": [
         "Angine"
       ]
@@ -1072,6 +1234,9 @@
       "prises": 1,
       "concentration": 40,
       "arrondi": 0.25,
+      "mgParGraduation": 20,
+      "pasGraduation": 0.5,
+      "graduationMax": 25,
       "doseMax": 500,
       "duree": 3,
       "durees": [
@@ -1088,7 +1253,7 @@
       "consignes": "À prendre en une prise par jour, en dehors des repas.",
       "source": "Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
-      "aVerifier": "posologie différente chez le nouveau-né de moins de 1 mois, non couverte par cette ligne.",
+      "aVerifier": "Posologie différente chez le nouveau-né de moins de 1 mois, non couverte par cette ligne. Seringue graduée en kg tous les 0,5 kg (notice) : graduation = poids pour 20 mg/kg/j ; au-delà de 25 kg, graduation « 25 kg » = 500 mg.",
       "pathologies": [
         "Coqueluche"
       ]
@@ -1104,6 +1269,9 @@
       "prises": 1,
       "concentration": 40,
       "arrondi": 0.25,
+      "mgParGraduation": 20,
+      "pasGraduation": 0.5,
+      "graduationMax": 25,
       "doseMax": 500,
       "duree": 5,
       "durees": [
@@ -1121,7 +1289,7 @@
       "consignes": "À prendre en une prise par jour, en dehors des repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Dose maximale de 500 mg/j non précisée par Trousseau pour cette indication ; indication hors du cadre habituel de l'AMM à confirmer.",
+      "aVerifier": "Dose maximale de 500 mg/j non précisée par Trousseau pour cette indication ; indication hors du cadre habituel de l'AMM à confirmer. Seringue graduée en kg tous les 0,5 kg (notice).",
       "pathologies": [
         "Érythème migrant"
       ]
@@ -1137,6 +1305,9 @@
       "prises": 1,
       "concentration": 40,
       "arrondi": 0.25,
+      "mgParGraduation": 20,
+      "pasGraduation": 0.5,
+      "graduationMax": 25,
       "doseMax": 500,
       "duree": 3,
       "durees": [
@@ -1153,7 +1324,7 @@
       "consignes": "À prendre en une prise par jour, en dehors des repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
-      "aVerifier": "Trousseau nov. 2026 place la clarithromycine en 1re intention et l'azithromycine en alternative (ligne passée de Traitement de base à Alternative).",
+      "aVerifier": "Trousseau nov. 2026 place la clarithromycine en 1re intention et l'azithromycine en alternative. Seringue graduée en kg tous les 0,5 kg (notice) : graduation = poids pour 20 mg/kg/j ; au-delà de 25 kg, graduation « 25 kg » = 500 mg.",
       "pathologies": [
         "Pneumonie atypique"
       ]
@@ -1169,6 +1340,9 @@
       "prises": 2,
       "concentration": 20,
       "arrondi": 0.5,
+      "mgParGraduation": 4,
+      "pasGraduation": 1,
+      "graduationMax": 25,
       "doseMax": 400,
       "duree": 5,
       "durees": [
@@ -1185,6 +1359,7 @@
       "remboursement": "Remboursé",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
+      "aVerifier": "Pipette graduée en kg (notice) : graduation = poids pour 8 mg/kg/j en 2 prises ; graduation maximale 25 kg (Trousseau : 2 pipettes de 25 kg pour 200 mg par prise). Pas de 1 kg supposé. Oroken nourrissons 40 mg/5 mL préconisé de 6 à 30 mois.",
       "pathologies": [
         "Cystite"
       ]
@@ -1200,6 +1375,9 @@
       "prises": 2,
       "concentration": 20,
       "arrondi": 0.5,
+      "mgParGraduation": 4,
+      "pasGraduation": 1,
+      "graduationMax": 25,
       "doseMax": 400,
       "durees": [
         5,
@@ -1218,8 +1396,12 @@
       "remboursement": "Remboursé",
       "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Pipette graduée en kg (notice) : graduation = poids pour 8 mg/kg/j en 2 prises ; graduation maximale 25 kg (Trousseau : dose max 200 mg par prise = 2 pipettes de 25 kg ; mesurette 5 mL = 25 kg selon le RCP). Pas de 1 kg supposé. Oroken nourrissons 40 mg/5 mL préconisé de 6 à 30 mois. Trousseau nov. 2026 place le céfixime en traitement initial (4 mg/kg 2 fois par jour) des PNA simples après 3 mois, alors que cette ligne est en Alternative.",
       "pathologies": [
         "Pyélonéphrite aiguë"
+      ],
+      "liees": [
+        "aug-pna"
       ]
     },
     {
@@ -1233,6 +1415,10 @@
       "prises": 2,
       "concentration": 8,
       "arrondi": 0.5,
+      "mgParGraduation": 4,
+      "pasGraduation": 1,
+      "graduationMin": 5,
+      "graduationMax": 25,
       "doseMax": 400,
       "duree": 5,
       "durees": [
@@ -1249,7 +1435,7 @@
       "consignes": "Contre-indiqué en cas d'allergie vraie aux céphalosporines.",
       "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
-      "aVerifier": "Dose maximale : 200 mg/j dans l'angine selon Trousseau nov. 2026 (page angine), 400 mg/j sur cette ligne ; la page antibiothérapie du même livret ne donne pas de maximum. À trancher.",
+      "aVerifier": "Dose maximale : 200 mg/j dans l'angine selon Trousseau nov. 2026 (page angine), 400 mg/j sur cette ligne ; la page antibiothérapie du même livret ne donne pas de maximum. À trancher. Seringue graduée en kg de 5 à 25 kg (notice), pas de 1 kg supposé.",
       "pathologies": [
         "Angine"
       ]
@@ -1265,6 +1451,10 @@
       "prises": 2,
       "concentration": 8,
       "arrondi": 0.5,
+      "mgParGraduation": 4,
+      "pasGraduation": 1,
+      "graduationMin": 5,
+      "graduationMax": 25,
       "doseMax": 400,
       "durees": [
         5,
@@ -1281,6 +1471,7 @@
       "consignes": "Contre-indiqué en cas d'allergie vraie aux céphalosporines.",
       "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Seringue graduée en kg de 5 à 25 kg (notice) : graduation = poids pour 8 mg/kg/j en 2 prises ; pas de 1 kg supposé. Sous 5 kg, dose écrite en mL.",
       "pathologies": [
         "Otite moyenne aiguë purulente"
       ]
@@ -1296,6 +1487,10 @@
       "prises": 2,
       "concentration": 8,
       "arrondi": 0.5,
+      "mgParGraduation": 4,
+      "pasGraduation": 1,
+      "graduationMin": 5,
+      "graduationMax": 25,
       "doseMax": 400,
       "duree": 10,
       "durees": [
@@ -1313,8 +1508,77 @@
       "consignes": "Contre-indiqué en cas d'allergie vraie aux céphalosporines.",
       "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Seringue graduée en kg de 5 à 25 kg (notice) : graduation = poids pour 8 mg/kg/j en 2 prises ; pas de 1 kg supposé. Sous 5 kg, dose écrite en mL.",
       "pathologies": [
         "Sinusite aiguë"
+      ]
+    },
+    {
+      "id": "ceftriaxone-pna",
+      "nom": "Ceftriaxone, pyélonéphrite (IM ou IV)",
+      "molecule": "ceftriaxone",
+      "famille": "1. Anti-infectieux",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Ceftriaxone poudre pour solution injectable : {mg} mg une fois par jour en injection intramusculaire (ou intraveineuse), par une infirmière à domicile, pendant {jours} jours, puis relais oral selon l'antibiogramme",
+      "doseMgKg": 50,
+      "prises": 1,
+      "arrondi": 50,
+      "doseMax": 2000,
+      "durees": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "aideDuree": "Jusqu'à la consultation de contrôle à H48 ou H72, puis relais oral selon l'antibiogramme pour 10 jours au total (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "consignes": "Ne pas injecter avec une solution contenant du calcium.",
+      "source": "Trousseau nov. 2026, pyélonéphrite : ceftriaxone 50 mg/kg/j en 1 injection (max 2 g/j) si plus de 3 mois en bon état général avec fièvre mal tolérée, fièvre de plus de 5 jours, vomissements ou antécédent d'infection urinaire",
+      "statut": "À valider",
+      "aVerifier": "Avant 3 mois, déficit immunitaire ou uropathie sévère : hospitalisation, ceftriaxone associée à l'amikacine (Trousseau). Dose arrondie à 50 mg près ; flacons de 250 mg, 500 mg et 1 g.",
+      "pathologies": [
+        "Pyélonéphrite aiguë"
+      ]
+    },
+    {
+      "id": "cipro-pna",
+      "nom": "Ciprofloxacine, relais de pyélonéphrite",
+      "molecule": "ciprofloxacine",
+      "famille": "1. Anti-infectieux",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Ciflox 500 mg/5 mL (ciprofloxacine) granulés et solvant pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+      "doseMgKg": 30,
+      "prises": 2,
+      "concentration": 100,
+      "arrondi": 0.5,
+      "doseMax": 1500,
+      "durees": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "aideDuree": "7 jours au total en comptant le traitement initial, si souche sensible à l'acide nalidixique (Trousseau nov. 2026)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "dès 1 an (PNA et infections urinaires compliquées)",
+      "remboursement": "Remboursé",
+      "consignes": "Ne pas prendre en même temps que du lait, des laitages ou des médicaments contenant du calcium, du fer ou du magnésium (2 heures d'écart) ; éviter le soleil.",
+      "source": "Trousseau nov. 2026, relais de pyélonéphrite : ciprofloxacine 30 mg/kg/j en 2 prises, durée totale 7 jours ; max 1,5 g/j (autre chapitre du même livret)",
+      "statut": "À valider",
+      "aVerifier": "Contre-indication relative : déficit en G6PD, QT long. Âge AMM et dose maximale à confirmer.",
+      "pathologies": [
+        "Pyélonéphrite aiguë"
       ]
     },
     {
@@ -1328,6 +1592,10 @@
       "prises": 2,
       "concentration": 25,
       "arrondi": 0.5,
+      "mgParGraduation": 7.5,
+      "pasGraduation": 1,
+      "graduationMin": 2,
+      "graduationMax": 25,
       "doseMax": 500,
       "duree": 5,
       "durees": [
@@ -1342,6 +1610,7 @@
       "remboursement": "Remboursé",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
+      "aVerifier": "Seringue graduée de 1 en 1 kg, de 2 à 25 kg (Vidal, ANSM) : 1 graduation = 0,3 mL = 7,5 mg, pour 15 mg/kg/j en 2 prises. En période de tension (ANSM 2024), 25 mg/mL réservé aux moins de 4 kg, 50 mg/mL au-delà.",
       "pathologies": [
         "Angine"
       ]
@@ -1357,6 +1626,10 @@
       "prises": 2,
       "concentration": 25,
       "arrondi": 0.5,
+      "mgParGraduation": 7.5,
+      "pasGraduation": 1,
+      "graduationMin": 2,
+      "graduationMax": 25,
       "doseMax": 1000,
       "duree": 7,
       "durees": [
@@ -1372,7 +1645,7 @@
       "remboursement": "Remboursé",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Posologie chez le nouveau-né non couverte par cette ligne.",
+      "aVerifier": "Posologie chez le nouveau-né non couverte par cette ligne. Seringue graduée de 1 en 1 kg, de 2 à 25 kg (Vidal, ANSM) : 1 graduation = 7,5 mg. En période de tension (ANSM 2024), 25 mg/mL réservé aux moins de 4 kg.",
       "pathologies": [
         "Coqueluche"
       ]
@@ -1388,6 +1661,10 @@
       "prises": 2,
       "concentration": 25,
       "arrondi": 0.5,
+      "mgParGraduation": 7.5,
+      "pasGraduation": 1,
+      "graduationMin": 2,
+      "graduationMax": 25,
       "doseMax": 1000,
       "duree": 5,
       "durees": [
@@ -1403,6 +1680,7 @@
       "remboursement": "Remboursé",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
+      "aVerifier": "Seringue graduée de 1 en 1 kg, de 2 à 25 kg (Vidal, ANSM) : 1 graduation = 7,5 mg, pour 15 mg/kg/j en 2 prises. En période de tension (ANSM 2024), 25 mg/mL réservé aux moins de 4 kg, 50 mg/mL au-delà.",
       "pathologies": [
         "Pneumonie atypique"
       ]
@@ -1920,7 +2198,14 @@
       "molecule": "ibuprofène",
       "famille": "2. Antalgiques et antipyrétiques",
       "situation": "Alternative",
-      "ligne": "Advil 20 mg/mL (ibuprofène) suspension buvable : 1 dose-poids (pipette graduée au poids de l'enfant, 7,5 mg/kg) toutes les 6 à 8 heures si fièvre mal tolérée ou douleur, sans dépasser 4 prises par 24 heures",
+      "ligne": "Advil 20 mg/mL (ibuprofène) suspension buvable : {mL} mL toutes les 6 à 8 heures si fièvre mal tolérée ou douleur, sans dépasser 4 prises par 24 heures",
+      "doseMgKg": 30,
+      "prises": 4,
+      "concentration": 20,
+      "arrondi": 0.5,
+      "mgParGraduation": 7.5,
+      "graduationMax": 25,
+      "poidsMax": 30,
       "ages": [
         "Nourrisson",
         "Enfant"
@@ -1931,7 +2216,7 @@
       "consignes": "Ne pas donner en cas de varicelle, de déshydratation ou d'infection de la peau ; à prendre au cours d'un repas.",
       "source": "Protocoles des urgences pédiatriques de la Timone",
       "statut": "À valider",
-      "aVerifier": "Nombre maximal de prises : 4 par jour (Advil, Timone) ou 3 à 4 prises (Trousseau, 20 à 30 mg/kg/j, max 1200 mg/j). Sinusite retirée : AINS contre-indiqués dans la sinusite selon Trousseau nov. 2026 ; AINS déconseillés aussi en cas de pneumopathie et d'adénite.",
+      "aVerifier": "Seringue graduée en kg, 7,5 mg/kg par prise (RCP) : 1 graduation = 0,375 mL ; jusqu'à 25 kg, au-delà deux remplissages ; au-delà de 30 kg, autre forme. Pas de 1 kg supposé. Nombre maximal de prises : 4 par jour (Advil, Timone) ou 3 à 4 (Trousseau). AINS contre-indiqués dans la sinusite (Trousseau nov. 2026), déconseillés en cas de pneumopathie et d'adénite.",
       "pathologies": [
         "Fièvre",
         "Douleur aiguë",
@@ -1946,7 +2231,13 @@
       "molecule": "ibuprofène",
       "famille": "2. Antalgiques et antipyrétiques",
       "situation": "Traitement de base",
-      "ligne": "Advil 20 mg/mL (ibuprofène) suspension buvable : 1 dose-poids (pipette graduée au poids de l'enfant, 7,5 mg/kg) toutes les 6 à 8 heures, sans dépasser 4 prises par 24 heures, pendant {jours} jours",
+      "ligne": "Advil 20 mg/mL (ibuprofène) suspension buvable : {mL} mL toutes les 6 à 8 heures, sans dépasser 4 prises par 24 heures, pendant {jours} jours",
+      "doseMgKg": 30,
+      "prises": 4,
+      "concentration": 20,
+      "arrondi": 0.5,
+      "mgParGraduation": 7.5,
+      "graduationMax": 25,
       "duree": 3,
       "durees": [
         2,
@@ -1954,6 +2245,7 @@
         5,
         7
       ],
+      "poidsMax": 30,
       "ages": [
         "Nourrisson",
         "Enfant"
@@ -1964,7 +2256,7 @@
       "consignes": "Ne pas donner en cas de varicelle, de déshydratation ou d'infection de la peau ; à prendre au cours d'un repas.",
       "source": "Protocoles des urgences pédiatriques de la Timone",
       "statut": "À valider",
-      "aVerifier": "nombre maximal de prises : 4 par jour (Advil, Timone) ou 3 à 4 prises (Trousseau, 20 à 30 mg/kg/j, max 1200 mg/j).",
+      "aVerifier": "Seringue graduée en kg, 7,5 mg/kg par prise (RCP) : 1 graduation = 0,375 mL ; jusqu'à 25 kg, au-delà deux remplissages ; au-delà de 30 kg, autre forme. Pas de 1 kg supposé. Nombre maximal de prises : 4 par jour (Advil, Timone) ou 3 à 4 (Trousseau).",
       "pathologies": [
         "Entorse de cheville",
         "Traumatisme du genou",
@@ -2419,7 +2711,14 @@
       "molecule": "paracétamol",
       "famille": "2. Antalgiques et antipyrétiques",
       "situation": "Traitement de base",
-      "ligne": "Doliprane 2,4 % (paracétamol) suspension buvable : 1 dose-poids (pipette graduée au poids de l'enfant, 15 mg/kg) toutes les 6 heures si fièvre ou douleur, sans dépasser 4 prises par 24 heures",
+      "ligne": "Doliprane 2,4 % (paracétamol) suspension buvable : {mL} mL toutes les 6 heures si fièvre ou douleur, sans dépasser 4 prises par 24 heures",
+      "doseMgKg": 60,
+      "prises": 4,
+      "concentration": 24,
+      "arrondi": 0.5,
+      "mgParGraduation": 15,
+      "pasGraduation": 0.5,
+      "graduationMax": 13,
       "poidsMin": 3,
       "poidsMax": 26,
       "ages": [
@@ -2431,6 +2730,7 @@
       "remboursement": "Remboursé",
       "source": "Protocoles des urgences pédiatriques de la Timone",
       "statut": "À valider",
+      "aVerifier": "Seringue graduée par demi-kilogramme, 15 mg/kg par prise (RCP) ; 1 graduation = 0,625 mL ; graduation maximale 13 kg (notice 2025), au-delà deux remplissages. Rappel ANSM février 2026 de lots dont les graduations s'effacent.",
       "pathologies": [
         "Fièvre",
         "Douleur aiguë",
@@ -2941,6 +3241,90 @@
       ]
     },
     {
+      "id": "montelukast-10",
+      "nom": "Montélukast 10 mg (15 ans et plus)",
+      "molecule": "montélukast",
+      "famille": "3. Respiratoire et anti-allergiques",
+      "situation": "Alternative",
+      "ligne": "Montélukast 10 mg comprimé pelliculé (Singulair) : 1 comprimé le soir, tous les jours, à réévaluer dans 3 mois",
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "à partir de 15 ans",
+      "remboursement": "Remboursé",
+      "consignes": "Signaler tout trouble du sommeil, de l'humeur ou du comportement.",
+      "source": "RCP Singulair ; ANSM (mise en garde sur les effets neuropsychiatriques)",
+      "statut": "À valider",
+      "pathologies": [
+        "Asthme, traitement de fond"
+      ]
+    },
+    {
+      "id": "montelukast-4",
+      "nom": "Montélukast 4 mg granulés (6 mois à 5 ans)",
+      "molecule": "montélukast",
+      "famille": "3. Respiratoire et anti-allergiques",
+      "situation": "Alternative",
+      "ligne": "Montélukast 4 mg granulés (Singulair) : 1 sachet le soir, à avaler directement ou mélangé à une cuillère d'aliment froid, tous les jours, à réévaluer dans 3 mois",
+      "ages": [
+        "Nourrisson",
+        "Enfant"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "6 mois à 5 ans",
+      "remboursement": "Remboursé",
+      "consignes": "Signaler tout trouble du sommeil, de l'humeur ou du comportement (cauchemars, agitation).",
+      "source": "RCP Singulair ; ANSM (mise en garde sur les effets neuropsychiatriques) ; GINA 2024 (alternative au corticoïde inhalé)",
+      "statut": "À valider",
+      "aVerifier": "Comprimé à croquer 4 mg possible de 2 à 5 ans. Effets neuropsychiatriques à expliquer aux parents.",
+      "pathologies": [
+        "Asthme, traitement de fond"
+      ]
+    },
+    {
+      "id": "montelukast-5",
+      "nom": "Montélukast 5 mg comprimé à croquer (6 à 14 ans)",
+      "molecule": "montélukast",
+      "famille": "3. Respiratoire et anti-allergiques",
+      "situation": "Alternative",
+      "ligne": "Montélukast 5 mg comprimé à croquer (Singulair) : 1 comprimé le soir, tous les jours, à réévaluer dans 3 mois",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "6 à 14 ans",
+      "remboursement": "Remboursé",
+      "consignes": "Signaler tout trouble du sommeil, de l'humeur ou du comportement (cauchemars, agitation).",
+      "source": "RCP Singulair ; ANSM (mise en garde sur les effets neuropsychiatriques)",
+      "statut": "À valider",
+      "pathologies": [
+        "Asthme, traitement de fond"
+      ]
+    },
+    {
+      "id": "salbu-demande",
+      "nom": "Salbutamol à la demande (asthme suivi)",
+      "molecule": "salbutamol",
+      "famille": "3. Respiratoire et anti-allergiques",
+      "situation": "Traitement de base",
+      "ligne": "Ventoline 100 microgrammes par dose (salbutamol) suspension pour inhalation en flacon pressurisé : 2 à 4 bouffées avec la chambre d'inhalation en cas de gêne respiratoire, de toux ou de sifflement, à renouveler si besoin ; consulter si nécessaire plus de 2 fois par semaine",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "source": "GINA 2024 (bêta-2 mimétique de courte durée à la demande, associé au corticoïde inhalé)",
+      "statut": "À valider",
+      "aVerifier": "Nombre de bouffées à adapter : la ligne de crise (1 bouffée par 2 kg) s'applique en cas de crise. GINA déconseille le salbutamol seul sans corticoïde inhalé dès 6 ans.",
+      "pathologies": [
+        "Asthme, traitement de fond"
+      ]
+    },
+    {
       "id": "salbu-asthme",
       "nom": "Salbutamol, crise d'asthme",
       "molecule": "salbutamol",
@@ -3007,6 +3391,135 @@
       ],
       "liees": [
         "chambre"
+      ]
+    },
+    {
+      "id": "symbicort-100",
+      "nom": "Budésonide et formotérol 100/6 (fond, dès 6 ans)",
+      "molecule": "budésonide et formotérol",
+      "famille": "4. Corticoïdes",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Symbicort Turbuhaler 100/6 microgrammes par dose (budésonide et formotérol) poudre pour inhalation : 2 inhalations matin et soir, tous les jours, à réévaluer dans 3 mois",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "à partir de 6 ans",
+      "remboursement": "Remboursé",
+      "consignes": "Inspirer fort et profondément ; rincer la bouche après chaque prise.",
+      "source": "RCP Symbicort (enfant de 6 à 11 ans : 2 inhalations deux fois par jour) ; GINA 2024",
+      "statut": "À valider",
+      "aVerifier": "Posologie à confirmer sur le RCP. Le Turbuhaler demande un débit inspiratoire suffisant : vérifier la technique.",
+      "pathologies": [
+        "Asthme, traitement de fond"
+      ]
+    },
+    {
+      "id": "symbicort-mart",
+      "nom": "Budésonide et formotérol 200/6, fond et à la demande (adolescent)",
+      "molecule": "budésonide et formotérol",
+      "famille": "4. Corticoïdes",
+      "situation": "Alternative",
+      "ligne": "Symbicort Turbuhaler 200/6 microgrammes par dose (budésonide et formotérol) poudre pour inhalation : 1 inhalation matin et soir, et 1 inhalation supplémentaire en cas de gêne (au plus 6 inhalations en une fois), tous les jours, à réévaluer dans 3 mois",
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "à partir de 12 ans",
+      "remboursement": "Remboursé",
+      "consignes": "Rincer la bouche après chaque prise. Consulter si plus de 8 inhalations par jour sont nécessaires.",
+      "source": "GINA 2024, voie 1 (budésonide et formotérol en traitement de fond et de secours dès 12 ans) ; RCP Symbicort",
+      "statut": "À valider",
+      "aVerifier": "Nombre maximal d'inhalations par jour (8 habituellement, 12 temporairement selon le RCP) et âge AMM à confirmer. Pas de Ventoline systématique avec ce schéma.",
+      "pathologies": [
+        "Asthme, traitement de fond"
+      ]
+    },
+    {
+      "id": "pulmicort-fond",
+      "nom": "Budésonide nébulisé (fond, nourrisson)",
+      "molecule": "budésonide",
+      "famille": "4. Corticoïdes",
+      "situation": "Alternative",
+      "ligne": "Pulmicort 0,5 mg/2 mL (budésonide) suspension pour inhalation par nébuliseur : 1 récipient unidose matin et soir en nébulisation, tous les jours, à réévaluer dans 3 mois",
+      "ages": [
+        "Nourrisson",
+        "Enfant"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "Remboursé",
+      "consignes": "Rincer la bouche ou faire boire après la nébulisation ; laver le visage si masque.",
+      "source": "RCP Pulmicort ; GINA 2024 (budésonide nébulisé avant 6 ans)",
+      "statut": "À valider",
+      "aVerifier": "Posologie (0,5 mg matin et soir, soit 1 mg/j) et âge AMM à confirmer. Nécessite un nébuliseur pneumatique, à prescrire en location.",
+      "pathologies": [
+        "Asthme, traitement de fond"
+      ]
+    },
+    {
+      "id": "flixo-125",
+      "nom": "Fluticasone 125 µg, dose moyenne (fond)",
+      "molecule": "fluticasone",
+      "famille": "4. Corticoïdes",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Flixotide 125 microgrammes par dose (fluticasone) suspension pour inhalation en flacon pressurisé : 1 bouffée matin et soir avec la chambre d'inhalation, tous les jours, à réévaluer dans 3 mois",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "À vérifier",
+      "remboursement": "Remboursé",
+      "consignes": "Rincer la bouche après chaque prise.",
+      "source": "GINA 2024 (dose moyenne de corticoïde inhalé : plus de 200 à 500 µg/j de fluticasone de 6 à 11 ans)",
+      "statut": "À valider",
+      "aVerifier": "Âge AMM du dosage 125 µg non vérifié (possiblement réservé à l'adolescent et l'adulte). Avis spécialisé conseillé avant de passer à la dose moyenne chez l'enfant.",
+      "pathologies": [
+        "Asthme, traitement de fond"
+      ]
+    },
+    {
+      "id": "flixo-50",
+      "nom": "Fluticasone 50 µg, faible dose (fond)",
+      "molecule": "fluticasone",
+      "famille": "4. Corticoïdes",
+      "situation": "Traitement de base",
+      "ligne": "Flixotide 50 microgrammes par dose (fluticasone) suspension pour inhalation en flacon pressurisé : 1 bouffée matin et soir avec la chambre d'inhalation, tous les jours, à réévaluer dans 3 mois",
+      "ages": [
+        "Nourrisson",
+        "Enfant"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "à partir de 1 an",
+      "remboursement": "Remboursé",
+      "consignes": "Rincer la bouche après chaque prise.",
+      "source": "GINA 2024 (corticoïde inhalé à faible dose, 100 µg/j de fluticasone avant 6 ans) ; RCP Flixotide",
+      "statut": "À valider",
+      "aVerifier": "Âge AMM (1 an) et remboursement à confirmer. Faible dose GINA : jusqu'à 100 µg/j avant 6 ans, 100 à 200 µg/j de 6 à 11 ans (2 bouffées matin et soir possibles).",
+      "pathologies": [
+        "Asthme, traitement de fond"
+      ]
+    },
+    {
+      "id": "seretide-25",
+      "nom": "Fluticasone et salmétérol 25/50 (fond, dès 4 ans)",
+      "molecule": "fluticasone et salmétérol",
+      "famille": "4. Corticoïdes",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Seretide 25/50 microgrammes par dose (salmétérol et fluticasone) suspension pour inhalation en flacon pressurisé : 2 bouffées matin et soir avec la chambre d'inhalation, tous les jours, à réévaluer dans 3 mois",
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "à partir de 4 ans",
+      "remboursement": "Remboursé",
+      "consignes": "Rincer la bouche après chaque prise.",
+      "source": "RCP Seretide (enfant de 4 ans et plus : 2 inhalations de 25/50 deux fois par jour) ; GINA 2024",
+      "statut": "À valider",
+      "aVerifier": "Posologie et âge AMM à confirmer sur le RCP en vigueur. Palier supérieur : avis spécialisé conseillé.",
+      "pathologies": [
+        "Asthme, traitement de fond"
       ]
     },
     {
@@ -3823,6 +4336,7 @@
       "famille": "7. Matériel et dispositifs",
       "situation": "Traitement de base",
       "ligne": "Chambre d'inhalation avec masque facial adapté à l'âge (embout buccal à partir de 4 à 6 ans) : 1",
+      "avecMedicaments": true,
       "ages": [
         "Nourrisson",
         "Enfant",
@@ -3831,7 +4345,8 @@
       "remboursement": "À vérifier",
       "statut": "À valider",
       "pathologies": [
-        "Crise d'asthme"
+        "Crise d'asthme",
+        "Asthme, traitement de fond"
       ],
       "liees": [
         "salbu-asthme",
