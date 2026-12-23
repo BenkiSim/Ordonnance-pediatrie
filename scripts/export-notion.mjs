@@ -30,6 +30,11 @@ export const COLONNES_LIGNE = {
   concentration: "Concentration mg/mL",
   dosageUnitaire: "Dosage unitaire mg",
   arrondi: "Arrondi",
+  mgParGraduation: "mg par graduation kg",
+  pasGraduation: "Pas de graduation kg",
+  graduationMin: "Graduation min kg",
+  graduationMax: "Graduation max kg",
+  avecMedicaments: "Sur l'ordonnance des médicaments",
   doseMax: "Dose max mg/jour",
   libelleMax: "Libellé dose max",
   duree: "Durée par défaut (jours)",
@@ -126,6 +131,7 @@ export function convertirLigne(page, t) {
   const liees = [...(valeur(p["Lignes liées"]) || []), ...(valeur(p["Lignes liées (retour)"]) || [])];
   l.liees = [...new Set(traduire(liees, t.lignes))].filter((id) => id !== l.id);
   if (!l.nom || !l.ligne) return null;
+  if (l.avecMedicaments !== true) delete l.avecMedicaments;
   nettoyer(l);
   // Champs toujours présents, attendus par le module.
   for (const [cle, defaut] of [["molecule", ""], ["ages", []], ["pathologies", []]]) if (!(cle in l)) l[cle] = defaut;

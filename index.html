@@ -233,7 +233,7 @@
             </select>
           </label>
           <label class="champ recherche">Pathologie, bilan ou médicament
-            <input type="search" id="recherche" autocomplete="off" placeholder="ex. otite, angine, entorse, fièvre du nourrisson">
+            <input type="search" id="recherche" autocomplete="off" placeholder="ex. otite, entorse, Doliprane, Augmentin, Ventoline">
             <div class="suggestions" id="suggestions" role="listbox"></div>
           </label>
         </div>
@@ -241,6 +241,11 @@
         <details class="raccourci parcourir" id="parcourir" open>
           <summary>Parcourir les pathologies <span class="discret" id="resume-parcourir"></span></summary>
           <div id="liste-categories"></div>
+        </details>
+        <details class="raccourci parcourir" id="parcourir-medicaments">
+          <summary>Tous les médicaments et le matériel <span class="discret" id="resume-medicaments"></span></summary>
+          <p class="aide">Pour prescrire un médicament en dehors d'une pathologie. La recherche accepte aussi les noms commerciaux (Doliprane, Clamoxyl, Ventoline…). Lignes filtrées selon le poids et l'âge saisis.</p>
+          <div id="liste-medicaments"></div>
         </details>
         <div class="entete-choix"><button type="button" class="bouton petit" id="bascule-affichage"></button></div>
         <div id="liste-pathologies"></div>
@@ -275,6 +280,7 @@
               <label><input type="checkbox" role="switch" id="opt-mentions" checked> Insérer les mentions réglementaires sous les lignes concernées</label>
               <label><input type="checkbox" role="switch" id="opt-horsamm"> Écrire la mention « Prescription hors autorisation de mise sur le marché »</label>
               <label><input type="checkbox" role="switch" id="opt-consignes" checked> Insérer les précautions de prise sous les lignes concernées</label>
+              <label><input type="checkbox" role="switch" id="opt-espacer" checked> Laisser une ligne vide entre les médicaments</label>
               <label><input type="checkbox" role="switch" id="opt-materiel" checked> Matériel et dispositifs dans une ordonnance à part</label>
               <label><input type="checkbox" role="switch" id="opt-exception" checked> Séparer les médicaments d'exception dans un second bloc</label>
               <label>Durée globale (QSP)
@@ -372,8 +378,20 @@ function numeroFamille(f) {
 }
 
 // Ordre : famille (1 anti-infectieux ... 8 conseils), puis nom.
+// Ordre sur l'ordonnance : traitement de la cause (anti-infectieux, respiratoire, corticoïdes, digestif),
+// puis traitement des symptômes (antalgiques), soins locaux, matériel, conseils.
+// Dans une même famille : traitement de base, alternative, forme sévère, puis nom.
+const ORDRE_FAMILLES = [1, 3, 4, 5, 2, 6, 7, 8];
+function rangFamille(l) {
+  const i = ORDRE_FAMILLES.indexOf(numeroFamille(l.famille));
+  return i < 0 ? 99 : i;
+}
+function rangSituation(l) {
+  const i = ORDRE_SITUATION.indexOf(l.situation);
+  return i < 0 ? 9 : i;
+}
 function comparerLignes(a, b) {
-  return numeroFamille(a.famille) - numeroFamille(b.famille)
+  return rangFamille(a) - rangFamille(b) || rangSituation(a) - rangSituation(b)
     || String(a.nom).localeCompare(String(b.nom), "fr");
 }
 
@@ -398,6 +416,14 @@ function formatMg(mg) {
 function aBesoinDuPoids(l) {
   return /\{(mL|mg|unités)\}/.test(l.ligne || "");
 }
+
+// Seringue graduée en kg de poids : mgParGraduation (mg par graduation de 1 kg), pasGraduation (kg),
+// graduationMin et graduationMax (plage de la seringue, en kg).
+function aGraduationKg(l) {
+  return l.mgParGraduation > 0 && l.concentration > 0;
+}
+// Volumes : au-delà de 10 mL, arrondi au mL entier pour éviter les décimales difficiles à mesurer.
+const SEUIL_ML_ENTIER = 10;
 
 function lirePoids(valeur) {
   if (valeur === null || valeur === undefined || valeur === "") return null;
@@ -431,7 +457,12 @@ function calculerDose(l, poids) {
   if (maxParPrise !== null && mgCible > maxParPrise) { mgCible = maxParPrise; plafonne = true; }
 
   let unite, par, pas;
-  if (l.concentration > 0) { unite = "mL"; par = l.concentration; pas = l.arrondi > 0 ? l.arrondi : 0.5; }
+  const graduation = aGraduationKg(l) && !(l.graduationMin > 0 && arrondirAuPas(mgCible / l.mgParGraduation, l.pasGraduation > 0 ? l.pasGraduation : 1) < l.graduationMin);
+  if (graduation) { unite = "kg"; par = l.mgParGraduation; pas = l.pasGraduation > 0 ? l.pasGraduation : 1; }
+  else if (l.concentration > 0) {
+    unite = "mL"; par = l.concentration; pas = l.arrondi > 0 ? l.arrondi : 0.5;
+    if (pas < 1 && mgCible / par > SEUIL_ML_ENTIER) pas = 1;
+  }
   else if (l.dosageUnitaire > 0) { unite = "unités"; par = l.dosageUnitaire; pas = l.arrondi > 0 ? l.arrondi : 1; }
   else { unite = "mg"; par = 1; pas = l.arrondi > 0 ? l.arrondi : 1; }
 
@@ -443,7 +474,30 @@ function calculerDose(l, poids) {
   if (quantite <= 0) { quantite = pas; auMinimum = true; }
   const mgFinal = Number((quantite * par).toFixed(6));
   const ecart = mgCible > 0 ? Math.abs(mgFinal - mgCible) / mgCible : 0;
-  return { ok: true, mgJour, mgBrut, mgCible, plafonne, quantite, unite, pas, mgFinal, ecart, auMinimum, sc };
+  const res = { ok: true, mgJour, mgBrut, mgCible, plafonne, quantite, unite, pas, mgFinal, ecart, auMinimum, sc };
+  if (unite === "kg") {
+    res.mL = Number((mgFinal / l.concentration).toFixed(3));
+    res.remplissages = remplissages(quantite, l.graduationMax);
+  }
+  return res;
+}
+
+// Dose en graduations plus grande que la seringue : plusieurs remplissages (seringue pleine, puis le reste).
+function remplissages(graduations, max) {
+  if (!(max > 0) || graduations <= max) return [graduations];
+  const res = [];
+  let reste = graduations;
+  while (reste > max + 1e-9) { res.push(max); reste = Number((reste - max).toFixed(6)); }
+  if (reste > 0) res.push(reste);
+  return res;
+}
+
+// Texte de la dose pour une seringue graduée en kg.
+function texteGraduation(calc) {
+  const r = calc.remplissages || [calc.quantite];
+  const base = "la dose « " + formatNombre(calc.quantite) + " kg » de la seringue graduée en kg";
+  if (r.length < 2) return base;
+  return base + " (seringue remplie jusqu'à " + r.map((x) => formatNombre(x) + " kg").join(", puis jusqu'à ") + ")";
 }
 
 const NOMS_UNITES = "comprimé|gélule|capsule|sachet|goutte|ampoule|seringue|cuillère|dose|bouffée";
@@ -481,6 +535,7 @@ function genererTexteLigne(l, calc, jours) {
   if (!calc) return t;
   if (!calc.ok) return t.replace(/\{(mL|mg|unités)\}/g, "?");
   const q = formatNombre(calc.quantite);
+  if (calc.unite === "kg") t = t.replace(/\{mL\}(\s*mL)?/g, texteGraduation(calc));
   t = t.replace(new RegExp("\\{unités\\}(\\s+)(" + NOMS_UNITES + ")s?\\b", "g"),
     (m, espace, nom) => q + espace + nom + (calc.quantite >= 2 ? "s" : ""));
   t = t.replace(/\{unités\}/g, q).replace(/\{mL\}/g, q).replace(/\{mg\}/g, formatMg(calc.mgFinal));
@@ -559,7 +614,6 @@ function cleProduit(l) {
   return normaliser(l.ligne.slice(0, i));
 }
 
-const rangSituation = (l) => { const i = ORDRE_SITUATION.indexOf(l.situation); return i < 0 ? 9 : i; };
 
 function regrouperProduits(liste) {
   const groupes = new Map();
@@ -588,6 +642,7 @@ function rendreBloc(liste, poids, options) {
   const groupes = regrouperProduits(liste);
   groupes.forEach((g, i) => {
     const l = g[0];
+    if (i > 0 && options.espacer !== false) sortie.push("");
     const texte = texteGroupe(g, poids, options.durees);
     sortie.push(PUCE + (l.magistrale ? formaterPreparation(texte) : texte));
     const mentions = [...new Set(g.map(texteMention).filter(Boolean))]
@@ -621,7 +676,7 @@ function construireOrdonnance(selection, poids, options) {
   options = Object.assign({ mentions: true, separerExceptions: true, consignes: true, separerMateriel: true, durees: {} }, options || {});
   const triees = selection.slice().sort(comparerLignes);
   const conseils = triees.filter(estConseil);
-  const materiel = options.separerMateriel ? triees.filter(estMateriel) : [];
+  const materiel = options.separerMateriel ? triees.filter((l) => estMateriel(l) && !l.avecMedicaments) : [];
   const medicaments = triees.filter((l) => !estConseil(l) && !materiel.includes(l));
   let principales = medicaments;
   let exceptions = [];
@@ -777,7 +832,8 @@ function descriptionCalcul(l, c, poids) {
     : `${formatNombre(poids, 1)} kg × ${formatNombre(l.doseMgKg, 3)} mg/kg ÷ ${formatNombre(l.prises, 0)} prise(s) = ${formatMg(c.mgBrut)} mg par prise`;
   const plafond = c.plafonne ? `, plafonné à ${formatMg(c.mgCible)} mg (dose max ${texteMax(l)})` : "";
   let conversion;
-  if (c.unite === "mL") conversion = `${formatMg(c.mgCible)} mg ÷ ${formatNombre(l.concentration, 3)} mg/mL, arrondi au pas de ${formatNombre(c.pas)} mL = ${formatNombre(c.quantite)} mL (${formatMg(c.mgFinal)} mg)`;
+  if (c.unite === "kg") conversion = `${formatMg(c.mgCible)} mg ÷ ${formatNombre(l.mgParGraduation, 3)} mg par graduation de 1 kg, arrondi au pas de ${formatNombre(c.pas)} kg = graduation ${formatNombre(c.quantite)} kg (${formatMg(c.mgFinal)} mg, ${formatNombre(c.mL, 2)} mL)`;
+  else if (c.unite === "mL") conversion = `${formatMg(c.mgCible)} mg ÷ ${formatNombre(l.concentration, 3)} mg/mL, arrondi au pas de ${formatNombre(c.pas)} mL = ${formatNombre(c.quantite)} mL (${formatMg(c.mgFinal)} mg)`;
   else if (c.unite === "unités") conversion = `${formatMg(c.mgCible)} mg ÷ ${formatNombre(l.dosageUnitaire, 4)} mg par unité, arrondi au pas de ${formatNombre(c.pas)} = ${formatNombre(c.quantite)} unité(s) (${formatMg(c.mgFinal)} mg)`;
   else conversion = `arrondi au pas de ${formatNombre(c.pas)} mg = ${formatMg(c.mgFinal)} mg`;
   return `${l.nom} : ${base}${plafond} ; ${conversion}.`;
@@ -1142,6 +1198,30 @@ function pathologiesParCategorie(index) {
   if (groupes.has("Autres")) noms.push("Autres");
   return noms.map((c) => ({ categorie: c, pathologies: groupes.get(c).sort((a, b) => a.localeCompare(b, "fr")) }));
 }
+
+// Recherche d'un médicament : nom de la ligne, molécule, puis texte d'ordonnance (noms commerciaux).
+function rechercherLignes(lignes, saisie) {
+  const q = cleNom(saisie);
+  if (!q) return [];
+  const res = [];
+  for (const l of lignes || []) {
+    const nom = cleNom(l.nom), mol = cleNom(l.molecule), txt = cleNom(l.ligne);
+    const rang = nom.startsWith(q) ? 0 : nom.includes(q) ? 1 : mol.includes(q) ? 2 : txt.includes(q) ? 3 : 9;
+    if (rang < 9) res.push({ l, rang });
+  }
+  return res.sort((a, b) => a.rang - b.rang || comparerLignes(a.l, b.l)).map((x) => x.l);
+}
+
+// Lignes rangées par famille, dans l'ordre de l'ordonnance.
+function lignesParFamille(lignes) {
+  const g = new Map();
+  for (const l of (lignes || []).slice().sort(comparerLignes)) {
+    const f = l.famille || "Autres";
+    if (!g.has(f)) g.set(f, []);
+    g.get(f).push(l);
+  }
+  return [...g].map(([famille, ls]) => ({ famille, lignes: ls }));
+}
 // === LOGIQUE FIN ===
 
 // ---------- Interface ----------
@@ -1409,6 +1489,18 @@ function pathologiesParCategorie(index) {
     }
   }
 
+  function rendreMedicaments() {
+    const age = $("age").value, poids = poidsCourant();
+    const visibles = etat.lignes.filter((l) => filtrerAge(l, age) && filtrerPoids(l, poids) && !estConseil(l));
+    $("resume-medicaments").textContent = "(" + visibles.length + ")";
+    if (!$("parcourir-medicaments").open) { $("liste-medicaments").replaceChildren(); return; }
+    $("liste-medicaments").replaceChildren(...lignesParFamille(visibles).map((g) => el("div", { class: "categorie" }, [
+      el("div", { class: "titre-categorie", text: String(g.famille).replace(/^\d+\.\s*/, "") }),
+      el("div", { class: "choix" }, g.lignes.map((l) => el("button", { type: "button", title: l.ligne,
+        class: etat.selection.has(l.id) ? "deja" : "", text: nomAffiche(l), onclick: () => choisirLigne(l, true) }))),
+    ])));
+  }
+
   function rendreCategories() {
     const groupes = pathologiesParCategorie(etat.pathologies.filter((e) => e.n + e.e > 0));
     const n = groupes.reduce((t, g) => t + g.pathologies.length, 0);
@@ -1610,6 +1702,7 @@ function pathologiesParCategorie(index) {
       separerMateriel: $("opt-materiel").checked,
       mentionHorsAMM: $("opt-horsamm").checked,
       consignes: $("opt-consignes").checked,
+      espacer: $("opt-espacer").checked,
       nomsParId: etat.nomsParId,
       duree: qsp,
       durees: etat.durees,
@@ -1666,6 +1759,7 @@ function pathologiesParCategorie(index) {
     majBascule();
     rendrePuces();
     rendreCategories();
+    rendreMedicaments();
     rendreRaccourcis();
     rendreListes();
     rendreOrdonnance();
@@ -1682,7 +1776,8 @@ function pathologiesParCategorie(index) {
     boite.replaceChildren();
     if (!q) { fermerSuggestions(); return; }
     const paths = rechercherPathologies(etat.pathologies, q, etat.pathologiesChoisies).slice(0, 15);
-    const lignes = etat.lignes.filter((l) => normaliser(l.nom).includes(q) || normaliser(l.molecule).includes(q)).sort(comparerLignes).slice(0, 15);
+    const age = $("age").value, poids = poidsCourant();
+    const lignes = rechercherLignes(etat.lignes, q).filter((l) => filtrerAge(l, age) && filtrerPoids(l, poids)).slice(0, 20);
     const certs = etat.certificats.filter((c) => normaliser(c.nom).includes(q) || normaliser("certificat").startsWith(q));
     if (paths.length) {
       boite.append(el("div", { class: "groupe", text: "Pathologies et bilans" }));
@@ -1697,7 +1792,8 @@ function pathologiesParCategorie(index) {
     }
     if (lignes.length) {
       boite.append(el("div", { class: "groupe", text: "Médicaments et matériel" }));
-      for (const l of lignes) boite.append(el("button", { type: "button", onclick: () => choisirLigne(l) }, [nomAffiche(l)]));
+      for (const l of lignes) boite.append(el("button", { type: "button", title: l.ligne, onclick: () => choisirLigne(l) }, [nomAffiche(l) + " ",
+        el("span", { class: "compte", text: "(" + String(l.famille || "").replace(/^\d+\.\s*/, "") + ")" })]));
     }
     if (certs.length) {
       boite.append(el("div", { class: "groupe", text: "Certificats" }));
@@ -1718,11 +1814,13 @@ function pathologiesParCategorie(index) {
     $("recherche").value = ""; fermerSuggestions(); rendre();
     if (depuisListe) $("puces").scrollIntoView({ behavior: "smooth", block: "nearest" }); else $("recherche").focus();
   }
-  function choisirLigne(l) {
+  function choisirLigne(l, depuisListe) {
     if (!etat.individuelles.includes(l.id)) etat.individuelles.push(l.id);
     etat.selection.set(l.id, null);
-    $("recherche").value = ""; fermerSuggestions(); rendre(); $("recherche").focus();
+    $("recherche").value = ""; fermerSuggestions(); rendre();
+    if (!depuisListe) $("recherche").focus();
   }
+  $("parcourir-medicaments").addEventListener("toggle", rendreMedicaments);
 
   $("recherche").addEventListener("input", majSuggestions);
   $("recherche").addEventListener("keydown", (e) => {
@@ -1743,7 +1841,7 @@ function pathologiesParCategorie(index) {
   $("poids").addEventListener("input", rendre);
   $("poids").addEventListener("input", afficherSurface);
   $("age").addEventListener("change", rendre);
-  const REGLAGES_DEFAUT = { "opt-mentions": true, "opt-horsamm": false, "opt-consignes": true, "opt-materiel": true, "opt-exception": true };
+  const REGLAGES_DEFAUT = { "opt-mentions": true, "opt-horsamm": false, "opt-consignes": true, "opt-espacer": true, "opt-materiel": true, "opt-exception": true };
   function majResumeReglages() {
     const n = Object.entries(REGLAGES_DEFAUT).filter(([id, v]) => $(id).checked !== v).length + ($("opt-qsp").value ? 1 : 0);
     $("resume-reglages").textContent = n ? "(" + n + " modifié" + (n > 1 ? "s" : "") + ")" : "";

@@ -20,7 +20,7 @@ const NOMS = ["arrondirAuPas", "calculerDose", "genererTexteLigne", "construireO
   "cleProduit", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
   "fichesPdfChoisies", "htmlFiche", "fusionnerEdition", "nomAffiche", "surfaceCorporelle", "aDuree", "optionsDuree", "dureeChoisie",
   "remplacerJours", "dureeLigneJours", "texteDuree", "genererCertificat", "ajouterJours", "formatDate", "lireDateISO", "estMateriel", "aBesoinDuPoids", "filtrerPoids",
-  "lignesARetirer", "pathologiesParCategorie",
+  "lignesARetirer", "pathologiesParCategorie", "rechercherLignes", "lignesParFamille", "aGraduationKg",
   "TITRE_CONSEILS", "MENTION_HORS_AMM", "PREFIXE_CONSIGNES", "NOMS_UNITES", "GROUPES_BIOLOGIE", "TYPES_EXAMENS"];
 vm.runInContext(html.slice(debut, fin) + "\n;globalThis.__ = { " + NOMS.join(", ") + " };", ctx);
 const M = ctx.__;
@@ -153,9 +153,55 @@ test("Ordre par famille, conseils en fin d'ordonnance", () => {
   const r = ord([F.conseil, F.para, F.amox6], 20);
   const lignes = r.texte.split("\n");
   assert.ok(lignes[0].startsWith("- Clamoxyl"));
-  assert.ok(lignes[1].startsWith("- Doliprane"));
-  assert.equal(lignes[3], M.TITRE_CONSEILS);
-  assert.equal(lignes[4], "- Boire souvent");
+  assert.equal(lignes[1], "", "ligne vide entre deux médicaments");
+  assert.ok(lignes[2].startsWith("- Doliprane"));
+  assert.equal(lignes[4], M.TITRE_CONSEILS);
+  assert.equal(lignes[5], "- Boire souvent");
+  const serre = ord([F.para, F.amox6], 20, { espacer: false }).texte.split("\n");
+  assert.ok(serre[1].startsWith("- Doliprane"));
+});
+test("Ordre logique : cause (anti-infectieux, respiratoire, corticoïdes) avant antalgiques, base avant alternative", () => {
+  const cortico = { id: "pred", nom: "Prednisolone", molecule: "prednisolone", famille: "4. Corticoïdes", situation: "Traitement de base", ligne: "Solupred", statut: "Validée" };
+  const r = ord([F.para, cortico, F.ventoline, F.amox6], 20, { espacer: false });
+  const debut = r.texte.split("\n").map((x) => x.slice(2, 8));
+  assert.deepEqual(debut.slice(0, 4), ["Clamox", "Ventol", "Solupr", "Dolipr"]);
+  const alt = Object.assign({}, F.amox, { id: "alt", nom: "A alternative", situation: "Alternative", ligne: "Alternative" });
+  assert.ok(M.comparerLignes(F.amox6, alt) < 0);
+});
+test("Seringue graduée en kg : dose en kg, deux remplissages au-delà de la seringue, mL sous la plage", () => {
+  const doli = { id: "doli", nom: "Paracétamol", famille: "2. Antalgiques et antipyrétiques", ligne: "Doliprane 2,4 % : {mL} mL toutes les 6 heures",
+    doseMgKg: 60, prises: 4, concentration: 24, mgParGraduation: 15, pasGraduation: 0.5, graduationMax: 13 };
+  const c = M.calculerDose(doli, 8.3);
+  assert.equal(c.unite, "kg");
+  assert.equal(c.quantite, 8.5);
+  assert.equal(M.genererTexteLigne(doli, c), "Doliprane 2,4 % : la dose « 8,5 kg » de la seringue graduée en kg toutes les 6 heures");
+  const c2 = M.calculerDose(doli, 15);
+  assert.deepEqual(Array.from(c2.remplissages), [13, 2]);
+  assert.ok(M.genererTexteLigne(doli, c2).includes("seringue remplie jusqu'à 13 kg, puis jusqu'à 2 kg"));
+  const orelox = { id: "o", nom: "Cefpodoxime", famille: "1. Anti-infectieux", ligne: "Orelox : {mL} mL matin et soir", doseMgKg: 8, prises: 2,
+    concentration: 8, mgParGraduation: 4, graduationMin: 5, graduationMax: 25 };
+  assert.equal(M.calculerDose(orelox, 4).unite, "mL", "sous la plage de la seringue : retour aux mL");
+  const azi = { id: "a", nom: "Azithromycine", famille: "1. Anti-infectieux", ligne: "Zithromax : {mL} mL", doseMgKg: 20, prises: 1, doseMax: 500,
+    concentration: 40, mgParGraduation: 20, pasGraduation: 0.5, graduationMax: 25 };
+  assert.equal(M.calculerDose(azi, 40).quantite, 25, "plafond de 500 mg = graduation 25 kg");
+});
+test("Volumes : arrondi au mL entier au-delà de 10 mL", () => {
+  const c = M.calculerDose(F.amox, 34);
+  assert.equal(c.pas, 1);
+  assert.equal(c.quantite % 1, 0);
+  assert.equal(M.calculerDose(F.amox, 10).pas, 0.5);
+});
+test("Matériel marqué « sur l'ordonnance des médicaments » : pas de bloc séparé", () => {
+  const ch = Object.assign({}, F.orthese, { id: "ch", nom: "Chambre", ligne: "Chambre d'inhalation avec masque", avecMedicaments: true });
+  const r = ord([ch, F.ventoline], 20);
+  assert.equal(r.texteMateriel, "");
+  assert.ok(r.texte.includes("Chambre d'inhalation"));
+});
+test("Recherche de médicament par nom commercial et rangement par famille", () => {
+  const r = M.rechercherLignes([F.para, F.amox6, F.ventoline], "doliprane");
+  assert.equal(r.length, 1);
+  assert.equal(r[0].id, "para");
+  assert.deepEqual(Array.from(M.lignesParFamille([F.para, F.amox6]), (g) => g.famille), ["1. Anti-infectieux", "2. Antalgiques et antipyrétiques"]);
 });
 test("Regroupement d'un même produit en une ligne", () => {
   const r = ord([F.amox6, F.amox], 20, { durees: { amox: 10 } });
@@ -306,6 +352,7 @@ test("Données : paramètres de calcul et de durée cohérents avec les marqueur
   for (const l of donnees.lignes) {
     const t = l.ligne;
     if (/\{mL\}/.test(t)) assert.ok(l.concentration > 0, "{mL} sans concentration : " + l.id);
+    if (l.mgParGraduation !== undefined) assert.ok(l.mgParGraduation > 0 && l.concentration > 0 && /\{mL\}/.test(t), "graduation en kg sans concentration ni {mL} : " + l.id);
     if (/\{unités\}/.test(t)) assert.ok(l.dosageUnitaire > 0, "{unités} sans dosage unitaire : " + l.id);
     if (M.aBesoinDuPoids(l)) assert.ok(l.doseMgKg > 0 && l.prises > 0, "calcul incomplet : " + l.id);
     if (/\{jours\}/.test(t)) {
