@@ -20,7 +20,7 @@ const NOMS = ["arrondirAuPas", "calculerDose", "genererTexteLigne", "construireO
   "cleProduit", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
   "fichesPdfChoisies", "htmlFiche", "fusionnerEdition", "nomAffiche", "surfaceCorporelle", "aDuree", "optionsDuree", "dureeChoisie",
   "remplacerJours", "dureeLigneJours", "texteDuree", "genererCertificat", "ajouterJours", "formatDate", "lireDateISO", "estMateriel", "aBesoinDuPoids", "filtrerPoids",
-  "lignesARetirer", "pathologiesParCategorie", "rechercherLignes", "lignesParFamille", "aGraduationKg",
+  "lignesARetirer", "pathologiesParCategorie", "rechercherLignes", "lignesParFamille", "aGraduationKg", "dosePoids",
   "TITRE_CONSEILS", "MENTION_HORS_AMM", "PREFIXE_CONSIGNES", "NOMS_UNITES", "GROUPES_BIOLOGIE", "TYPES_EXAMENS"];
 vm.runInContext(html.slice(debut, fin) + "\n;globalThis.__ = { " + NOMS.join(", ") + " };", ctx);
 const M = ctx.__;
@@ -168,22 +168,31 @@ test("Ordre logique : cause (anti-infectieux, respiratoire, corticoïdes) avant 
   const alt = Object.assign({}, F.amox, { id: "alt", nom: "A alternative", situation: "Alternative", ligne: "Alternative" });
   assert.ok(M.comparerLignes(F.amox6, alt) < 0);
 });
-test("Seringue graduée en kg : dose en kg, deux remplissages au-delà de la seringue, mL sous la plage", () => {
+test("Seringue graduée en kg : dose-poids sans poids requis, remplissages, plafond, mL sous la plage", () => {
   const doli = { id: "doli", nom: "Paracétamol", famille: "2. Antalgiques et antipyrétiques", ligne: "Doliprane 2,4 % : {mL} mL toutes les 6 heures",
     doseMgKg: 60, prises: 4, concentration: 24, mgParGraduation: 15, pasGraduation: 0.5, graduationMax: 13 };
-  const c = M.calculerDose(doli, 8.3);
-  assert.equal(c.unite, "kg");
-  assert.equal(c.quantite, 8.5);
-  assert.equal(M.genererTexteLigne(doli, c), "Doliprane 2,4 % : la dose « 8,5 kg » de la seringue graduée en kg toutes les 6 heures");
+  assert.equal(M.dosePoids(doli), 1);
+  assert.equal(M.genererTexteLigne(doli, M.calculerDose(doli, 8.3)), "Doliprane 2,4 % : 1 dose-poids toutes les 6 heures");
+  const sans = ord([doli], null);
+  assert.ok(sans.texte.includes("1 dose-poids toutes les 6 heures"));
+  assert.ok(!sans.alertes.some((a) => /Poids requis/.test(a.texte)), "pas de poids requis pour une dose-poids");
   const c2 = M.calculerDose(doli, 15);
   assert.deepEqual(Array.from(c2.remplissages), [13, 2]);
-  assert.ok(M.genererTexteLigne(doli, c2).includes("seringue remplie jusqu'à 13 kg, puis jusqu'à 2 kg"));
+  assert.equal(M.genererTexteLigne(doli, c2), "Doliprane 2,4 % : 1 dose-poids (seringue remplie jusqu'à 13 kg, puis jusqu'à 2 kg) toutes les 6 heures");
+  const aug = { id: "aug", nom: "Augmentin", famille: "1. Anti-infectieux", ligne: "Augmentin : {mL} mL matin et soir", doseMgKg: 80, prises: 2, doseMax: 3000,
+    concentration: 100, mgParGraduation: 26.7, graduationMax: 30 };
+  assert.equal(M.genererTexteLigne(aug, null), "Augmentin : 1,5 dose-poids matin et soir");
   const orelox = { id: "o", nom: "Cefpodoxime", famille: "1. Anti-infectieux", ligne: "Orelox : {mL} mL matin et soir", doseMgKg: 8, prises: 2,
     concentration: 8, mgParGraduation: 4, graduationMin: 5, graduationMax: 25 };
-  assert.equal(M.calculerDose(orelox, 4).unite, "mL", "sous la plage de la seringue : retour aux mL");
+  const c3 = M.calculerDose(orelox, 4);
+  assert.equal(c3.unite, "mL", "sous la plage de la seringue : retour aux mL");
+  assert.equal(M.genererTexteLigne(orelox, c3), "Orelox : 2 mL matin et soir");
   const azi = { id: "a", nom: "Azithromycine", famille: "1. Anti-infectieux", ligne: "Zithromax : {mL} mL", doseMgKg: 20, prises: 1, doseMax: 500,
     concentration: 40, mgParGraduation: 20, pasGraduation: 0.5, graduationMax: 25 };
-  assert.equal(M.calculerDose(azi, 40).quantite, 25, "plafond de 500 mg = graduation 25 kg");
+  const c4 = M.calculerDose(azi, 40);
+  assert.equal(c4.quantite, 25, "plafond de 500 mg = graduation 25 kg");
+  assert.equal(M.genererTexteLigne(azi, c4), "Zithromax : la dose « 25 kg » de la seringue graduée en kg (dose maximale)");
+  assert.equal(M.dosePoids({ doseMgKg: 50, prises: 2, concentration: 100, mgParGraduation: 26.7 }), null, "pas de dose-poids si le rapport n'est pas simple");
 });
 test("Volumes : arrondi au mL entier au-delà de 10 mL", () => {
   const c = M.calculerDose(F.amox, 34);

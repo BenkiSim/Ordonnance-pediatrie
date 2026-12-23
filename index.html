@@ -422,6 +422,17 @@ function aBesoinDuPoids(l) {
 function aGraduationKg(l) {
   return l.mgParGraduation > 0 && l.concentration > 0;
 }
+// Dose-poids : la posologie correspond à un nombre simple de graduations « poids » de la seringue
+// (1 dose-poids, ou 1,5 dose-poids pour l'Augmentin en 2 prises). Le poids n'est alors pas requis.
+function dosePoids(l) {
+  if (!aGraduationKg(l) || !(l.doseMgKg > 0) || !(l.prises > 0) || doseSurface(l)) return null;
+  const exact = l.doseMgKg / l.prises / l.mgParGraduation;
+  const r = Math.round(exact * 2) / 2;
+  return r > 0 && Math.abs(r - exact) / exact <= 0.05 ? r : null;
+}
+function texteDosePoids(r) {
+  return formatNombre(r) + " dose-poids";
+}
 // Volumes : au-delà de 10 mL, arrondi au mL entier pour éviter les décimales difficiles à mesurer.
 const SEUIL_ML_ENTIER = 10;
 
@@ -495,7 +506,7 @@ function remplissages(graduations, max) {
 // Texte de la dose pour une seringue graduée en kg.
 function texteGraduation(calc) {
   const r = calc.remplissages || [calc.quantite];
-  const base = "la dose « " + formatNombre(calc.quantite) + " kg » de la seringue graduée en kg";
+  const base = "la dose « " + formatNombre(calc.quantite) + " kg » de la seringue graduée en kg" + (calc.plafonne ? " (dose maximale)" : "");
   if (r.length < 2) return base;
   return base + " (seringue remplie jusqu'à " + r.map((x) => formatNombre(x) + " kg").join(", puis jusqu'à ") + ")";
 }
@@ -532,6 +543,12 @@ function remplacerJours(texte, jours) {
 function genererTexteLigne(l, calc, jours) {
   let t = l.ligne || "";
   if (aDuree(l)) t = remplacerJours(t, jours === undefined ? (l.duree > 0 ? l.duree : null) : jours);
+  const dp = dosePoids(l);
+  if (dp && (!calc || !calc.ok || (calc.unite === "kg" && !calc.plafonne))) {
+    const r = calc && calc.ok ? calc.remplissages || [] : [];
+    const suite = r.length > 1 ? " (seringue remplie jusqu'à " + r.map((x) => formatNombre(x) + " kg").join(", puis jusqu'à ") + ")" : "";
+    return t.replace(/\{mL\}(\s*mL)?/g, texteDosePoids(dp) + suite);
+  }
   if (!calc) return t;
   if (!calc.ok) return t.replace(/\{(mL|mg|unités)\}/g, "?");
   const q = formatNombre(calc.quantite);
@@ -691,9 +708,10 @@ function construireOrdonnance(selection, poids, options) {
 
   // Poids et calculs
   const aCalculer = triees.filter(aBesoinDuPoids);
+  const sansPoidsRequis = aCalculer.filter((l) => !dosePoids(l));
   if (aCalculer.length) {
     if (poids === null || poids === undefined) {
-      ajouter("erreur", `Poids requis pour ${aCalculer.length} ligne(s) calculée(s) au poids : ${listeNoms(aCalculer)}. Les doses sont remplacées par "?".`);
+      if (sansPoidsRequis.length) ajouter("erreur", `Poids requis pour ${sansPoidsRequis.length} ligne(s) calculée(s) au poids : ${listeNoms(sansPoidsRequis)}. Les doses sont remplacées par "?".`);
     } else if (!(poids >= POIDS_MIN && poids <= POIDS_MAX)) {
       ajouter("erreur", "Poids hors des bornes acceptées (0,5 à 150 kg) : aucun calcul effectué.");
     } else if (poids > 100) {
@@ -1306,7 +1324,8 @@ function lignesParFamille(lignes) {
     if (l.remboursement) b.push(el("span", { class: "badge " + (couleurRemb[l.remboursement] || "b-gris"),
       text: l.remboursement === "À vérifier" ? "Remboursement à vérifier" : l.remboursement }));
     for (const c of l.conditions || []) b.push(el("span", { class: "badge b-violet", text: c.replace(" d exception", " d'exception") }));
-    if (aBesoinDuPoids(l)) b.push(el("span", { class: "badge b-gris", text: "Calcul au poids" }));
+    if (dosePoids(l)) b.push(el("span", { class: "badge b-gris", text: "Dose-poids" }));
+    else if (aBesoinDuPoids(l)) b.push(el("span", { class: "badge b-gris", text: "Calcul au poids" }));
     if (aDuree(l)) b.push(el("span", { class: "badge b-bleu", text: "Durée réglable : " + optionsDuree(l).join(", ") + " j" }));
     if (l.aideDuree) b.push(el("span", { class: "badge long b-bleu", text: "Durée : " + l.aideDuree }));
     if (l.consignes) b.push(el("span", { class: "badge long b-gris", text: "Précautions : " + l.consignes }));
