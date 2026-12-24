@@ -228,6 +228,25 @@ test("Matériel : bloc séparé par défaut, réintégré si l'option est désac
   assert.ok(!/QSP/.test(r3.texteMateriel), "pas de QSP sur le matériel");
   assert.equal(M.estMateriel(F.orthese), true);
 });
+test("Précautions : jamais répétées pour un même médicament", () => {
+  const compte = (t, x) => t.toLowerCase().split(x.toLowerCase()).length - 1;
+  const v = (id, consignes, extra) => Object.assign({}, F.ventoline, { id, consignes }, extra);
+  const a = v("va", "Au plus 10 bouffées par prise ; consulter si reprise avant 4 heures.");
+  const b = v("vb", "Toujours avec la chambre ; consulter si reprise avant 4 heures.");
+  // Même produit, deux indications : une seule ligne de précautions, sans phrase répétée.
+  assert.ok(ord([a, b], 20).texte.includes("\n" + M.PREFIXE_CONSIGNES
+    + "Au plus 10 bouffées par prise ; consulter si reprise avant 4 heures. Toujours avec la chambre."));
+  assert.equal(compte(ord([a, b], 20).texte, M.PREFIXE_CONSIGNES), 1);
+  // Même molécule, présentation différente : la seconde ligne ne garde que ce qui est nouveau.
+  const autre = { ligne: "Ventoline avec chambre (salbutamol) : 2 bouffées si gêne" };
+  const t = ord([a, Object.assign({}, b, autre)], 20).texte;
+  assert.equal(compte(t, "consulter si reprise avant 4 heures"), 1);
+  assert.equal(compte(t, "Toujours avec la chambre."), 1);
+  assert.equal(compte(ord([a, v("vc", a.consignes, autre)], 20).texte, M.PREFIXE_CONSIGNES), 1);
+  // Molécules différentes : chaque médicament garde sa précaution.
+  const p = Object.assign({}, F.para, { consignes: a.consignes });
+  assert.equal(compte(ord([a, p], 20).texte, M.PREFIXE_CONSIGNES + a.consignes), 2);
+});
 test("Précautions préfixées sous la ligne, désactivables", () => {
   const l = Object.assign({}, F.para, { consignes: "À prendre au cours d'un repas." });
   assert.ok(ord([l], 20).texte.includes("\n" + M.PREFIXE_CONSIGNES + "À prendre au cours d'un repas."));

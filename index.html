@@ -654,8 +654,27 @@ function texteGroupe(groupe, poids, durees) {
   return i < 0 ? textes.join(" ; ") : t;
 }
 
+// Précautions d'un même médicament réunies en une seule ligne, chaque phrase écrite une fois.
+// Seules les phrases identiques sont retirées. "deja" : phrases déjà écrites pour ce médicament, complété ici.
+function fusionnerConsignes(textes, deja) {
+  const morceaux = [];
+  for (const texte of textes) {
+    const gardees = String(texte || "").trim().split(/(?<=\.)\s+(?=[A-ZÀ-Ý])|(?<=;)\s+/).filter((phrase) => {
+      const cle = normaliser(phrase).replace(/[\s.;]+$/, "");
+      if (!cle || deja.has(cle)) return false;
+      deja.add(cle);
+      return true;
+    });
+    if (!gardees.length) continue;
+    const t = gardees.join(" ").replace(/\s*[.;]?$/, ".");
+    morceaux.push(t.charAt(0).toUpperCase() + t.slice(1));
+  }
+  return morceaux.join(" ");
+}
+
 function rendreBloc(liste, poids, options) {
   const sortie = [];
+  const dejaEcrites = new Map();
   const groupes = regrouperProduits(liste);
   groupes.forEach((g, i) => {
     const l = g[0];
@@ -665,8 +684,10 @@ function rendreBloc(liste, poids, options) {
     const mentions = [...new Set(g.map(texteMention).filter(Boolean))]
       .filter((m) => m !== MENTION_HORS_AMM || options.mentionHorsAMM === true);
     if (options.mentions) mentions.forEach((m) => sortie.push(m));
-    const consignes = [...new Set(g.map((x) => x.consignes).filter(Boolean))];
-    if (options.consignes) consignes.forEach((c) => sortie.push(PREFIXE_CONSIGNES + c));
+    const medicament = normaliser(l.molecule) || cleProduit(l);
+    if (!dejaEcrites.has(medicament)) dejaEcrites.set(medicament, new Set());
+    const consignes = fusionnerConsignes(g.map((x) => x.consignes), dejaEcrites.get(medicament));
+    if (options.consignes && consignes) sortie.push(PREFIXE_CONSIGNES + consignes);
     const suivante = groupes[i + 1];
     if (l.magistrale && !(suivante && suivante[0].magistrale)) sortie.push(MENTION_PMR);
   });
