@@ -1,5 +1,5 @@
 {
-  "misAJour": "2026-12-23",
+  "misAJour": "2026-12-28",
   "avertissement": "Version de démonstration : toutes les lignes sont à valider par un pédiatre avant usage clinique. Doses, durées et remboursements à vérifier.",
   "source": "Notion, WikiPédiatrie : Ordonnances de pédiatrie générale et urgences",
   "pathologies": [
@@ -228,6 +228,44 @@
       "conseilsDetailles": "- Le risque principal est la déshydratation, surtout chez le nourrisson.\n- Donner le soluté de réhydratation orale (SRO) par petites quantités (une cuillère ou une gorgée) toutes les 5 minutes en cas de vomissements, puis à volonté.\n- Ne pas remplacer le SRO par de l'eau seule, des sodas ou des jus de fruits.\n- Poursuivre l'allaitement maternel ; reprendre l'alimentation habituelle dès que les vomissements cessent.\n- Se laver les mains après chaque change ou passage aux toilettes.\n- Consulter en urgence si l'enfant refuse de boire, vomit tout, est somnolent, a les yeux creux, urine peu ou a du sang dans les selles."
     },
     {
+      "nom": "Grippe",
+      "synonymes": [
+        "influenza",
+        "syndrome grippal",
+        "oseltamivir",
+        "Tamiflu"
+      ],
+      "categories": [
+        "Infectiologie"
+      ],
+      "conseilsDetailles": "- L'oseltamivir est plus efficace débuté tôt ; il peut provoquer des vomissements (le prendre au cours d'un repas).\n- Faire boire souvent, surveiller la fièvre et la respiration.\n- Consulter en urgence en cas de gêne respiratoire, de somnolence inhabituelle, de refus de boire ou de fièvre chez un nourrisson de moins de 3 mois."
+    },
+    {
+      "nom": "Grippe, prophylaxie après contage",
+      "synonymes": [
+        "contage grippal",
+        "prévention grippe",
+        "oseltamivir préventif"
+      ],
+      "categories": [
+        "Infectiologie"
+      ],
+      "conseilsDetailles": "- Débuter le traitement dans les 48 heures suivant le contact.\n- Consulter en cas de fièvre ou de symptômes : la dose curative en 2 prises par jour est alors nécessaire."
+    },
+    {
+      "nom": "Herpès labial récurrent et faux panaris",
+      "synonymes": [
+        "bouton de fièvre",
+        "herpès récurrent",
+        "panaris herpétique",
+        "HSV"
+      ],
+      "categories": [
+        "Infectiologie"
+      ],
+      "conseilsDetailles": "- Ne pas toucher les lésions et se laver les mains : l'herpès se transmet par contact.\n- Ne pas embrasser les nourrissons ni les personnes ayant un eczéma pendant la poussée.\n- La crème à l'aciclovir n'a pas d'efficacité démontrée sur l'herpès labial.\n- Consulter en cas d'atteinte de l'oeil."
+    },
+    {
       "nom": "Impétigo étendu",
       "synonymes": [],
       "categories": [
@@ -445,6 +483,18 @@
         "Infectiologie"
       ],
       "conseilsDetailles": "- La varicelle est contagieuse jusqu'à ce que toutes les lésions soient en croûtes.\n- Ne jamais donner d'ibuprofène (Advil) ni d'aspirine : risque d'infection grave de la peau.\n- Couper les ongles courts, douche quotidienne à l'eau tiède avec un savon doux, sécher en tamponnant.\n- Ne pas appliquer de crème, talc ou pommade sur les lésions sans avis médical.\n- Consulter si une lésion devient rouge, chaude, gonflée et douloureuse, si la fièvre réapparaît après quelques jours ou si l'enfant tousse ou respire mal."
+    },
+    {
+      "nom": "Zona",
+      "synonymes": [
+        "zona ophtalmique",
+        "VZV",
+        "herpès zoster"
+      ],
+      "categories": [
+        "Infectiologie"
+      ],
+      "conseilsDetailles": "- Couvrir les vésicules : seul le contact avec elles transmet la varicelle aux personnes non immunisées.\n- Se laver les mains après tout contact avec les lésions.\n- Consulter en urgence en cas d'atteinte de l'oeil, du nez ou de l'oreille, ou de fièvre élevée."
     }
   ],
   "lignes": [
@@ -469,7 +519,39 @@
       "consignes": "Bien boire pendant le traitement.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Trousseau nov. 2026 : pas de consensus chez l'immunocompétent ; débuté dans les 72 heures, il réduirait la durée des symptômes. Dose fixe de 200 mg 4 fois par jour quel que soit le poids, à valider ; statut AMM dans cette indication à vérifier.",
+      "aVerifier": "Trousseau nov. 2026 : pas de consensus chez l'immunocompétent ; débuté dans les 72 heures, il réduirait la durée des symptômes. Dose fixe de 200 mg 4 fois par jour quel que soit le poids, à valider ; statut AMM dans cette indication à vérifier. Discordance avec Perfectionnement en Pédiatrie 2020 : 20 mg/kg (max 400 mg) 4 fois par jour pendant 7 jours (ligne au poids ajoutée).",
+      "pathologies": [
+        "Stomatite et gingivostomatite herpétique"
+      ]
+    },
+    {
+      "id": "aciclovir-gingivo-poids",
+      "nom": "Aciclovir suspension, gingivostomatite herpétique (au poids, 7 jours)",
+      "molecule": "aciclovir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Zovirax 200 mg/5 mL (aciclovir) suspension buvable : {mL} mL 4 fois par jour pendant {jours} jours",
+      "doseMgKg": 80,
+      "prises": 4,
+      "concentration": 40,
+      "arrondi": 0.5,
+      "doseMax": 1600,
+      "duree": 7,
+      "durees": [
+        5,
+        7
+      ],
+      "aideDuree": "7 jours, à débuter dans les 3 premiers jours (Antiviraux chez l'enfant en ville, Perfectionnement en Pédiatrie 2020)",
+      "ages": [
+        "Nourrisson",
+        "Enfant"
+      ],
+      "statutAMM": "AMM selon l indication",
+      "remboursement": "À vérifier",
+      "consignes": "Bien boire pendant le traitement. Mesurer avec une seringue pour administration orale.",
+      "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
+      "statut": "À valider",
+      "aVerifier": "L'article propose 20 mg/kg (max 400 mg) 4 fois par jour pendant 7 jours ; la ligne Trousseau nov. 2026 propose 200 mg fixes 4 fois par jour pendant 5 jours. À trancher.",
       "pathologies": [
         "Stomatite et gingivostomatite herpétique"
       ]
@@ -505,6 +587,130 @@
       "aVerifier": "Trousseau nov. 2026 : 20 mg/kg/6 h per os, au plus 3200 mg/j, 5 à 7 jours, dans la varicelle à risque ou après contage d'un sujet à risque. Indications précises, âge et AMM à vérifier ; pas d'indication dans la varicelle simple de l'enfant sain.",
       "pathologies": [
         "Varicelle"
+      ]
+    },
+    {
+      "id": "aciclovir-poussee",
+      "nom": "Aciclovir, herpès récurrent : traitement de la poussée",
+      "molecule": "aciclovir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Zovirax 200 mg/5 mL (aciclovir) suspension buvable : {mL} mL 4 fois par jour pendant {jours} jours, à débuter dès les premiers signes",
+      "doseMgKg": 80,
+      "prises": 4,
+      "concentration": 40,
+      "arrondi": 0.5,
+      "doseMax": 3200,
+      "duree": 5,
+      "durees": [
+        5
+      ],
+      "aideDuree": "5 jours à chaque poussée (Perfectionnement en Pédiatrie 2020)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM selon l indication",
+      "remboursement": "À vérifier",
+      "consignes": "Bien boire pendant le traitement.",
+      "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
+      "statut": "À valider",
+      "aVerifier": "Indication si retentissement fonctionnel ; aucune donnée avant 12 ans.",
+      "pathologies": [
+        "Herpès labial récurrent et faux panaris"
+      ]
+    },
+    {
+      "id": "aciclovir-suppressif",
+      "nom": "Aciclovir, herpès récurrent : traitement suppressif",
+      "molecule": "aciclovir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Zovirax 200 mg/5 mL (aciclovir) suspension buvable : {mL} mL 2 fois par jour pendant 4 à 6 mois",
+      "doseMgKg": 40,
+      "prises": 2,
+      "concentration": 40,
+      "arrondi": 0.5,
+      "doseMax": 800,
+      "aideDuree": "4 à 6 mois si plus de 6 récurrences par an ou fort retentissement (Perfectionnement en Pédiatrie 2020)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM selon l indication",
+      "remboursement": "À vérifier",
+      "consignes": "Bien boire pendant le traitement. Réévaluer à la fin du traitement.",
+      "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
+      "statut": "À valider",
+      "pathologies": [
+        "Herpès labial récurrent et faux panaris"
+      ]
+    },
+    {
+      "id": "aciclovir-proph-varicelle",
+      "nom": "Aciclovir, prophylaxie de la varicelle après contage",
+      "molecule": "aciclovir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Zovirax 200 mg/5 mL (aciclovir) suspension buvable : {mL} mL 4 fois par jour pendant {jours} jours, à débuter 7 jours après le contage",
+      "doseMgKg": 80,
+      "prises": 4,
+      "concentration": 40,
+      "arrondi": 0.5,
+      "doseMax": 3200,
+      "duree": 7,
+      "durees": [
+        7
+      ],
+      "aideDuree": "7 jours, début entre le 7e et le 9e jour après le contage (Perfectionnement en Pédiatrie 2020)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "Hors AMM",
+      "remboursement": "À vérifier",
+      "consignes": "Bien boire pendant le traitement.",
+      "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
+      "statut": "À valider",
+      "aVerifier": "Réservé aux enfants non immuns à risque de forme grave (eczéma, 12 ans et plus, moins de 1 an, entourage immunodéprimé) non vaccinés en post-exposition. Statut AMM à vérifier.",
+      "pathologies": [
+        "Varicelle"
+      ]
+    },
+    {
+      "id": "aciclovir-zona",
+      "nom": "Aciclovir, zona",
+      "molecule": "aciclovir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Zovirax 200 mg/5 mL (aciclovir) suspension buvable : {mL} mL 4 fois par jour pendant {jours} jours",
+      "doseMgKg": 80,
+      "prises": 4,
+      "concentration": 40,
+      "arrondi": 0.5,
+      "doseMax": 3200,
+      "duree": 7,
+      "durees": [
+        7,
+        10
+      ],
+      "aideDuree": "7 à 10 jours, à débuter dans les 3 premiers jours (Perfectionnement en Pédiatrie 2020)",
+      "ages": [
+        "Nourrisson",
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM selon l indication",
+      "remboursement": "À vérifier",
+      "consignes": "Bien boire pendant le traitement.",
+      "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
+      "statut": "À valider",
+      "aVerifier": "Chez l'immunocompétent, seulement si atteinte faciale ou ophtalmique, très douloureuse ou sur plusieurs dermatomes. Formes sévères ou ophtalmiques : voie IV à discuter et suivi ophtalmologique.",
+      "pathologies": [
+        "Zona"
       ]
     },
     {
@@ -1864,6 +2070,277 @@
       ]
     },
     {
+      "id": "oselta-30",
+      "nom": "Oseltamivir 30 mg, 10 à 15 kg",
+      "molecule": "oseltamivir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Tamiflu 6 mg/mL (oseltamivir) suspension buvable : 5 mL (30 mg) 2 fois par jour pendant {jours} jours",
+      "duree": 5,
+      "durees": [
+        5
+      ],
+      "aideDuree": "5 jours (HCSP)",
+      "poidsMin": 10.1,
+      "poidsMax": 15,
+      "ages": [
+        "Nourrisson",
+        "Enfant"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "consignes": "Donner de préférence au cours d'un repas.",
+      "source": "Perfectionnement en Pédiatrie 2020, tableau III",
+      "statut": "À valider",
+      "pathologies": [
+        "Grippe"
+      ]
+    },
+    {
+      "id": "oselta-45",
+      "nom": "Oseltamivir 45 mg, 15 à 23 kg",
+      "molecule": "oseltamivir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Tamiflu 6 mg/mL (oseltamivir) suspension buvable : 7,5 mL (45 mg) 2 fois par jour pendant {jours} jours",
+      "duree": 5,
+      "durees": [
+        5
+      ],
+      "aideDuree": "5 jours (HCSP)",
+      "poidsMin": 15.1,
+      "poidsMax": 23,
+      "ages": [
+        "Enfant"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "consignes": "Donner de préférence au cours d'un repas.",
+      "source": "Perfectionnement en Pédiatrie 2020, tableau III",
+      "statut": "À valider",
+      "aVerifier": "Des gélules de 45 mg existent si l'enfant sait les avaler.",
+      "pathologies": [
+        "Grippe"
+      ]
+    },
+    {
+      "id": "oselta-60",
+      "nom": "Oseltamivir 60 mg, 23 à 40 kg",
+      "molecule": "oseltamivir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Tamiflu 6 mg/mL (oseltamivir) suspension buvable : 10 mL (60 mg) 2 fois par jour pendant {jours} jours",
+      "duree": 5,
+      "durees": [
+        5
+      ],
+      "aideDuree": "5 jours (HCSP)",
+      "poidsMin": 23.1,
+      "poidsMax": 40,
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "consignes": "Donner de préférence au cours d'un repas.",
+      "source": "Perfectionnement en Pédiatrie 2020, tableau III",
+      "statut": "À valider",
+      "pathologies": [
+        "Grippe"
+      ]
+    },
+    {
+      "id": "oselta-75",
+      "nom": "Oseltamivir 75 mg, plus de 40 kg",
+      "molecule": "oseltamivir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Oseltamivir 75 mg gélule (Tamiflu) : 1 gélule 2 fois par jour pendant {jours} jours",
+      "duree": 5,
+      "durees": [
+        5
+      ],
+      "aideDuree": "5 jours (HCSP)",
+      "poidsMin": 40.1,
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "consignes": "Prendre de préférence au cours d'un repas.",
+      "source": "Perfectionnement en Pédiatrie 2020, tableau III",
+      "statut": "À valider",
+      "pathologies": [
+        "Grippe"
+      ]
+    },
+    {
+      "id": "oselta-proph-30",
+      "nom": "Oseltamivir prophylaxie 30 mg, 10 à 15 kg",
+      "molecule": "oseltamivir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Tamiflu 6 mg/mL (oseltamivir) suspension buvable : 5 mL (30 mg) une fois par jour pendant {jours} jours",
+      "duree": 10,
+      "durees": [
+        10
+      ],
+      "aideDuree": "10 jours (HCSP)",
+      "poidsMin": 10.1,
+      "poidsMax": 15,
+      "ages": [
+        "Nourrisson",
+        "Enfant"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "source": "Perfectionnement en Pédiatrie 2020, tableau III",
+      "statut": "À valider",
+      "pathologies": [
+        "Grippe, prophylaxie après contage"
+      ]
+    },
+    {
+      "id": "oselta-proph-45",
+      "nom": "Oseltamivir prophylaxie 45 mg, 15 à 23 kg",
+      "molecule": "oseltamivir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Tamiflu 6 mg/mL (oseltamivir) suspension buvable : 7,5 mL (45 mg) une fois par jour pendant {jours} jours",
+      "duree": 10,
+      "durees": [
+        10
+      ],
+      "aideDuree": "10 jours (HCSP)",
+      "poidsMin": 15.1,
+      "poidsMax": 23,
+      "ages": [
+        "Enfant"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "source": "Perfectionnement en Pédiatrie 2020, tableau III",
+      "statut": "À valider",
+      "pathologies": [
+        "Grippe, prophylaxie après contage"
+      ]
+    },
+    {
+      "id": "oselta-proph-60",
+      "nom": "Oseltamivir prophylaxie 60 mg, 23 à 40 kg",
+      "molecule": "oseltamivir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Tamiflu 6 mg/mL (oseltamivir) suspension buvable : 10 mL (60 mg) une fois par jour pendant {jours} jours",
+      "duree": 10,
+      "durees": [
+        10
+      ],
+      "aideDuree": "10 jours (HCSP)",
+      "poidsMin": 23.1,
+      "poidsMax": 40,
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "source": "Perfectionnement en Pédiatrie 2020, tableau III",
+      "statut": "À valider",
+      "pathologies": [
+        "Grippe, prophylaxie après contage"
+      ]
+    },
+    {
+      "id": "oselta-proph-75",
+      "nom": "Oseltamivir prophylaxie 75 mg, plus de 40 kg",
+      "molecule": "oseltamivir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Oseltamivir 75 mg gélule (Tamiflu) : 1 gélule une fois par jour pendant {jours} jours",
+      "duree": 10,
+      "durees": [
+        10
+      ],
+      "aideDuree": "10 jours (HCSP)",
+      "poidsMin": 40.1,
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "source": "Perfectionnement en Pédiatrie 2020, tableau III",
+      "statut": "À valider",
+      "pathologies": [
+        "Grippe, prophylaxie après contage"
+      ]
+    },
+    {
+      "id": "oselta-proph-nourrisson",
+      "nom": "Oseltamivir prophylaxie, 3 à 10 kg",
+      "molecule": "oseltamivir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Tamiflu 6 mg/mL (oseltamivir) poudre pour suspension buvable : {mL} mL une fois par jour pendant {jours} jours, avec la seringue fournie",
+      "doseMgKg": 3,
+      "prises": 1,
+      "concentration": 6,
+      "arrondi": 0.1,
+      "duree": 10,
+      "durees": [
+        10
+      ],
+      "aideDuree": "10 jours, à débuter dans les 48 heures après le contage (HCSP)",
+      "poidsMin": 3,
+      "poidsMax": 10,
+      "ages": [
+        "Nouveau-né",
+        "Nourrisson"
+      ],
+      "statutAMM": "AMM selon l indication",
+      "remboursement": "À vérifier",
+      "source": "Perfectionnement en Pédiatrie 2020, tableaux II et III",
+      "statut": "À valider",
+      "aVerifier": "Prophylaxie : HCSP à partir de 1 an chez les enfants à risque ; GPIP chez le nouveau-né après contage intrafamilial. Entre 1 et 12 mois : AMM à vérifier.",
+      "pathologies": [
+        "Grippe, prophylaxie après contage"
+      ]
+    },
+    {
+      "id": "oselta-nourrisson",
+      "nom": "Oseltamivir suspension, 3 à 10 kg",
+      "molecule": "oseltamivir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Tamiflu 6 mg/mL (oseltamivir) poudre pour suspension buvable : {mL} mL 2 fois par jour pendant {jours} jours, avec la seringue fournie",
+      "doseMgKg": 6,
+      "prises": 2,
+      "concentration": 6,
+      "arrondi": 0.1,
+      "duree": 5,
+      "durees": [
+        5
+      ],
+      "aideDuree": "5 jours (HCSP, repris par Perfectionnement en Pédiatrie 2020)",
+      "poidsMin": 3,
+      "poidsMax": 10,
+      "ages": [
+        "Nourrisson"
+      ],
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "consignes": "Donner de préférence au cours d'un repas.",
+      "source": "Perfectionnement en Pédiatrie 2020, tableau III ; RCP Tamiflu (seringue de 3 mL graduée en 0,1 mL)",
+      "statut": "À valider",
+      "aVerifier": "3 mg/kg par prise. Avant 1 an, le RCP raisonne en 3 mg/kg quel que soit le poids.",
+      "pathologies": [
+        "Grippe"
+      ]
+    },
+    {
       "id": "rifamycine-collyre",
       "nom": "Rifamycine collyre, conjonctivite bactérienne",
       "molecule": "rifamycine",
@@ -1888,6 +2365,174 @@
       "aVerifier": "Nom exact de la spécialité, âge de l'AMM et remboursement à vérifier.",
       "pathologies": [
         "Conjonctivite"
+      ]
+    },
+    {
+      "id": "valaciclovir-1jour",
+      "nom": "Valaciclovir, herpès récurrent : poussée sur 1 jour (12 ans et plus)",
+      "molecule": "valaciclovir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Valaciclovir 500 mg comprimé (Zelitrex) : 4 comprimés 2 fois par jour pendant 1 jour, à débuter dès les premiers signes",
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM selon l indication",
+      "ageAMM": "dès 12 ans",
+      "remboursement": "À vérifier",
+      "consignes": "Bien boire.",
+      "source": "Perfectionnement en Pédiatrie 2020 : 2000 mg 2 fois par jour pendant 1 jour à partir de 12 ans",
+      "statut": "À valider",
+      "aVerifier": "Dose de 2000 mg 2 fois sur 1 jour : indication labiale à confirmer sur le RCP.",
+      "pathologies": [
+        "Herpès labial récurrent et faux panaris"
+      ]
+    },
+    {
+      "id": "valaciclovir-poussee",
+      "nom": "Valaciclovir, herpès récurrent : traitement de la poussée",
+      "molecule": "valaciclovir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Valaciclovir 500 mg comprimé (Zelitrex) : {unités} comprimé 2 fois par jour pendant {jours} jours, à débuter dès les premiers signes",
+      "doseMgKg": 40,
+      "prises": 2,
+      "dosageUnitaire": 500,
+      "arrondi": 1,
+      "doseMax": 2000,
+      "duree": 5,
+      "durees": [
+        5
+      ],
+      "aideDuree": "5 jours à chaque poussée, dès que les comprimés peuvent être avalés (Perfectionnement en Pédiatrie 2020)",
+      "poidsMin": 25,
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM selon l indication",
+      "ageAMM": "dès 12 ans",
+      "remboursement": "À vérifier",
+      "consignes": "Bien boire pendant le traitement.",
+      "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
+      "statut": "À valider",
+      "aVerifier": "20 mg/kg par prise (max 1000 mg) : l'arrondi au comprimé de 500 mg peut s'écarter de la dose cible. AMM en France à partir de 12 ans.",
+      "pathologies": [
+        "Herpès labial récurrent et faux panaris"
+      ]
+    },
+    {
+      "id": "valaciclovir-suppressif",
+      "nom": "Valaciclovir, herpès récurrent : traitement suppressif (25 kg et plus)",
+      "molecule": "valaciclovir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Forme sévère ou échec",
+      "ligne": "Valaciclovir 500 mg comprimé (Zelitrex) : 1 comprimé une fois par jour pendant 4 à 6 mois",
+      "aideDuree": "4 à 6 mois (Perfectionnement en Pédiatrie 2020)",
+      "poidsMin": 25,
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM selon l indication",
+      "ageAMM": "dès 12 ans",
+      "remboursement": "À vérifier",
+      "consignes": "Bien boire. Réévaluer à la fin du traitement.",
+      "source": "Perfectionnement en Pédiatrie 2020 : 20 mg/kg (max 500 mg) une fois par jour, ou 500 mg par jour après 12 ans",
+      "statut": "À valider",
+      "aVerifier": "Avant 12 ans : hors AMM, et seulement si les comprimés sont avalés.",
+      "pathologies": [
+        "Herpès labial récurrent et faux panaris"
+      ]
+    },
+    {
+      "id": "valaciclovir-proph-varicelle",
+      "nom": "Valaciclovir, prophylaxie de la varicelle après contage",
+      "molecule": "valaciclovir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Valaciclovir 500 mg comprimé (Zelitrex) : {unités} comprimé 3 fois par jour pendant {jours} jours, à débuter 7 jours après le contage",
+      "doseMgKg": 60,
+      "prises": 3,
+      "dosageUnitaire": 500,
+      "arrondi": 1,
+      "doseMax": 3000,
+      "duree": 7,
+      "durees": [
+        7
+      ],
+      "aideDuree": "7 jours, début au 7e jour après le contage (Perfectionnement en Pédiatrie 2020)",
+      "poidsMin": 25,
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "Hors AMM",
+      "remboursement": "À vérifier",
+      "consignes": "Bien boire pendant le traitement.",
+      "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
+      "statut": "À valider",
+      "aVerifier": "Incohérence de l'article : le tableau I écrit 20 mg/kg/j en 3 prises, le texte 20 mg/kg par prise. La ligne suit le texte (20 mg/kg 3 fois par jour, max 1000 mg).",
+      "pathologies": [
+        "Varicelle"
+      ]
+    },
+    {
+      "id": "valaciclovir-zona-ado",
+      "nom": "Valaciclovir, zona (12 ans et plus)",
+      "molecule": "valaciclovir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Traitement de base",
+      "ligne": "Valaciclovir 500 mg comprimé (Zelitrex) : 2 comprimés 3 fois par jour pendant {jours} jours",
+      "duree": 7,
+      "durees": [
+        7,
+        10
+      ],
+      "aideDuree": "7 à 10 jours, à débuter dans les 3 premiers jours (Perfectionnement en Pédiatrie 2020)",
+      "ages": [
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "dès 12 ans",
+      "remboursement": "À vérifier",
+      "consignes": "Bien boire pendant le traitement.",
+      "source": "Perfectionnement en Pédiatrie 2020 : 1000 mg 3 fois par jour après 12 ans",
+      "statut": "À valider",
+      "pathologies": [
+        "Zona"
+      ]
+    },
+    {
+      "id": "valaciclovir-zona-enfant",
+      "nom": "Valaciclovir, zona (enfant avalant les comprimés)",
+      "molecule": "valaciclovir",
+      "famille": "1. Anti-infectieux",
+      "situation": "Alternative",
+      "ligne": "Valaciclovir 500 mg comprimé (Zelitrex) : {unités} comprimé 3 fois par jour pendant {jours} jours",
+      "doseMgKg": 60,
+      "prises": 3,
+      "dosageUnitaire": 500,
+      "arrondi": 1,
+      "doseMax": 3000,
+      "duree": 7,
+      "durees": [
+        7,
+        10
+      ],
+      "aideDuree": "7 à 10 jours (Perfectionnement en Pédiatrie 2020)",
+      "poidsMin": 25,
+      "ages": [
+        "Enfant"
+      ],
+      "statutAMM": "Hors AMM",
+      "remboursement": "À vérifier",
+      "consignes": "Bien boire pendant le traitement.",
+      "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
+      "statut": "À valider",
+      "aVerifier": "20 mg/kg par prise (max 1000 mg) : l'arrondi au comprimé de 500 mg peut s'écarter de la dose cible.",
+      "pathologies": [
+        "Zona"
       ]
     },
     {
