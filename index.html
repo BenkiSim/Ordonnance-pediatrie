@@ -553,7 +553,7 @@ function genererTexteLigne(l, calc, jours) {
   if (!calc.ok) return t.replace(/\{(mL|mg|unités)\}/g, "?");
   const q = formatNombre(calc.quantite);
   if (calc.unite === "kg") t = t.replace(/\{mL\}(\s*mL)?/g, texteGraduation(calc));
-  t = t.replace(new RegExp("\\{unités\\}(\\s+)(" + NOMS_UNITES + ")s?\\b", "g"),
+  t = t.replace(new RegExp("\\{unités\\}(\\s+)(" + NOMS_UNITES + ")s?(?![A-Za-zÀ-ÿ])", "g"),
     (m, espace, nom) => q + espace + nom + (calc.quantite >= 2 ? "s" : ""));
   t = t.replace(/\{unités\}/g, q).replace(/\{mL\}/g, q).replace(/\{mg\}/g, formatMg(calc.mgFinal));
   return t;

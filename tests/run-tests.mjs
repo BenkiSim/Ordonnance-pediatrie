@@ -96,6 +96,12 @@ test("Ventoline : 1 bouffée par 2 kg, au plus 10 bouffées, accord du nom", () 
   assert.ok(r.alertes.some((a) => /10 bouffées par prise/.test(a.texte)), "libellé de dose maximale attendu");
   assert.ok(!r.alertes.some((a) => /mg par jour/.test(a.texte)));
 });
+test("Accord au pluriel d'un nom accentué : 2 comprimés, 1 comprimé", () => {
+  const l = { ligne: "{unités} comprimé 3 fois par jour" };
+  assert.equal(M.genererTexteLigne(l, { ok: true, quantite: 2 }), "2 comprimés 3 fois par jour");
+  assert.equal(M.genererTexteLigne(l, { ok: true, quantite: 1 }), "1 comprimé 3 fois par jour");
+});
+
 test("Alertes d'écart d'arrondi (10 % et 25 %)", () => {
   const vento = ord([F.ventoline], 2.5).alertes; // 1,25 bouffée -> 1 : écart 20 %
   assert.ok(vento.some((a) => a.niveau === "attention" && /s'écarte de 20 %/.test(a.texte)));
