@@ -119,17 +119,6 @@
   }
   .options { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 4px; font-size: .9rem; }
   .options label { display: flex; gap: 10px; align-items: center; cursor: pointer; min-height: 42px; }
-  .options input[type="checkbox"] {
-    appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 42px; height: 24px; margin: 0;
-    border-radius: 999px; background: #c7cdd4; cursor: pointer; transition: background .15s;
-  }
-  .options input[type="checkbox"]::before {
-    content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
-    background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .15s;
-  }
-  .options input[type="checkbox"]:checked { background: var(--accent); }
-  .options input[type="checkbox"]:checked::before { transform: translateX(18px); }
-  .options input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .options select { margin-left: auto; }
   ul.alertes { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
   ul.alertes li { padding: 7px 10px; border-radius: var(--rayon); font-size: .88rem; }
@@ -207,6 +196,35 @@
   summary .discret { margin-left: 6px; font-weight: 400; }
   .accueil { padding: 12px; border-radius: var(--rayon); background: var(--fond-doux); color: var(--texte-doux); font-size: .9rem; margin-top: 12px; }
   .accueil ol { margin: 6px 0 0; padding-left: 20px; }
+  .barre-patient { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
+  .barre-patient .nettoyer { margin-left: auto; border-color: var(--rouge); color: var(--rouge); }
+  .barre-patient .nettoyer:hover { background: var(--rouge-doux); }
+  .age-saisie { display: flex; gap: 6px; }
+  .age-saisie input { width: 80px; }
+  .onglets-principaux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; }
+  .onglets-principaux button { font: inherit; min-height: 46px; cursor: pointer; border: 1px solid var(--bord); border-radius: var(--rayon); background: var(--fond-doux); color: var(--texte); font-weight: 600; }
+  .onglets-principaux button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .actions-ordonnance { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .interrupteur { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; cursor: pointer; font-size: .9rem; }
+  .options input[type="checkbox"], .interrupteur input {
+    appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 42px; height: 24px; margin: 0;
+    border-radius: 999px; background: #c7cdd4; cursor: pointer; transition: background .15s;
+  }
+  .options input[type="checkbox"]::before, .interrupteur input::before {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .15s;
+  }
+  .options input[type="checkbox"]:checked, .interrupteur input:checked { background: var(--accent); }
+  .options input[type="checkbox"]:checked::before, .interrupteur input:checked::before { transform: translateX(18px); }
+  .options input[type="checkbox"]:focus-visible, .interrupteur input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ligne-choix.hors-age { background: var(--gris-doux); }
+  .ligne-choix.hors-age .nom, .ligne-choix.hors-age .texte { color: #7b838d; }
+  .ligne-choix.hors-age.coche { border-color: var(--orange); }
+  .choix button.hors-age, .suggestions button.hors-age { background: var(--gris-doux); color: #7b838d; }
+  .choix button.hors-age.deja { border-color: var(--orange); }
+  .a-completer { background: var(--orange-doux); color: var(--orange); border: 1px solid var(--orange); border-radius: var(--rayon); padding: 8px 12px; margin: 0 0 8px; font-size: .88rem; }
+  .a-completer ul { margin: 4px 0; padding-left: 18px; }
+  .ligne-duree.manquant { background: var(--orange-doux); border-radius: var(--rayon); padding-left: 8px; }
 </style>
 </head>
 <body>
@@ -215,111 +233,139 @@
   <p class="sous-titre" id="infos-donnees">Chargement des données…</p>
   <div id="bandeaux"></div>
 
+  <div class="panneau barre-patient">
+    <label class="champ">Poids (kg)
+      <input type="text" id="poids" inputmode="decimal" autocomplete="off" placeholder="ex. 12,5" style="width:120px">
+      <span class="surface" id="surface" aria-live="polite"></span>
+    </label>
+    <div class="champ-age">
+      <label class="champ">Âge
+        <span class="age-saisie">
+          <input type="text" id="age" inputmode="decimal" autocomplete="off" placeholder="ex. 3">
+          <select id="age-unite" aria-label="Unité de l'âge">
+            <option value="ans">ans</option>
+            <option value="mois">mois</option>
+            <option value="jours">jours</option>
+          </select>
+        </span>
+        <span class="surface" id="tranche" aria-live="polite"></span>
+      </label>
+    </div>
+    <button type="button" class="bouton nettoyer" id="effacer">Tout nettoyer</button>
+  </div>
+
+  <div class="onglets-principaux" role="tablist" aria-label="Partie">
+    <button type="button" role="tab" id="tab-medicaments">Médicaments</button>
+    <button type="button" role="tab" id="tab-bilans">Bilans</button>
+    <button type="button" role="tab" id="tab-certificats">Certificats</button>
+  </div>
+
   <div class="grille">
     <section class="colonne-choix">
       <div class="panneau">
         <div class="rangee">
-          <label class="champ">Poids (kg)
-            <input type="text" id="poids" inputmode="decimal" autocomplete="off" placeholder="ex. 12,5" style="width:120px">
-            <span class="surface" id="surface" aria-live="polite"></span>
-          </label>
-          <label class="champ">Tranche d'âge
-            <select id="age">
-              <option value="">Toutes</option>
-              <option>Nouveau-né</option>
-              <option>Nourrisson</option>
-              <option>Enfant</option>
-              <option>Adolescent</option>
-            </select>
-          </label>
           <label class="champ recherche">Pathologie, bilan ou médicament
             <input type="search" id="recherche" autocomplete="off" placeholder="ex. otite, entorse, Doliprane, Augmentin, Ventoline">
             <div class="suggestions" id="suggestions" role="listbox"></div>
           </label>
         </div>
         <div class="onglets" id="puces" role="tablist" aria-label="Pathologies choisies"></div>
-        <details class="raccourci parcourir" id="parcourir" open>
-          <summary>Parcourir les pathologies <span class="discret" id="resume-parcourir"></span></summary>
-          <div id="liste-categories"></div>
-        </details>
-        <details class="raccourci parcourir" id="parcourir-medicaments">
-          <summary>Tous les médicaments et le matériel <span class="discret" id="resume-medicaments"></span></summary>
-          <p class="aide">Pour prescrire un médicament en dehors d'une pathologie. La recherche accepte aussi les noms commerciaux (Doliprane, Clamoxyl, Ventoline…). Lignes filtrées selon le poids et l'âge saisis.</p>
-          <div id="liste-medicaments"></div>
-        </details>
-        <div class="entete-choix"><button type="button" class="bouton petit" id="bascule-affichage"></button></div>
-        <div id="liste-pathologies"></div>
-        <div id="liste-individuelles"></div>
-        <h3 class="titre-complements">Bilans, certificats et fiches</h3>
-        <details class="raccourci" id="raccourci-bilans">
-          <summary>Bilans par cadre diagnostique <span class="discret" id="resume-bilans"></span></summary>
-          <p class="aide">Un bouton ajoute tout le bilan du cadre ; chaque examen reste modifiable dans l'ordonnance d'examens.</p>
+
+        <div class="pane-medicaments">
+          <details class="raccourci parcourir" id="parcourir" open>
+            <summary>Parcourir les pathologies <span class="discret" id="resume-parcourir"></span></summary>
+            <div id="liste-categories"></div>
+          </details>
+          <details class="raccourci parcourir" id="parcourir-medicaments">
+            <summary>Tous les médicaments et le matériel <span class="discret" id="resume-medicaments"></span></summary>
+            <p class="aide">Pour prescrire un médicament ou un matériel en dehors d'une pathologie. La recherche accepte aussi les noms commerciaux (Doliprane, Clamoxyl, Ventoline…). En grisé : hors AMM ou hors tranche à l'âge saisi.</p>
+            <div id="liste-medicaments"></div>
+          </details>
+          <div class="entete-choix"><button type="button" class="bouton petit" id="bascule-affichage"></button></div>
+          <div id="liste-pathologies"></div>
+          <div id="liste-individuelles"></div>
+        </div>
+
+        <div class="pane-bilans" hidden>
+          <h3>Bilans par cadre diagnostique</h3>
+          <p class="discret">Un bouton ajoute tout le bilan du cadre ; chaque examen reste modifiable.</p>
           <div class="choix" id="liste-cadres"></div>
-        </details>
-        <details class="raccourci" id="raccourci-certificats">
-          <summary>Certificats <span class="discret" id="resume-certificats"></span></summary>
-          <p class="aide">Texte prérempli, dates et durée réglables, à compléter par l'identité de l'enfant.</p>
+          <div id="examens-pathologies"></div>
+        </div>
+
+        <div class="pane-certificats" hidden>
+          <h3>Certificats</h3>
+          <p class="discret">Texte prérempli, dates et durée réglables, à compléter par l'identité de l'enfant.</p>
           <div class="choix" id="liste-certificats"></div>
-        </details>
-        <details class="raccourci" id="raccourci-fiches">
-          <summary>Bibliothèque de fiches conseils</summary>
-          <p class="aide">Fiches à remettre aux parents (impression ou PDF). Celles des pathologies choisies sont aussi proposées sous l'ordonnance.</p>
-          <div class="choix" id="bibliotheque-fiches"></div>
-        </details>
+          <details class="raccourci" id="raccourci-fiches">
+            <summary>Bibliothèque de fiches conseils</summary>
+            <p class="aide">Fiches à remettre aux parents (impression ou PDF). Celles des pathologies choisies sont aussi proposées à côté.</p>
+            <div class="choix" id="bibliotheque-fiches"></div>
+          </details>
+        </div>
       </div>
     </section>
 
     <section class="colonne-ordonnance" id="colonne-ordonnance">
       <div class="panneau">
         <button type="button" class="bouton retour-liste" id="retour-liste">Retour aux traitements</button>
-        <div class="entete-ordonnance">
-          <h2>Ordonnance</h2>
-          <details class="menu-reglages" id="menu-reglages">
-            <summary class="bouton petit" aria-label="Réglages de l'ordonnance">Réglages <span id="resume-reglages" class="discret"></span></summary>
-            <div class="options">
-              <label><input type="checkbox" role="switch" id="opt-mentions" checked> Insérer les mentions réglementaires sous les lignes concernées</label>
-              <label><input type="checkbox" role="switch" id="opt-horsamm"> Écrire la mention « Prescription hors autorisation de mise sur le marché »</label>
-              <label><input type="checkbox" role="switch" id="opt-consignes" checked> Insérer les précautions de prise sous les lignes concernées</label>
-              <label><input type="checkbox" role="switch" id="opt-espacer" checked> Laisser une ligne vide entre les médicaments</label>
-              <label><input type="checkbox" role="switch" id="opt-materiel" checked> Matériel et dispositifs dans une ordonnance à part</label>
-              <label><input type="checkbox" role="switch" id="opt-exception" checked> Séparer les médicaments d'exception dans un second bloc</label>
-              <label>Durée globale (QSP)
-                <select id="opt-qsp" aria-label="Durée globale de l'ordonnance">
-                  <option value="">Non précisée</option>
-                  <option value="1">1 mois</option>
-                  <option value="3">3 mois</option>
-                  <option value="6">6 mois</option>
-                  <option value="12">12 mois</option>
-                </select>
-              </label>
+
+        <div class="pane-medicaments">
+          <div class="entete-ordonnance">
+            <h2>Ordonnance</h2>
+            <div class="actions-ordonnance">
+              <label class="interrupteur"><input type="checkbox" role="switch" id="opt-conseils"> Conseils</label>
+              <details class="menu-reglages" id="menu-reglages">
+                <summary class="bouton petit" aria-label="Réglages de l'ordonnance">Réglages <span id="resume-reglages" class="discret"></span></summary>
+                <div class="options">
+                  <label><input type="checkbox" role="switch" id="opt-mentions" checked> Insérer les mentions réglementaires sous les lignes concernées</label>
+                  <label><input type="checkbox" role="switch" id="opt-horsamm"> Écrire la mention « Prescription hors autorisation de mise sur le marché »</label>
+                  <label><input type="checkbox" role="switch" id="opt-seringues" checked> Ajouter les seringues graduées pour les prises en mL</label>
+                  <label><input type="checkbox" role="switch" id="opt-espacer" checked> Laisser une ligne vide entre les médicaments</label>
+                  <label><input type="checkbox" role="switch" id="opt-materiel"> Matériel et dispositifs dans une ordonnance à part</label>
+                  <label><input type="checkbox" role="switch" id="opt-exception" checked> Séparer les médicaments d'exception dans un second bloc</label>
+                  <label>Durée globale (QSP)
+                    <select id="opt-qsp" aria-label="Durée globale de l'ordonnance">
+                      <option value="">Non précisée</option>
+                      <option value="1">1 mois</option>
+                      <option value="3">3 mois</option>
+                      <option value="6">6 mois</option>
+                      <option value="12">12 mois</option>
+                    </select>
+                  </label>
+                </div>
+              </details>
             </div>
+          </div>
+          <div class="reglage" id="reglage-durees" hidden>
+            <div class="titre-reglage">Durée et mesure des traitements</div>
+            <div id="choix-durees"></div>
+          </div>
+          <ul class="alertes" id="alertes"></ul>
+          <p class="discret" style="margin:8px 0 0">Le texte peut être modifié directement avant la copie.</p>
+          <div id="sortie"></div>
+          <div class="reglage" id="examens-proposes" hidden>
+            <div class="titre-reglage">Examens proposés avec les traitements cochés (ajoutés à l'onglet Bilans)</div>
+            <div class="choix" id="liste-examens-proposes"></div>
+          </div>
+          <details class="calculs" id="bloc-calculs" hidden>
+            <summary>Détail des calculs au poids</summary>
+            <ul id="calculs"></ul>
           </details>
         </div>
-        <div class="reglage" id="reglage-durees" hidden>
-          <div class="titre-reglage">Durée des traitements (en jours)</div>
-          <div id="choix-durees"></div>
+
+        <div class="pane-bilans" hidden>
+          <h2>Ordonnances d'examens</h2>
+          <div id="sortie-examens"></div>
         </div>
-        <ul class="alertes" id="alertes"></ul>
-        <p class="discret" style="margin:8px 0 0">Le texte peut être modifié directement avant la copie.</p>
-        <div id="sortie"></div>
-        <div class="reglage" id="examens-proposes" hidden>
-          <div class="titre-reglage">Examens proposés avec les traitements cochés</div>
-          <div class="choix" id="liste-examens-proposes"></div>
-        </div>
-        <details class="raccourci" id="bloc-certificats" hidden>
-          <summary>Certificats <span class="discret" id="compte-certificats"></span></summary>
+
+        <div class="pane-certificats" hidden>
+          <h2>Certificats</h2>
           <div id="sortie-certificats"></div>
-        </details>
-        <details class="raccourci" id="fiches" hidden>
-          <summary>Fiches conseils à remettre <span class="discret" id="compte-fiches"></span></summary>
-          <div class="choix" id="liste-fiches"></div>
-        </details>
-        <details class="calculs" id="bloc-calculs" hidden>
-          <summary>Détail des calculs au poids</summary>
-          <ul id="calculs"></ul>
-        </details>
-        <div class="rangee" style="margin-top:10px">
-          <button class="bouton" id="effacer">Tout effacer</button>
+          <div class="reglage" id="fiches" hidden>
+            <div class="titre-reglage">Fiches conseils à remettre</div>
+            <div class="choix" id="liste-fiches"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -453,7 +499,7 @@ function doseSurface(l) {
 }
 
 // Dose par prise = poids x Dose mg/kg/jour / Prises, plafonnée à Dose max / Prises.
-function calculerDose(l, poids) {
+function calculerDose(l, poids, mesure) {
   if (!aBesoinDuPoids(l)) return null;
   if (poids === null || poids === undefined) return { ok: false, erreur: "poids requis" };
   if (!(poids >= POIDS_MIN && poids <= POIDS_MAX)) return { ok: false, erreur: "poids hors bornes (0,5 à 150 kg)" };
@@ -468,8 +514,13 @@ function calculerDose(l, poids) {
   if (maxParPrise !== null && mgCible > maxParPrise) { mgCible = maxParPrise; plafonne = true; }
 
   let unite, par, pas;
-  const graduation = aGraduationKg(l) && !(l.graduationMin > 0 && arrondirAuPas(mgCible / l.mgParGraduation, l.pasGraduation > 0 ? l.pasGraduation : 1) < l.graduationMin);
-  if (graduation) { unite = "kg"; par = l.mgParGraduation; pas = l.pasGraduation > 0 ? l.pasGraduation : 1; }
+  const cuillere = mesure === "cuillere" && aCuillere(l);
+  const graduation = !cuillere && aGraduationKg(l) && !(l.graduationMin > 0 && arrondirAuPas(mgCible / l.mgParGraduation, l.pasGraduation > 0 ? l.pasGraduation : 1) < l.graduationMin);
+  if (cuillere) {
+    unite = "cuillere"; par = l.concentration * l.cuillereMl;
+    pas = (l.cuillereGraduationMl > 0 ? l.cuillereGraduationMl : l.cuillereMl / 2) / l.cuillereMl;
+  }
+  else if (graduation) { unite = "kg"; par = l.mgParGraduation; pas = l.pasGraduation > 0 ? l.pasGraduation : 1; }
   else if (l.concentration > 0) {
     unite = "mL"; par = l.concentration; pas = l.arrondi > 0 ? l.arrondi : 0.5;
     if (pas < 1 && mgCible / par > SEUIL_ML_ENTIER) pas = 1;
@@ -486,10 +537,121 @@ function calculerDose(l, poids) {
   const mgFinal = Number((quantite * par).toFixed(6));
   const ecart = mgCible > 0 ? Math.abs(mgFinal - mgCible) / mgCible : 0;
   const res = { ok: true, mgJour, mgBrut, mgCible, plafonne, quantite, unite, pas, mgFinal, ecart, auMinimum, sc };
+  if (unite === "cuillere") res.mL = Number((quantite * l.cuillereMl).toFixed(3));
   if (unite === "kg") {
     res.mL = Number((mgFinal / l.concentration).toFixed(3));
     res.remplissages = remplissages(quantite, l.graduationMax);
   }
+  return res;
+}
+
+// ---- Cuillère-mesure ----
+// Sirops fournis avec une cuillère (cuillereMl, cuillereGraduationMl) : prescription possible en cuillères.
+function aCuillere(l) {
+  return l.cuillereMl > 0 && l.concentration > 0;
+}
+// Choix du prescripteur, sinon cuillère si son arrondi reste à 10 % au plus de la dose, sinon mL.
+function mesureChoisie(l, poids, mesures) {
+  if (!aCuillere(l)) return null;
+  if (mesures && mesures[l.id]) return mesures[l.id];
+  const c = calculerDose(l, poids, "cuillere");
+  return c && c.ok && c.ecart > SEUIL_ECART ? "mL" : "cuillere";
+}
+function texteCuillere(quantite, volume) {
+  const entier = Math.floor(quantite + 1e-9);
+  const reste = Number((quantite - entier).toFixed(3));
+  const ml = " (" + formatNombre(quantite * volume) + " mL)";
+  if (!entier) return (reste === 0.5 ? "1/2" : formatNombre(quantite)) + " cuillère-mesure" + ml;
+  const base = entier + (entier >= 2 ? " cuillères-mesure" : " cuillère-mesure");
+  if (!reste) return base + ml;
+  if (reste === 0.5) return base + " et demie" + ml;
+  return formatNombre(quantite) + " cuillères-mesure" + ml;
+}
+
+// ---- Seringues (pipettes) pour les prises écrites en mL ----
+const TAILLES_SERINGUE = [5, 10, 20];
+function volumeSeringue(l, calc) {
+  if (estConseil(l) || estMateriel(l) || l.molecule === "oseltamivir") return null;
+  const t = l.ligne || "";
+  if (!/buvable|sirop/i.test(t) || /unidose|seringue|cuillère|sachet ou/i.test(t)) return null;
+  if (/\{mL\}/.test(t)) return calc && calc.ok && calc.unite === "mL" ? calc.quantite : null;
+  const m = /^\s*(\d+(?:,\d+)?) mL\b/.exec(t.slice(t.indexOf(" : ") + 3));
+  return m ? Number(m[1].replace(",", ".")) : null;
+}
+function lignesSeringues(liste, poids, mesures) {
+  const tailles = new Map();
+  for (const l of liste) {
+    const v = volumeSeringue(l, calculerDose(l, poids, mesureChoisie(l, poids, mesures)));
+    if (!(v > 0)) continue;
+    const taille = TAILLES_SERINGUE.find((x) => v <= x) || TAILLES_SERINGUE[TAILLES_SERINGUE.length - 1];
+    if (!tailles.has(taille)) tailles.set(taille, new Set());
+    tailles.get(taille).add(normaliser(l.molecule) || l.id);
+  }
+  return [...tailles].sort((a, b) => a[0] - b[0])
+    .map(([taille, mols]) => "Seringue pour administration orale (pipette) graduée de " + taille + " mL : " + mols.size);
+}
+
+// ---- Âge ----
+// Âge en mois depuis une valeur et son unité ("jours", "mois", "ans"). null si absent ou illisible.
+function ageEnMois(valeur, unite) {
+  const n = lirePoids(valeur);
+  if (n === null || Number.isNaN(n) || n < 0) return null;
+  return unite === "jours" ? n / 30.44 : unite === "mois" ? n : n * 12;
+}
+function trancheAge(mois) {
+  if (mois === null || mois === undefined) return "";
+  return mois < 1 ? "Nouveau-né" : mois < 24 ? "Nourrisson" : mois < 144 ? "Enfant" : "Adolescent";
+}
+// Bornes d'âge de l'AMM, en mois, lues dans le texte "Âge AMM". min inclus, max exclu. Un texte en kg est ignoré.
+function bornesAgeAMM(texte) {
+  const t = normaliser(texte);
+  if (!t) return null;
+  if (/nouveau-ne|naissance/.test(t)) return { min: 0, max: null };
+  const en = (n, u) => Number(n) * (u.startsWith("an") ? 12 : 1);
+  let m = /(?:de )?(\d+)\s*(mois|ans?)? a (\d+)\s*(mois|ans?)\b/.exec(t);
+  if (m) return { min: en(m[1], m[2] || m[4]), max: en(m[3], m[4]) + (m[4].startsWith("an") ? 12 : 1) };
+  m = /moins de (\d+)\s*(mois|ans?)\b/.exec(t);
+  if (m) return { min: 0, max: en(m[1], m[2]) };
+  m = /(\d+)\s*(mois|ans?)\b/.exec(t);
+  return m ? { min: en(m[1], m[2]), max: null } : null;
+}
+// Ligne hors de l'AMM ou de la tranche prévue à cet âge : { amm: booléen, motif }. null sinon.
+function statutAge(l, mois) {
+  if (mois === null || mois === undefined || estConseil(l)) return null;
+  const b = bornesAgeAMM(l.ageAMM);
+  if (b && (mois < b.min || (b.max !== null && mois >= b.max))) {
+    return { amm: true, motif: "Hors AMM à cet âge (AMM " + l.ageAMM + ")" };
+  }
+  const ages = l.ages || [];
+  if (ages.length && !ages.includes("Tous âges") && !ages.includes(trancheAge(mois))) {
+    return { amm: false, motif: "Âge hors de la tranche prévue (" + ages.join(", ") + ")" };
+  }
+  return null;
+}
+
+// ---- Lignes ajoutées automatiquement ----
+// Cocher une ligne ajoute seulement ses lignes liées marquées "ajoutAuto" (SRO, macrogol, chambre).
+function lignesAjouteesAuto(id, parId, liees) {
+  return Array.from(liees.get(id) || []).filter((x) => parId.has(x) && parId.get(x).ajoutAuto === true);
+}
+// Décocher une ligne retire aussi les ajouts automatiques qu'aucune autre ligne cochée ne demande.
+function lignesARetirerAvec(id, selection, parId, liees) {
+  const res = [id];
+  for (const x of lignesAjouteesAuto(id, parId, liees)) {
+    const demandee = Array.from(liees.get(x) || []).some((y) => y !== id && selection.has(y));
+    if (selection.has(x) && !demandee) res.push(x);
+  }
+  return res;
+}
+
+// ---- Points à compléter avant de copier ----
+// Les espaces réservés d'identité des certificats sont voulus : ils ne sont pas signalés.
+const ESPACES_IDENTITE = /^\[(nom|prénom|date de naissance)/i;
+function pointsDuTexte(texte) {
+  const res = [];
+  const t = String(texte || "");
+  if (t.includes("?")) res.push("Valeur manquante marquée « ? » (dose ou durée)");
+  for (const m of new Set(t.match(/\[[^\]\n]+\]/g) || [])) if (!ESPACES_IDENTITE.test(m)) res.push("À préciser dans le texte : " + m);
   return res;
 }
 
@@ -544,7 +706,7 @@ function genererTexteLigne(l, calc, jours) {
   let t = l.ligne || "";
   if (aDuree(l)) t = remplacerJours(t, jours === undefined ? (l.duree > 0 ? l.duree : null) : jours);
   const dp = dosePoids(l);
-  if (dp && (!calc || !calc.ok || (calc.unite === "kg" && !calc.plafonne))) {
+  if (dp && !(calc && calc.unite === "cuillere") && (!calc || !calc.ok || (calc.unite === "kg" && !calc.plafonne))) {
     const r = calc && calc.ok ? calc.remplissages || [] : [];
     const suite = r.length > 1 ? " (seringue remplie jusqu'à " + r.map((x) => formatNombre(x) + " kg").join(", puis jusqu'à ") + ")" : "";
     return t.replace(/\{mL\}(\s*mL)?/g, texteDosePoids(dp) + suite);
@@ -553,6 +715,7 @@ function genererTexteLigne(l, calc, jours) {
   if (!calc.ok) return t.replace(/\{(mL|mg|unités)\}/g, "?");
   const q = formatNombre(calc.quantite);
   if (calc.unite === "kg") t = t.replace(/\{mL\}(\s*mL)?/g, texteGraduation(calc));
+  if (calc.unite === "cuillere") t = t.replace(/\{mL\}(\s*mL)?/g, texteCuillere(calc.quantite, l.cuillereMl));
   t = t.replace(new RegExp("\\{unités\\}(\\s+)(" + NOMS_UNITES + ")s?(?![A-Za-zÀ-ÿ])", "g"),
     (m, espace, nom) => q + espace + nom + (calc.quantite >= 2 ? "s" : ""));
   t = t.replace(/\{unités\}/g, q).replace(/\{mL\}/g, q).replace(/\{mg\}/g, formatMg(calc.mgFinal));
@@ -590,6 +753,7 @@ function ammDansContexte(l) {
 }
 
 function texteMention(l) {
+  if (l.horsAgeAMM) return MENTION_HORS_AMM;
   if (l.mention) return MENTIONS_OFFICIELLES[l.mention] || l.mention;
   const amm = ammDansContexte(l);
   return amm && amm.horsIndication ? MENTION_HORS_AMM : null;
@@ -642,8 +806,8 @@ function regrouperProduits(liste) {
   return [...groupes.values()].map((g) => g.slice().sort((a, b) => rangSituation(a) - rangSituation(b)));
 }
 
-function texteGroupe(groupe, poids, durees) {
-  const textes = groupe.map((l) => genererTexteLigne(l, calculerDose(l, poids), dureeChoisie(l, durees)));
+function texteGroupe(groupe, poids, durees, mesures) {
+  const textes = groupe.map((l) => genererTexteLigne(l, calculerDose(l, poids, mesureChoisie(l, poids, mesures)), dureeChoisie(l, durees)));
   if (groupe.length === 1) return textes[0];
   const i = textes[0].indexOf(" : ");
   let t = textes[0];
@@ -672,6 +836,12 @@ function fusionnerConsignes(textes, deja) {
   return morceaux.join(" ");
 }
 
+// En cuillère-mesure, la phrase de précaution qui demande une seringue est retirée.
+function consignesSelonMesure(l, poids, mesures) {
+  if (!l.consignes || mesureChoisie(l, poids, mesures) !== "cuillere") return l.consignes;
+  return l.consignes.split(/(?<=\.)\s+/).filter((p) => !/seringue/i.test(p)).join(" ");
+}
+
 function rendreBloc(liste, poids, options) {
   const sortie = [];
   const dejaEcrites = new Map();
@@ -679,18 +849,25 @@ function rendreBloc(liste, poids, options) {
   groupes.forEach((g, i) => {
     const l = g[0];
     if (i > 0 && options.espacer !== false) sortie.push("");
-    const texte = texteGroupe(g, poids, options.durees);
+    const texte = texteGroupe(g, poids, options.durees, options.mesures);
     sortie.push(PUCE + (l.magistrale ? formaterPreparation(texte) : texte));
     const mentions = [...new Set(g.map(texteMention).filter(Boolean))]
       .filter((m) => m !== MENTION_HORS_AMM || options.mentionHorsAMM === true);
     if (options.mentions) mentions.forEach((m) => sortie.push(m));
     const medicament = normaliser(l.molecule) || cleProduit(l);
     if (!dejaEcrites.has(medicament)) dejaEcrites.set(medicament, new Set());
-    const consignes = fusionnerConsignes(g.map((x) => x.consignes), dejaEcrites.get(medicament));
+    const consignes = fusionnerConsignes(g.map((x) => consignesSelonMesure(x, poids, options.mesures)), dejaEcrites.get(medicament));
     if (options.consignes && consignes) sortie.push(PREFIXE_CONSIGNES + consignes);
     const suivante = groupes[i + 1];
     if (l.magistrale && !(suivante && suivante[0].magistrale)) sortie.push(MENTION_PMR);
   });
+  if (options.seringues) {
+    const s = lignesSeringues(liste, poids, options.mesures);
+    if (s.length) {
+      if (sortie.length && options.espacer !== false) sortie.push("");
+      s.forEach((x) => sortie.push(PUCE + x));
+    }
+  }
   if (sortie.length && options.duree) sortie.push(texteDuree(options.duree));
   return sortie.join("\n");
 }
@@ -739,7 +916,7 @@ function construireOrdonnance(selection, poids, options) {
       ajouter("attention", "Poids supérieur à 100 kg : vérifier la saisie.");
     }
     for (const l of aCalculer) {
-      const c = calculerDose(l, poids);
+      const c = calculerDose(l, poids, mesureChoisie(l, poids, options.mesures));
       if (!c || !c.ok) {
         if (c && c.erreur === "paramètres de calcul incomplets dans la base") ajouter("erreur", `${l.nom} : ${c.erreur}.`);
         continue;
@@ -751,6 +928,12 @@ function construireOrdonnance(selection, poids, options) {
       if (c.ecart > SEUIL_ECART_FORT) ajouter("erreur", `${l.nom} : l'arrondi s'écarte de ${Math.round(c.ecart * 100)} % de la dose cible (${formatMg(c.mgCible)} mg). Forme ou dosage inadapté à ce poids.`);
       else if (c.ecart > SEUIL_ECART) ajouter("attention", `${l.nom} : l'arrondi s'écarte de ${Math.round(c.ecart * 100)} % de la dose cible (${formatMg(c.mgCible)} mg).`);
     }
+  }
+
+  const horsAge = triees.filter((l) => statutAge(l, options.ageMois));
+  for (const l of horsAge) {
+    const h = statutAge(l, options.ageMois);
+    ajouter(h.amm ? "attention" : "info", `${l.nom} : ${h.motif.charAt(0).toLowerCase() + h.motif.slice(1)}.`);
   }
 
   // Durée des traitements
@@ -814,14 +997,14 @@ function construireOrdonnance(selection, poids, options) {
   const idsSel = new Set(triees.map((l) => l.id));
   for (const l of triees) {
     for (const id of l.liees || []) {
-      if (idsSel.has(id)) continue;
+      if (idsSel.has(id) || (options.autoIds && !options.autoIds.has(id))) continue;
       const nom = options.nomsParId && options.nomsParId.get(id);
       ajouter("attention", `${l.nom} : à prescrire avec ${nom || "une ligne liée"}, non sélectionnée.`);
     }
   }
   const avecConsignes = triees.filter((l) => l.consignes);
   if (avecConsignes.length && !options.consignes) {
-    ajouter("attention", `Précautions de prise désactivées, à transmettre autrement pour : ${listeNoms(avecConsignes)}.`);
+    ajouter("info", `Précautions de prise non écrites (interrupteur Conseils désactivé) : ${listeNoms(avecConsignes)}.`);
   }
 
   // Durée globale (QSP)
@@ -851,10 +1034,14 @@ function construireOrdonnance(selection, poids, options) {
 
   const blocConseils = rendreConseils(conseils);
   const texteMedicaments = rendreBloc(principales, poids, options);
+  const aCompleter = [];
+  if (sansDuree.length) aCompleter.push("Durée à choisir : " + listeNoms(sansDuree));
+  if (sansPoidsRequis.length && !(poids >= POIDS_MIN && poids <= POIDS_MAX)) aCompleter.push("Poids à saisir : " + listeNoms(sansPoidsRequis));
   return {
+    aCompleter,
     texte: [texteMedicaments, blocConseils].filter(Boolean).join("\n\n"),
-    texteException: exceptions.length ? rendreBloc(exceptions, poids, options) : "",
-    texteMateriel: materiel.length ? rendreBloc(materiel, poids, Object.assign({}, options, { duree: null })) : "",
+    texteException: exceptions.length ? rendreBloc(exceptions, poids, Object.assign({}, options, { seringues: false })) : "",
+    texteMateriel: materiel.length ? rendreBloc(materiel, poids, Object.assign({}, options, { duree: null, seringues: false })) : "",
     alertes,
     details,
   };
@@ -873,6 +1060,7 @@ function descriptionCalcul(l, c, poids) {
   let conversion;
   if (c.unite === "kg") conversion = `${formatMg(c.mgCible)} mg ÷ ${formatNombre(l.mgParGraduation, 3)} mg par graduation de 1 kg, arrondi au pas de ${formatNombre(c.pas)} kg = graduation ${formatNombre(c.quantite)} kg (${formatMg(c.mgFinal)} mg, ${formatNombre(c.mL, 2)} mL)`;
   else if (c.unite === "mL") conversion = `${formatMg(c.mgCible)} mg ÷ ${formatNombre(l.concentration, 3)} mg/mL, arrondi au pas de ${formatNombre(c.pas)} mL = ${formatNombre(c.quantite)} mL (${formatMg(c.mgFinal)} mg)`;
+  else if (c.unite === "cuillere") conversion = `${formatMg(c.mgCible)} mg en cuillères-mesure de ${formatNombre(l.cuillereMl)} mL, arrondi à ${formatNombre(c.pas)} cuillère = ${formatNombre(c.quantite)} cuillère(s), soit ${formatNombre(c.mL)} mL (${formatMg(c.mgFinal)} mg)`;
   else if (c.unite === "unités") conversion = `${formatMg(c.mgCible)} mg ÷ ${formatNombre(l.dosageUnitaire, 4)} mg par unité, arrondi au pas de ${formatNombre(c.pas)} = ${formatNombre(c.quantite)} unité(s) (${formatMg(c.mgFinal)} mg)`;
   else conversion = `arrondi au pas de ${formatNombre(c.pas)} mg = ${formatMg(c.mgFinal)} mg`;
   return `${l.nom} : ${base}${plafond} ; ${conversion}.`;
@@ -1289,6 +1477,9 @@ function lignesParFamille(lignes) {
     certificatsChoisis: [], // ids
     saisiesCertificats: {}, // id -> { cle: valeur }
     fichesPdf: [],
+    mesures: {}, // id de ligne -> "cuillere" ou "mL"
+    onglet: "medicaments",
+    autoIds: new Set(),
   };
 
   const $ = (id) => document.getElementById(id);
@@ -1380,22 +1571,41 @@ function lignesParFamille(lignes) {
     return el("label", { class: "ligne-choix" + (coche ? " coche" : ""), for: id }, [c, contenu]);
   }
 
+  function ageCourant() {
+    return ageEnMois($("age").value, $("age-unite").value);
+  }
+  function horsAge(l) { return statutAge(l, ageCourant()); }
+  const horsAgeEnDernier = (liste) => liste.slice().sort((a, b) => Boolean(horsAge(a)) - Boolean(horsAge(b)));
+
+  // Cocher et décocher, avec les ajouts automatiques (SRO avec le racécadotril, chambre avec la Ventoline...).
+  function cocher(id, contexte) {
+    etat.selection.set(id, contexte || null);
+    for (const x of lignesAjouteesAuto(id, etat.parId, etat.liees)) {
+      if (etat.selection.has(x)) continue;
+      etat.selection.set(x, contexte || null);
+      if (!contexte && !etat.individuelles.includes(x)) etat.individuelles.push(x);
+    }
+  }
+  function decocher(id) {
+    for (const x of lignesARetirerAvec(id, etat.selection, etat.parId, etat.liees)) {
+      if (!etat.selection.get(x)) etat.individuelles = etat.individuelles.filter((y) => y !== x);
+      etat.selection.delete(x);
+    }
+  }
+
   function ligneChoix(base, contexte) {
     const l = avecContexte(base, contexte);
     const coche = etat.selection.has(l.id);
     const poids = poidsCourant();
-    const texte = genererTexteLigne(l, calculerDose(l, poids === -1 ? NaN : poids), dureeChoisie(l, etat.durees));
+    const p = poids === -1 ? NaN : poids;
+    const texte = genererTexteLigne(l, calculerDose(l, p, mesureChoisie(l, p, etat.mesures)), dureeChoisie(l, etat.durees));
+    const age = horsAge(l);
+    const badgeAge = () => age ? el("span", { class: "badge long " + (age.amm ? "b-rouge" : "b-orange"), text: age.motif }) : null;
     const id = "c-" + l.id + "-" + Math.random().toString(36).slice(2, 7);
     const case_ = el("input", { type: "checkbox", id });
     case_.checked = coche;
     case_.addEventListener("change", () => {
-      const groupe = [l.id].concat(Array.from(etat.liees.get(l.id) || []));
-      for (const id of groupe) {
-        if (!etat.parId.has(id)) continue;
-        if (case_.checked) { if (id === l.id || !etat.selection.has(id)) etat.selection.set(id, contexte || null); }
-        else etat.selection.delete(id);
-      }
-      if (!case_.checked && !contexte) etat.individuelles = etat.individuelles.filter((x) => x !== l.id);
+      if (case_.checked) cocher(l.id, contexte); else decocher(l.id);
       rendre();
     });
     let contenu;
@@ -1403,17 +1613,18 @@ function lignesParFamille(lignes) {
       const alerteAMM = badgesAMM(l).filter((b) => !b.classList.contains("b-vert"));
       contenu = el("div", null, [
         el("div", { class: "ligne-nom" }, [el("span", { class: "nom", text: nomAffiche(l) }),
-          alerteAMM.length ? el("span", { class: "badges" }, alerteAMM) : null]),
+          alerteAMM.length || age ? el("span", { class: "badges" }, [badgeAge()].concat(alerteAMM)) : null]),
         el("div", { class: "bulle", role: "tooltip" }, [el("div", { class: "texte", text: texte }), badgesLigne(l)]),
       ]);
     } else {
       contenu = el("div", null, [
         el("div", { class: "nom", text: nomAffiche(l) }),
         el("div", { class: "texte", text: texte }),
+        age ? el("div", { class: "badges" }, [badgeAge()]) : null,
         badgesLigne(l),
       ]);
     }
-    return el("label", { class: "ligne-choix" + (coche ? " coche" : ""), for: id }, [case_, contenu]);
+    return el("label", { class: "ligne-choix" + (coche ? " coche" : "") + (age ? " hors-age" : ""), for: id }, [case_, contenu]);
   }
 
   // Section repliable dont l'état ouvert ou fermé est conservé entre deux rendus.
@@ -1433,7 +1644,6 @@ function lignesParFamille(lignes) {
   }
 
   function rendreListes() {
-    const age = $("age").value;
     const poids = poidsCourant();
     const conteneur = $("liste-pathologies");
     conteneur.replaceChildren();
@@ -1444,7 +1654,7 @@ function lignesParFamille(lignes) {
       conteneur.append(el("div", { class: "accueil" }, [
         el("strong", { text: "Pour commencer" }),
         el("ol", null, [
-          el("li", { text: "Saisir le poids (calcul des doses) et, si besoin, la tranche d'âge." }),
+          el("li", { text: "Saisir le poids (calcul des doses) et l'âge (contrôle de l'AMM)." }),
           el("li", { text: "Chercher une pathologie, un bilan ou un médicament, ou parcourir les pathologies par catégorie." }),
           el("li", { text: "Cocher les lignes : l'ordonnance se rédige à côté, prête à copier." }),
         ]),
@@ -1452,14 +1662,14 @@ function lignesParFamille(lignes) {
     }
     if (p) {
       const toutes = lignesDePathologie(p);
-      const lignes = toutes.filter((l) => filtrerAge(l, age) && filtrerPoids(l, poids));
+      const lignes = toutes.filter((l) => filtrerPoids(l, poids) && !estConseil(l));
       const info = trouverPathologie(etat.pathologies, p);
       const bloc = el("div", { class: "bloc-pathologie", role: "tabpanel" });
-      const base = lignes.filter((l) => l.situation === "Traitement de base");
+      const base = lignes.filter((l) => l.situation === "Traitement de base" && !horsAge(l));
       bloc.append(el("div", { class: "entete" }, [
         el("h2", { text: p }),
         base.length ? el("button", { class: "bouton petit", text: "Cocher le traitement de base", onclick: () => {
-          base.forEach((l) => etat.selection.set(l.id, p)); rendre();
+          base.forEach((l) => cocher(l.id, p)); rendre();
         } }) : null,
       ]));
       if (info && info.synonymes.length) bloc.append(el("p", { class: "synonymes", text: "Synonymes : " + info.synonymes.join(", ") }));
@@ -1470,30 +1680,30 @@ function lignesParFamille(lignes) {
             text: k.nom, onclick: () => {
               for (const id of k.lignes) {
                 const l = etat.parId.get(id);
-                if (l && filtrerAge(l, age) && filtrerPoids(l, poids)) etat.selection.set(id, p);
+                if (l && !horsAge(l) && filtrerPoids(l, poids)) cocher(id, p);
               }
               for (const id of k.examens || []) basculerExamen(id, true, p);
               rendre();
             } })))));
       }
       const examens = etat.examens.filter((e) => (e.pathologies || []).some((x) => memeNom(x, p)));
-      if (!toutes.length && !examens.length) bloc.append(el("p", { class: "vide", text: "Aucune ligne pour cette pathologie pour l'instant." }));
-      else if (toutes.length && !lignes.length) bloc.append(el("p", { class: "vide", text: "Aucune ligne pour cette tranche d'âge ou ce poids." }));
-      else if (lignes.length < toutes.length) bloc.append(el("p", { class: "discret", text: (toutes.length - lignes.length) + " ligne(s) masquée(s) : tranche d'âge ou poids hors des bornes de la ligne." }));
+      const traitements = toutes.filter((l) => !estConseil(l));
+      if (!traitements.length) bloc.append(el("p", { class: "vide", text: examens.length ? "Pas de traitement pour cette pathologie : voir l'onglet Bilans." : "Aucune ligne pour cette pathologie pour l'instant." }));
+      else if (!lignes.length) bloc.append(el("p", { class: "vide", text: "Aucune ligne pour ce poids." }));
+      else if (lignes.length < traitements.length) bloc.append(el("p", { class: "discret", text: (traitements.length - lignes.length) + " ligne(s) masquée(s) : poids hors des bornes de la ligne." }));
       const coches = (liste) => liste.filter((l) => etat.selection.has(l.id)).length;
-      const medicaments = lignes.filter((l) => !estConseil(l) && !estMateriel(l));
+      const medicaments = lignes.filter((l) => !estMateriel(l));
       for (const s of ORDRE_SITUATION.concat([null])) {
         const groupe = medicaments.filter((l) => s === null ? !ORDRE_SITUATION.includes(l.situation) : l.situation === s).sort(comparerLignes);
+        groupe.splice(0, groupe.length, ...horsAgeEnDernier(groupe));
         if (!groupe.length) continue;
         const ouvert = s === "Traitement de base" || !base.length && s === ORDRE_SITUATION.find((x) => medicaments.some((l) => l.situation === x));
         bloc.append(section(p + "|" + (s || "Autres"), s || "Autres", groupe.map((l) => ligneChoix(l, p)), coches(groupe), ouvert));
       }
       const materiel = lignes.filter(estMateriel).sort(comparerLignes);
       if (materiel.length) bloc.append(section(p + "|materiel", "Matériel orthopédique et dispositifs", materiel.map((l) => ligneChoix(l, p)), coches(materiel), true));
-      const conseils = lignes.filter(estConseil).sort(comparerLignes);
-      if (conseils.length) bloc.append(section(p + "|conseils", "Conseils", conseils.map((l) => ligneChoix(l, p)), coches(conseils), false));
-      if (examens.length) bloc.append(section(p + "|examens", "Examens", examens.map((e) => examenChoix(e, p)),
-        examens.filter((e) => etat.examensChoisis.has(e.id)).length, !medicaments.length && !materiel.length));
+      if (examens.length) bloc.append(el("button", { type: "button", class: "bouton petit", style: "margin-top:8px",
+        text: examens.length + (examens.length > 1 ? " examens" : " examen") + " : voir l'onglet Bilans", onclick: () => changerOnglet("bilans") }));
       conteneur.append(bloc);
     }
     const indiv = $("liste-individuelles");
@@ -1530,14 +1740,17 @@ function lignesParFamille(lignes) {
   }
 
   function rendreMedicaments() {
-    const age = $("age").value, poids = poidsCourant();
-    const visibles = etat.lignes.filter((l) => filtrerAge(l, age) && filtrerPoids(l, poids) && !estConseil(l));
+    const poids = poidsCourant();
+    const visibles = etat.lignes.filter((l) => filtrerPoids(l, poids) && !estConseil(l));
     $("resume-medicaments").textContent = "(" + visibles.length + ")";
     if (!$("parcourir-medicaments").open) { $("liste-medicaments").replaceChildren(); return; }
     $("liste-medicaments").replaceChildren(...lignesParFamille(visibles).map((g) => el("div", { class: "categorie" }, [
       el("div", { class: "titre-categorie", text: String(g.famille).replace(/^\d+\.\s*/, "") }),
-      el("div", { class: "choix" }, g.lignes.map((l) => el("button", { type: "button", title: l.ligne,
-        class: etat.selection.has(l.id) ? "deja" : "", text: nomAffiche(l), onclick: () => choisirLigne(l, true) }))),
+      el("div", { class: "choix" }, g.lignes.map((l) => {
+        const age = horsAge(l);
+        return el("button", { type: "button", title: (age ? age.motif + "\n" : "") + l.ligne,
+          class: [etat.selection.has(l.id) ? "deja" : "", age ? "hors-age" : ""].join(" ").trim(), text: nomAffiche(l), onclick: () => choisirLigne(l, true) });
+      })),
     ])));
   }
 
@@ -1564,15 +1777,11 @@ function lignesParFamille(lignes) {
         rendre();
       } });
     }));
-    const nCadres = cadresBilans(etat.examens).filter((c) => c.examens.every((e) => etat.examensChoisis.has(e.id))).length;
-    $("resume-bilans").textContent = nCadres ? "(" + nCadres + " choisi" + (nCadres > 1 ? "s" : "") + ")" : "";
-    $("resume-certificats").textContent = etat.certificatsChoisis.length ? "(" + etat.certificatsChoisis.length + " choisi" + (etat.certificatsChoisis.length > 1 ? "s" : "") + ")" : "";
     $("liste-certificats").replaceChildren(...etat.certificats.map((c) => {
       const choisi = etat.certificatsChoisis.includes(c.id);
       return el("button", { type: "button", "aria-pressed": String(choisi), title: c.aide || "", text: c.nom, onclick: () => {
         etat.certificatsChoisis = choisi ? etat.certificatsChoisis.filter((x) => x !== c.id) : etat.certificatsChoisis.concat([c.id]);
         rendre();
-        if (!choisi) { $("bloc-certificats").open = true; $("bloc-certificats").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
       } });
     }));
     const fichesTexte = etat.pathologies.map(ficheTexte).filter(Boolean);
@@ -1582,12 +1791,23 @@ function lignesParFamille(lignes) {
       fichesTexte.length + etat.fichesPdf.length ? null : el("span", { class: "vide", text: "Aucune fiche pour l'instant." }));
   }
 
+  // Examens des pathologies choisies (onglet Bilans).
+  function rendreExamensPathologies() {
+    const blocs = etat.pathologiesChoisies.map((p) => {
+      const examens = etat.examens.filter((e) => (e.pathologies || []).some((x) => memeNom(x, p)));
+      return examens.length ? section(p + "|examens", p, examens.map((e) => examenChoix(e, p)),
+        examens.filter((e) => etat.examensChoisis.has(e.id)).length, true) : null;
+    }).filter(Boolean);
+    $("examens-pathologies").replaceChildren(...blocs);
+    $("examens-pathologies").classList.toggle("compact", etat.compact);
+  }
+
   function ajusterHauteur(zone) {
     zone.style.height = "auto";
     zone.style.height = (zone.scrollHeight + 2) + "px";
   }
 
-  function blocTexte(cle, titre, texte, etiquette) {
+  function blocTexte(cle, titre, texte, etiquette, manquants) {
     let edition = etat.editions[cle];
     if (edition && edition.base !== texte) {
       edition = { texte: fusionnerEdition(edition.base, texte, edition.texte), base: texte };
@@ -1598,7 +1818,27 @@ function lignesParFamille(lignes) {
     zone.value = edition ? edition.texte : texte;
     const note = el("div", { class: "note-modif" });
     const message = el("span", { class: "message-copie" });
-    const bouton = el("button", { class: "bouton principal", text: "Copier", onclick: () => copier(zone.value, zone, message) });
+    const rappel = el("div", { "aria-live": "polite" });
+    let confirme = false;
+    const points = () => {
+      const duTexte = pointsDuTexte(zone.value);
+      const connus = manquants || [];
+      return connus.concat(connus.length ? duTexte.filter((x) => !x.startsWith("Valeur manquante")) : duTexte);
+    };
+    function majRappel() {
+      const l = zone.value.trim() ? points() : [];
+      rappel.replaceChildren();
+      if (!l.length) return;
+      rappel.append(el("div", { class: "a-completer" }, [
+        el("strong", { text: confirme ? "Il reste à compléter avant de copier :" : "À compléter :" }),
+        el("ul", null, l.map((x) => el("li", { text: x }))),
+        confirme ? el("button", { type: "button", class: "bouton petit", text: "Copier quand même", onclick: () => copier(zone.value, zone, message) }) : null,
+      ]));
+    }
+    const bouton = el("button", { class: "bouton principal", text: "Copier", onclick: () => {
+      if (!points().length) return copier(zone.value, zone, message);
+      confirme = true; majRappel(); rappel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } });
 
     function majNote() {
       const e = etat.editions[cle];
@@ -1611,6 +1851,8 @@ function lignesParFamille(lignes) {
         } }));
       }
       bouton.disabled = !zone.value.trim();
+      confirme = false;
+      majRappel();
     }
     zone.addEventListener("input", () => {
       if (zone.value === texte) delete etat.editions[cle];
@@ -1620,7 +1862,7 @@ function lignesParFamille(lignes) {
     });
     majNote();
     requestAnimationFrame(() => ajusterHauteur(zone));
-    return el("div", null, [titre ? el("h3", { text: titre }) : null, zone, note, el("div", { class: "rangee" }, [bouton, message])]);
+    return el("div", null, [titre ? el("h3", { text: titre }) : null, zone, note, rappel, el("div", { class: "rangee" }, [bouton, message])]);
   }
 
   function imprimerFiche(fiche) {
@@ -1660,31 +1902,38 @@ function lignesParFamille(lignes) {
 
   // Durée de chaque traitement coché : boutons des durées proposées et saisie libre.
   function rendreDurees(selection) {
-    const lignes = selection.filter(aDuree).sort(comparerLignes);
+    const lignes = selection.filter((l) => aDuree(l) || aCuillere(l)).sort(comparerLignes);
+    const brut = poidsCourant();
+    const poids = brut === -1 ? NaN : brut;
     $("reglage-durees").hidden = lignes.length === 0;
     $("choix-durees").replaceChildren(...lignes.map((l) => {
-      const actuelle = dureeChoisie(l, etat.durees);
-      const choisir = (v) => { if (v > 0 && v <= DUREE_JOURS_MAX) etat.durees[l.id] = v; rendreOrdonnance(); rendreListes(); };
-      const libre = el("input", { type: "number", min: "1", max: String(DUREE_JOURS_MAX), step: "1", inputmode: "numeric",
-        "aria-label": "Autre durée en jours pour " + l.nom, placeholder: "autre" });
-      if (actuelle && !optionsDuree(l).includes(actuelle)) libre.value = actuelle;
-      libre.addEventListener("change", () => { const v = Math.round(Number(libre.value)); if (v > 0) choisir(v); });
-      const boutons = groupeChoix(optionsDuree(l).map((n) => [n, n + " j"]), actuelle, choisir, "Durée pour " + l.nom);
-      boutons.append(libre);
-      return el("div", { class: "ligne-duree" }, [
-        el("span", { class: "nom-duree", text: nomAffiche(l) }),
-        boutons,
-        l.aideDuree ? el("span", { class: "aide-duree", text: l.aideDuree }) : null,
-      ]);
+      const enfants = [el("span", { class: "nom-duree", text: nomAffiche(l) })];
+      let manquant = false;
+      if (aDuree(l)) {
+        const actuelle = dureeChoisie(l, etat.durees);
+        manquant = !actuelle;
+        const choisir = (v) => { if (v > 0 && v <= DUREE_JOURS_MAX) etat.durees[l.id] = v; rendreOrdonnance(); rendreListes(); };
+        const libre = el("input", { type: "number", min: "1", max: String(DUREE_JOURS_MAX), step: "1", inputmode: "numeric",
+          "aria-label": "Autre durée en jours pour " + l.nom, placeholder: "autre" });
+        if (actuelle && !optionsDuree(l).includes(actuelle)) libre.value = actuelle;
+        libre.addEventListener("change", () => { const v = Math.round(Number(libre.value)); if (v > 0) choisir(v); });
+        const boutons = groupeChoix(optionsDuree(l).map((n) => [n, n + " j"]), actuelle, choisir, "Durée pour " + l.nom);
+        boutons.append(libre);
+        enfants.push(boutons);
+      }
+      if (aCuillere(l)) {
+        enfants.push(groupeChoix([["cuillere", "Cuillère-mesure"], ["mL", "mL"]], mesureChoisie(l, poids, etat.mesures),
+          (v) => { etat.mesures[l.id] = v; rendreOrdonnance(); rendreListes(); }, "Mesure pour " + l.nom));
+      }
+      if (l.aideDuree) enfants.push(el("span", { class: "aide-duree", text: l.aideDuree }));
+      return el("div", { class: "ligne-duree" + (manquant ? " manquant" : "") }, enfants);
     }));
   }
 
   function rendreCertificats() {
     const sortie = $("sortie-certificats");
     sortie.replaceChildren();
-    const nCert = etat.certificatsChoisis.length;
-    $("bloc-certificats").hidden = nCert === 0;
-    $("compte-certificats").textContent = "(" + nCert + ")";
+    if (!etat.certificatsChoisis.length) sortie.append(el("p", { class: "vide", text: "Aucun certificat choisi." }));
     for (const id of etat.certificatsChoisis) {
       const cert = etat.certificats.find((c) => c.id === id);
       if (!cert) continue;
@@ -1731,7 +1980,18 @@ function lignesParFamille(lignes) {
   }
 
   function rendreOrdonnance() {
-    const selection = [...etat.selection].map(([id, p]) => etat.parId.get(id) ? avecContexte(etat.parId.get(id), p) : null).filter(Boolean);
+    const conseilsActifs = $("opt-conseils").checked;
+    const ageMois = ageCourant();
+    let selection = [...etat.selection].map(([id, p]) => etat.parId.get(id) ? avecContexte(etat.parId.get(id), p) : null).filter(Boolean)
+      .map((l) => { const h = statutAge(l, ageMois); return h && h.amm ? Object.assign({}, l, { horsAgeAMM: true }) : l; });
+    if (!conseilsActifs) selection = selection.filter((l) => !estConseil(l));
+    else {
+      // Conseils des pathologies choisies, ajoutés sans avoir à les cocher.
+      const deja = new Set(selection.map((l) => l.id));
+      for (const p of etat.pathologiesChoisies) for (const l of lignesDePathologie(p)) {
+        if (estConseil(l) && !deja.has(l.id) && !statutAge(l, ageMois)) { deja.add(l.id); selection.push(l); }
+      }
+    }
     rendreDurees(selection);
     const brut = poidsCourant();
     const poids = brut === -1 ? NaN : brut;
@@ -1741,7 +2001,11 @@ function lignesParFamille(lignes) {
       separerExceptions: $("opt-exception").checked,
       separerMateriel: $("opt-materiel").checked,
       mentionHorsAMM: $("opt-horsamm").checked,
-      consignes: $("opt-consignes").checked,
+      consignes: conseilsActifs,
+      seringues: $("opt-seringues").checked,
+      mesures: etat.mesures,
+      ageMois,
+      autoIds: etat.autoIds,
       espacer: $("opt-espacer").checked,
       nomsParId: etat.nomsParId,
       duree: qsp,
@@ -1751,13 +2015,14 @@ function lignesParFamille(lignes) {
     if (!res.texteException) delete etat.editions.exception;
     if (!res.texteMateriel) delete etat.editions.materiel;
     const plusieurs = res.texteException || res.texteMateriel;
-    sortie.replaceChildren(blocTexte("principal", plusieurs ? "Ordonnance de médicaments" : null, res.texte));
+    sortie.replaceChildren(blocTexte("principal", plusieurs ? "Ordonnance de médicaments" : null, res.texte, null, res.aCompleter));
     if (res.texteException) sortie.append(blocTexte("exception", "Ordonnance de médicament d'exception", res.texteException));
     if (res.texteMateriel) sortie.append(blocTexte("materiel", "Ordonnance de matériel", res.texteMateriel));
     const examensSel = etat.examens.filter((e) => etat.examensChoisis.has(e.id));
     const blocsExamens = construireExamens(examensSel);
     for (const [type] of TYPES_EXAMENS) if (!blocsExamens.some((b) => b.type === type)) delete etat.editions["examens-" + type];
-    for (const b of blocsExamens) sortie.append(blocTexte("examens-" + b.type, b.titre, b.texte));
+    $("sortie-examens").replaceChildren(...blocsExamens.map((b) => blocTexte("examens-" + b.type, b.titre, b.texte)));
+    if (!blocsExamens.length) $("sortie-examens").append(el("p", { class: "vide", text: "Aucun examen choisi." }));
     const proposes = examensProposes(etat.examens, new Set(selection.map((l) => l.id)), etat.examensChoisis);
     $("examens-proposes").hidden = proposes.length === 0;
     $("liste-examens-proposes").replaceChildren(...proposes.map((e) => el("button", { type: "button",
@@ -1766,15 +2031,34 @@ function lignesParFamille(lignes) {
     const fiches = fichesConseils(etat.pathologiesChoisies, etat.pathologies);
     const pdf = fichesPdfChoisies(etat.pathologiesChoisies, etat.fichesPdf);
     $("fiches").hidden = fiches.length + pdf.length === 0;
-    $("compte-fiches").textContent = "(" + (fiches.length + pdf.length) + ")";
     $("liste-fiches").replaceChildren(
       ...fiches.map((f) => el("button", { type: "button", text: "Imprimer : " + f.nom, onclick: () => imprimerFiche(f) })),
       ...pdf.map((f) => el("a", { class: "lien-fiche", href: "fiches/pdf/" + encodeURIComponent(f.fichier), target: "_blank", rel: "noopener", text: "PDF : " + f.titre })));
     $("alertes").replaceChildren(...res.alertes.map((a) => el("li", { class: "a-" + a.niveau, text: a.texte })));
     $("calculs").replaceChildren(...res.details.map((d) => el("li", { text: descriptionCalcul(d.ligne, d.calcul, poids) })));
     $("bloc-calculs").hidden = res.details.length === 0;
+    majOnglets();
     majBoutonOrdonnance();
   }
+
+  // ---- Onglets Médicaments, Bilans, Certificats ----
+  const ONGLETS = { medicaments: "Médicaments", bilans: "Bilans", certificats: "Certificats" };
+  function majOnglets() {
+    const nombres = { medicaments: etat.selection.size, bilans: etat.examensChoisis.size, certificats: etat.certificatsChoisis.length };
+    for (const [cle, titre] of Object.entries(ONGLETS)) {
+      const actif = cle === etat.onglet;
+      $("tab-" + cle).textContent = titre + (nombres[cle] ? " (" + nombres[cle] + ")" : "");
+      $("tab-" + cle).setAttribute("aria-selected", String(actif));
+      for (const n of document.querySelectorAll(".pane-" + cle)) n.hidden = !actif;
+    }
+  }
+  function changerOnglet(cle) {
+    etat.onglet = cle;
+    majOnglets();
+    // Les zones de texte masquées n'avaient pas de hauteur : la recalculer.
+    requestAnimationFrame(() => document.querySelectorAll("textarea.ordonnance").forEach(ajusterHauteur));
+  }
+  for (const cle of Object.keys(ONGLETS)) $("tab-" + cle).addEventListener("click", () => changerOnglet(cle));
 
   function majBascule() {
     $("bascule-affichage").textContent = etat.compact ? "Affichage détaillé" : "Affichage compact";
@@ -1801,6 +2085,7 @@ function lignesParFamille(lignes) {
     rendreCategories();
     rendreMedicaments();
     rendreRaccourcis();
+    rendreExamensPathologies();
     rendreListes();
     rendreOrdonnance();
   }
@@ -1816,8 +2101,8 @@ function lignesParFamille(lignes) {
     boite.replaceChildren();
     if (!q) { fermerSuggestions(); return; }
     const paths = rechercherPathologies(etat.pathologies, q, etat.pathologiesChoisies).slice(0, 15);
-    const age = $("age").value, poids = poidsCourant();
-    const lignes = rechercherLignes(etat.lignes, q).filter((l) => filtrerAge(l, age) && filtrerPoids(l, poids)).slice(0, 20);
+    const poids = poidsCourant();
+    const lignes = horsAgeEnDernier(rechercherLignes(etat.lignes, q).filter((l) => !estConseil(l) && filtrerPoids(l, poids))).slice(0, 20);
     const certs = etat.certificats.filter((c) => normaliser(c.nom).includes(q) || normaliser("certificat").startsWith(q));
     if (paths.length) {
       boite.append(el("div", { class: "groupe", text: "Pathologies et bilans" }));
@@ -1832,14 +2117,17 @@ function lignesParFamille(lignes) {
     }
     if (lignes.length) {
       boite.append(el("div", { class: "groupe", text: "Médicaments et matériel" }));
-      for (const l of lignes) boite.append(el("button", { type: "button", title: l.ligne, onclick: () => choisirLigne(l) }, [nomAffiche(l) + " ",
-        el("span", { class: "compte", text: "(" + String(l.famille || "").replace(/^\d+\.\s*/, "") + ")" })]));
+      for (const l of lignes) {
+        const age = horsAge(l);
+        boite.append(el("button", { type: "button", class: age ? "hors-age" : "", title: l.ligne, onclick: () => choisirLigne(l) }, [nomAffiche(l) + " ",
+          el("span", { class: "compte", text: "(" + String(l.famille || "").replace(/^\d+\.\s*/, "") + (age ? " ; " + age.motif : "") + ")" })]));
+      }
     }
     if (certs.length) {
       boite.append(el("div", { class: "groupe", text: "Certificats" }));
       for (const c of certs) boite.append(el("button", { type: "button", onclick: () => {
         if (!etat.certificatsChoisis.includes(c.id)) etat.certificatsChoisis.push(c.id);
-        $("recherche").value = ""; fermerSuggestions(); rendre(); $("bloc-certificats").open = true;
+        $("recherche").value = ""; fermerSuggestions(); etat.onglet = "certificats"; rendre();
       } }, [c.nom]));
     }
     if (!paths.length && !lignes.length && !certs.length) boite.append(el("div", { class: "groupe", text: "Aucun résultat" }));
@@ -1850,13 +2138,16 @@ function lignesParFamille(lignes) {
   function choisirPathologie(p, depuisListe) {
     if (!etat.pathologiesChoisies.includes(p)) etat.pathologiesChoisies.push(p);
     etat.active = p;
+    const sansTraitement = lignesDePathologie(p).every(estConseil) && etat.examens.some((e) => (e.pathologies || []).some((x) => memeNom(x, p)));
+    etat.onglet = sansTraitement ? "bilans" : "medicaments";
     $("parcourir").open = false;
     $("recherche").value = ""; fermerSuggestions(); rendre();
     if (depuisListe) $("puces").scrollIntoView({ behavior: "smooth", block: "nearest" }); else $("recherche").focus();
   }
   function choisirLigne(l, depuisListe) {
     if (!etat.individuelles.includes(l.id)) etat.individuelles.push(l.id);
-    etat.selection.set(l.id, null);
+    etat.onglet = "medicaments";
+    cocher(l.id, null);
     $("recherche").value = ""; fermerSuggestions(); rendre();
     if (!depuisListe) $("recherche").focus();
   }
@@ -1880,8 +2171,16 @@ function lignesParFamille(lignes) {
   $("bascule-affichage").addEventListener("click", () => { etat.compact = !etat.compact; rendreListes(); majBascule(); });
   $("poids").addEventListener("input", rendre);
   $("poids").addEventListener("input", afficherSurface);
-  $("age").addEventListener("change", rendre);
-  const REGLAGES_DEFAUT = { "opt-mentions": true, "opt-horsamm": false, "opt-consignes": true, "opt-espacer": true, "opt-materiel": true, "opt-exception": true };
+  function afficherTranche() {
+    const t = trancheAge(ageCourant());
+    $("tranche").textContent = t ? "Tranche : " + t : "";
+  }
+  for (const [id, evt] of [["age", "input"], ["age-unite", "change"]]) {
+    $(id).addEventListener(evt, afficherTranche);
+    $(id).addEventListener(evt, rendre);
+  }
+  $("opt-conseils").addEventListener("change", rendreOrdonnance);
+  const REGLAGES_DEFAUT = { "opt-mentions": true, "opt-horsamm": false, "opt-seringues": true, "opt-espacer": true, "opt-materiel": false, "opt-exception": true };
   function majResumeReglages() {
     const n = Object.entries(REGLAGES_DEFAUT).filter(([id, v]) => $(id).checked !== v).length + ($("opt-qsp").value ? 1 : 0);
     $("resume-reglages").textContent = n ? "(" + n + " modifié" + (n > 1 ? "s" : "") + ")" : "";
@@ -1896,9 +2195,14 @@ function lignesParFamille(lignes) {
     etat.selection.clear(); etat.pathologiesChoisies = []; etat.individuelles = []; etat.editions = {};
     etat.durees = {}; etat.examensChoisis.clear(); etat.origineExamens.clear(); etat.certificatsChoisis = []; etat.saisiesCertificats = {};
     etat.active = null; etat.sections = {};
-    $("parcourir").open = true;
+    $("parcourir").open = true; $("parcourir-medicaments").open = false;
     $("opt-qsp").value = ""; majResumeReglages();
+    etat.mesures = {}; etat.onglet = "medicaments";
+    $("poids").value = ""; $("age").value = ""; $("age-unite").value = "ans"; $("opt-conseils").checked = false;
+    $("recherche").value = ""; fermerSuggestions(); afficherSurface(); afficherTranche();
     rendre();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    $("poids").focus({ preventScroll: true });
   });
 
   function bandeau(niveau, texte) { $("bandeaux").append(el("div", { class: "bandeau " + niveau, text: texte })); }
@@ -1914,6 +2218,7 @@ function lignesParFamille(lignes) {
     etat.liees = indexLiees(etat.lignes);
     for (const l of etat.lignes) l.liees = Array.from(etat.liees.get(l.id) || []);
     etat.nomsParId = new Map(etat.lignes.map((l) => [l.id, l.nom]));
+    etat.autoIds = new Set(etat.lignes.filter((l) => l.ajoutAuto === true).map((l) => l.id));
     etat.examens = (json.examens || []).filter((x) => x && x.id && x.ligne);
     etat.pathologies = indexPathologies(etat.lignes, json.pathologies, etat.examens);
     etat.packs = (json.packs || []).filter((x) => x && x.id && (x.lignes || []).length);

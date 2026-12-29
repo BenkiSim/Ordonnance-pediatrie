@@ -21,7 +21,8 @@ const NOMS = ["arrondirAuPas", "calculerDose", "genererTexteLigne", "construireO
   "fichesPdfChoisies", "htmlFiche", "fusionnerEdition", "nomAffiche", "surfaceCorporelle", "aDuree", "optionsDuree", "dureeChoisie",
   "remplacerJours", "dureeLigneJours", "texteDuree", "genererCertificat", "ajouterJours", "formatDate", "lireDateISO", "estMateriel", "aBesoinDuPoids", "filtrerPoids",
   "lignesARetirer", "pathologiesParCategorie", "rechercherLignes", "lignesParFamille", "aGraduationKg", "dosePoids",
-  "TITRE_CONSEILS", "MENTION_HORS_AMM", "PREFIXE_CONSIGNES", "NOMS_UNITES", "GROUPES_BIOLOGIE", "TYPES_EXAMENS"];
+  "mesureChoisie", "texteCuillere", "volumeSeringue", "ageEnMois", "trancheAge", "bornesAgeAMM", "statutAge",
+  "lignesAjouteesAuto", "lignesARetirerAvec", "pointsDuTexte", "TITRE_CONSEILS", "MENTION_HORS_AMM", "PREFIXE_CONSIGNES", "NOMS_UNITES", "GROUPES_BIOLOGIE", "TYPES_EXAMENS"];
 vm.runInContext(html.slice(debut, fin) + "\n;globalThis.__ = { " + NOMS.join(", ") + " };", ctx);
 const M = ctx.__;
 
@@ -364,6 +365,84 @@ test("Fiches : texte et PDF, noms de fichiers sûrs", () => {
   const pdf = M.fichesPdfValides([{ titre: "A", fichier: "a.pdf" }, { titre: "B", fichier: "../b.pdf" }, { titre: "C", fichier: "c.doc" }, { fichier: "d.pdf" }]);
   assert.deepEqual(pdf.map((x) => x.titre), ["A"]);
   assert.deepEqual(M.fichesPdfChoisies(["fievre"], [{ titre: "F", fichier: "f.pdf", pathologies: ["Fièvre"] }]).map((x) => x.titre), ["F"]);
+});
+
+// ---------- Âge, cuillère-mesure, seringues, ajouts automatiques ----------
+const amox = { id: "amox", nom: "Amoxicilline", molecule: "amoxicilline", famille: "1. Anti-infectieux",
+  ligne: "Clamoxyl 500 mg/5 mL (amoxicilline) poudre pour suspension buvable : {mL} mL matin et soir pendant {jours} jours",
+  doseMgKg: 80, prises: 2, concentration: 100, arrondi: 0.5, doseMax: 3000, duree: 5, cuillereMl: 5, cuillereGraduationMl: 2.5, statut: "Validée" };
+
+test("Cuillère-mesure : dose arrondie à la demi-cuillère et texte", () => {
+  const c = M.calculerDose(amox, 12.5, "cuillere");
+  assert.equal(c.quantite, 1);
+  assert.equal(c.mgFinal, 500);
+  assert.ok(M.genererTexteLigne(amox, c, 5).includes(" : 1 cuillère-mesure (5 mL) matin et soir pendant 5 jours"));
+  assert.equal(M.texteCuillere(1.5, 5), "1 cuillère-mesure et demie (7,5 mL)");
+  assert.equal(M.texteCuillere(0.5, 5), "1/2 cuillère-mesure (2,5 mL)");
+  assert.equal(M.texteCuillere(2, 5), "2 cuillères-mesure (10 mL)");
+});
+
+test("Cuillère-mesure : proposée si l'arrondi reste à 10 % au plus, sinon mL ; le choix l'emporte", () => {
+  assert.equal(M.mesureChoisie(amox, 12.5, {}), "cuillere");
+  assert.equal(M.mesureChoisie(amox, 9, {}), "mL");
+  assert.equal(M.mesureChoisie(amox, 9, { amox: "cuillere" }), "cuillere");
+  assert.equal(M.mesureChoisie(F.para, 12, {}), null);
+});
+
+test("Seringue graduée ajoutée pour les prises en mL, pas pour la cuillère", () => {
+  const enMl = ord([amox], 9, { seringues: true, mesures: { amox: "mL" } }).texte;
+  assert.ok(enMl.includes("Seringue pour administration orale (pipette) graduée de 5 mL : 1"), enMl);
+  assert.ok(ord([amox], 20, { seringues: true, mesures: { amox: "mL" } }).texte.includes("graduée de 10 mL"));
+  assert.ok(!ord([amox], 12.5, { seringues: true }).texte.includes("Seringue"));
+});
+
+test("Cuillère-mesure : la précaution sur la seringue est retirée", () => {
+  const l = Object.assign({}, amox, { consignes: "Bien agiter. Mesurer la dose avec une seringue graduée en mL." });
+  const t = ord([l], 12.5).texte;
+  assert.ok(t.includes("Bien agiter.") && !/seringue graduée en mL/.test(t), t);
+});
+
+test("Âge : tranche, bornes de l'AMM et statut de la ligne", () => {
+  assert.equal(M.trancheAge(M.ageEnMois("10", "jours")), "Nouveau-né");
+  assert.equal(M.trancheAge(M.ageEnMois("18", "mois")), "Nourrisson");
+  assert.equal(M.trancheAge(M.ageEnMois("3", "ans")), "Enfant");
+  assert.equal(M.trancheAge(M.ageEnMois("12", "ans")), "Adolescent");
+  assert.equal(M.ageEnMois("", "ans"), null);
+  const b = (t) => { const r = M.bornesAgeAMM(t); return r && [r.min, r.max]; };
+  assert.deepEqual(Array.from(b("dès 12 ans")), [144, null]);
+  assert.deepEqual(Array.from(b("plus de 30 mois")), [30, null]);
+  assert.deepEqual(Array.from(b("de 6 mois à 8 ans")), [6, 108]);
+  assert.deepEqual(Array.from(b("moins de 3 ans (à vérifier)")), [0, 36]);
+  assert.deepEqual(Array.from(b("dès le nouveau-né à terme")), [0, null]);
+  assert.equal(b("à partir de 27 kg"), null);
+  assert.equal(b("de 3 à 26 kg"), null);
+  const l = { ageAMM: "dès 6 ans", ages: ["Enfant", "Adolescent"] };
+  assert.equal(M.statutAge(l, 48).amm, true);
+  assert.equal(M.statutAge(l, 96), null);
+  assert.equal(M.statutAge({ ages: ["Adolescent"] }, 48).amm, false);
+  assert.equal(M.statutAge(l, null), null);
+});
+
+test("Âge hors AMM : ligne prescrite avec une alerte", () => {
+  const l = Object.assign({}, F.para, { ageAMM: "dès 6 ans" });
+  assert.ok(ord([l], 14, { ageMois: 36 }).alertes.some((a) => /hors AMM à cet âge/.test(a.texte)));
+});
+
+test("Ajouts automatiques : le SRO ne coche pas le racécadotril, l'inverse oui", () => {
+  const parId = new Map([["sro", { id: "sro", ajoutAuto: true }], ["rac", { id: "rac" }]]);
+  const liees = M.indexLiees([{ id: "rac", liees: ["sro"] }, { id: "sro" }]);
+  assert.deepEqual(Array.from(M.lignesAjouteesAuto("sro", parId, liees)), []);
+  assert.deepEqual(Array.from(M.lignesAjouteesAuto("rac", parId, liees)), ["sro"]);
+  const sel = new Map([["sro", null], ["rac", null]]);
+  assert.deepEqual(Array.from(M.lignesARetirerAvec("rac", sel, parId, liees)), ["rac", "sro"]);
+  assert.deepEqual(Array.from(M.lignesARetirerAvec("sro", sel, parId, liees)), ["sro"]);
+});
+
+test("Points à compléter : valeurs manquantes et espaces réservés, hors identité", () => {
+  assert.equal(M.pointsDuTexte("- Amoxicilline : ? mL pendant ? jours").length, 1);
+  assert.deepEqual(Array.from(M.pointsDuTexte("Attelle, côté [droit ou gauche]")), ["À préciser dans le texte : [droit ou gauche]"]);
+  assert.equal(M.pointsDuTexte("Je soussigné [nom du médecin], [nom et prénom de l'enfant], [date de naissance]").length, 0);
+  assert.ok(ord([Object.assign({}, amox, { duree: undefined })], 10).aCompleter.some((x) => x.startsWith("Durée à choisir")));
 });
 
 // ---------- Données publiées ----------

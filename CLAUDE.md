@@ -31,6 +31,16 @@ Module d'aide à la prescription inspiré du module d'ordonnance de dermatologie
 
 Familles : 1 Anti-infectieux, 2 Antalgiques et antipyrétiques, 3 Respiratoire et anti-allergiques, 4 Corticoïdes, 5 Digestif, 6 Soins locaux, 7 Matériel et dispositifs (ordonnance de matériel séparée par défaut), 8 Conseils (en fin d'ordonnance sous « Conseils : »).
 
+## Comportement de l'interface
+
+- Trois onglets : Médicaments (défaut), Bilans, Certificats. Poids, âge et « Tout nettoyer » sont communs.
+- Âge saisi (jours, mois, ans) : les lignes hors AMM (texte `ageAMM`) ou hors tranche (`ages`) restent prescriptibles mais grisées ; les actions groupées (packs, traitement de base) les sautent.
+- `ajoutAuto` (Notion : « Ajout automatique avec les lignes liées ») : seule une ligne liée ainsi marquée est cochée automatiquement (SRO, macrogol, chambre).
+- `cuillereMl`, `cuillereGraduationMl` : prescription possible en cuillères-mesure ; par défaut si l'arrondi reste à 10 % au plus.
+- Prise buvable écrite en mL : une seringue graduée de taille adaptée est ajoutée à l'ordonnance (réglage).
+- Interrupteur « Conseils » (désactivé par défaut) : précautions de prise et conseils des pathologies choisies.
+- Avant copie, les durées non choisies, « ? » et espaces `[...]` sont signalés.
+
 ## Examens
 
 `id`, `nom`, `type` (Biologie, Imagerie, Kinésithérapie, Soins infirmiers, Autre examen), `ligne`, `groupe` (cadre diagnostique : un bouton ajoute tout le cadre), `pathologies`, `ordre`. Les prélèvements sanguins s'écrivent `Prélèvement sanguin : analyse, analyse` : ils sont fusionnés et rangés par groupe biologique (`GROUPES_BIOLOGIE`). Chaque analyse doit être reconnue par un groupe (vérifié par les tests).
