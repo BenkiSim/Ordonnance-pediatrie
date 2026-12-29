@@ -542,6 +542,7 @@
         "Enfant"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "pas d'âge minimal au RCP",
       "remboursement": "À vérifier",
       "consignes": "Bien boire pendant le traitement.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
@@ -574,6 +575,7 @@
         "Enfant"
       ],
       "statutAMM": "AMM selon l indication",
+      "ageAMM": "pas d'âge minimal au RCP",
       "remboursement": "À vérifier",
       "consignes": "Bien boire pendant le traitement. Mesurer avec une seringue pour administration orale.",
       "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
@@ -607,6 +609,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM selon l indication",
+      "ageAMM": "pas d'âge minimal au RCP",
       "remboursement": "À vérifier",
       "consignes": "Bien boire pendant le traitement.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
@@ -639,6 +642,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM selon l indication",
+      "ageAMM": "pas d'âge minimal au RCP",
       "remboursement": "À vérifier",
       "consignes": "Bien boire pendant le traitement.",
       "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
@@ -667,10 +671,12 @@
         "Adolescent"
       ],
       "statutAMM": "AMM selon l indication",
+      "ageAMM": "18 ans et plus",
       "remboursement": "À vérifier",
       "consignes": "Bien boire pendant le traitement. Réévaluer à la fin du traitement.",
       "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
       "statut": "À valider",
+      "aVerifier": "Le RCP Zovirax suspension ne mentionne le traitement suppressif des récurrences que chez l'adulte : usage hors AMM chez l'enfant.",
       "pathologies": [
         "Herpès labial récurrent et faux panaris"
       ]
@@ -731,11 +737,12 @@
         "Adolescent"
       ],
       "statutAMM": "AMM selon l indication",
+      "ageAMM": "18 ans et plus",
       "remboursement": "À vérifier",
       "consignes": "Bien boire pendant le traitement.",
       "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
       "statut": "À valider",
-      "aVerifier": "Chez l'immunocompétent, seulement si atteinte faciale ou ophtalmique, très douloureuse ou sur plusieurs dermatomes. Formes sévères ou ophtalmiques : voie IV à discuter et suivi ophtalmologique.",
+      "aVerifier": "Le RCP Zovirax suspension n'indique le zona que chez l'adulte : usage hors AMM chez l'enfant. Chez l'immunocompétent, seulement si atteinte faciale ou ophtalmique, très douloureuse ou sur plusieurs dermatomes. Formes sévères ou ophtalmiques : voie IV à discuter et suivi ophtalmologique.",
       "pathologies": [
         "Zona"
       ]
@@ -786,6 +793,7 @@
         "Adolescent"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "pas d'âge minimal au RCP",
       "remboursement": "À vérifier",
       "consignes": "Ne jamais associer deux collyres antibiotiques.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
@@ -820,6 +828,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "bilan": "Fonction rénale avant traitement.",
       "source": "Trousseau nov. 2026, pyélonéphrite : amikacine 15 mg/kg/j en 1 IVL (max 1 g/j) si antécédent de PNA à BLSE (amikacine S), uropathie sévère, moins de 3 mois ou déficit immunitaire (avec la ceftriaxone)",
       "statut": "À valider",
@@ -880,6 +889,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès 1 mois",
       "remboursement": "Remboursé",
       "consignes": "À prendre en début de repas.",
       "source": "Trousseau nov. 2026, relais de pyélonéphrite : si tazocilline S, amoxicilline-acide clavulanique (1,5 dose-poids toutes les 12 heures) avec céfixime en 2 prises",
@@ -915,6 +925,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès 1 mois",
       "remboursement": "Remboursé",
       "consignes": "À prendre en début de repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
@@ -950,6 +961,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès 1 mois",
       "remboursement": "Remboursé",
       "consignes": "À prendre en début de repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
@@ -986,6 +998,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès 1 mois",
       "remboursement": "Remboursé",
       "consignes": "À prendre en début de repas.",
       "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
@@ -1022,6 +1035,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès 1 mois",
       "remboursement": "Remboursé",
       "consignes": "À prendre en début de repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
@@ -1057,6 +1071,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès 1 mois",
       "remboursement": "Remboursé",
       "consignes": "À prendre en début de repas.",
       "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
@@ -1094,6 +1109,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès 1 mois",
       "remboursement": "Remboursé",
       "consignes": "À prendre en début de repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
@@ -1128,6 +1144,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès 1 mois",
       "remboursement": "Remboursé",
       "consignes": "À prendre en début de repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
@@ -1163,6 +1180,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "remboursement": "Remboursé",
       "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
@@ -1196,6 +1214,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "remboursement": "Remboursé",
       "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
       "source": "Mémo infectio pédiatrique (GPIP) ; Trousseau, antibiothérapie",
@@ -1231,6 +1250,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "remboursement": "Remboursé",
       "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
@@ -1265,6 +1285,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "remboursement": "Remboursé",
       "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
       "source": "Mémo infectio pédiatrique (GPIP)",
@@ -1301,6 +1322,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "remboursement": "Remboursé",
       "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
@@ -1337,6 +1359,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "remboursement": "Remboursé",
       "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
       "source": "Trousseau nov. 2026, relais de pyélonéphrite : amoxicilline 100 mg/kg/j en 3 prises ; aussi en traitement initial si cocci Gram positif en chaînette (entérocoque)",
@@ -1371,6 +1394,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "remboursement": "Remboursé",
       "consignes": "Mesurer la dose avec une seringue pour administration orale graduée en mL.",
       "source": "Mémo infectio pédiatrique (GPIP)",
@@ -1427,6 +1451,7 @@
         "Adolescent"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "dès la naissance",
       "remboursement": "À vérifier",
       "consignes": "Si le test à la fluorescéine est positif (kératite, érosion), ou après gaz lacrymogène. Tout corps étranger non retiré par le lavage est adressé en ophtalmologie.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
@@ -1462,11 +1487,12 @@
         "Adolescent"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "à partir de 3 ans",
       "remboursement": "Remboursé",
       "consignes": "À prendre en une prise par jour, en dehors des repas.",
       "source": "Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
-      "aVerifier": "Seringue de 12,5 mL graduée en kg tous les 0,5 kg (notice) : graduation = poids pour 20 mg/kg/j ; au-delà de 25 kg, graduation « 25 kg » = 500 mg.",
+      "aVerifier": "La fiche de la base publique indique ZITHROMAX 40 mg/mL à partir de 3 ans. Seringue de 12,5 mL graduée en kg tous les 0,5 kg (notice) : graduation = poids pour 20 mg/kg/j ; au-delà de 25 kg, graduation « 25 kg » = 500 mg.",
       "pathologies": [
         "Angine"
       ]
@@ -1497,11 +1523,12 @@
         "Adolescent"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "à partir de 3 ans",
       "remboursement": "Remboursé",
       "consignes": "À prendre en une prise par jour, en dehors des repas.",
       "source": "Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
-      "aVerifier": "Posologie différente chez le nouveau-né de moins de 1 mois, non couverte par cette ligne. Seringue graduée en kg tous les 0,5 kg (notice) : graduation = poids pour 20 mg/kg/j ; au-delà de 25 kg, graduation « 25 kg » = 500 mg.",
+      "aVerifier": "La fiche de la base publique indique ZITHROMAX 40 mg/mL à partir de 3 ans : avant cet âge, usage hors AMM. Posologie différente chez le nouveau-né de moins de 1 mois, non couverte par cette ligne. Seringue graduée en kg tous les 0,5 kg (notice) : graduation = poids pour 20 mg/kg/j ; au-delà de 25 kg, graduation « 25 kg » = 500 mg.",
       "pathologies": [
         "Coqueluche"
       ]
@@ -1533,11 +1560,12 @@
         "Enfant"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "à partir de 3 ans",
       "remboursement": "Remboursé",
       "consignes": "À prendre en une prise par jour, en dehors des repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Dose maximale de 500 mg/j non précisée par Trousseau pour cette indication ; indication hors du cadre habituel de l'AMM à confirmer. Seringue graduée en kg tous les 0,5 kg (notice).",
+      "aVerifier": "La fiche de la base publique indique ZITHROMAX 40 mg/mL à partir de 3 ans. Dose maximale de 500 mg/j non précisée par Trousseau pour cette indication ; indication hors du cadre habituel de l'AMM à confirmer. Seringue graduée en kg tous les 0,5 kg (notice).",
       "pathologies": [
         "Érythème migrant"
       ]
@@ -1568,11 +1596,12 @@
         "Adolescent"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "à partir de 3 ans",
       "remboursement": "Remboursé",
       "consignes": "À prendre en une prise par jour, en dehors des repas.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Mémo infectio pédiatrique (GPIP)",
       "statut": "À valider",
-      "aVerifier": "Trousseau nov. 2026 place la clarithromycine en 1re intention et l'azithromycine en alternative. Seringue graduée en kg tous les 0,5 kg (notice) : graduation = poids pour 20 mg/kg/j ; au-delà de 25 kg, graduation « 25 kg » = 500 mg.",
+      "aVerifier": "La fiche de la base publique indique ZITHROMAX 40 mg/mL à partir de 3 ans. Trousseau nov. 2026 place la clarithromycine en 1re intention et l'azithromycine en alternative. Seringue graduée en kg tous les 0,5 kg (notice) : graduation = poids pour 20 mg/kg/j ; au-delà de 25 kg, graduation « 25 kg » = 500 mg.",
       "pathologies": [
         "Pneumonie atypique"
       ]
@@ -1676,6 +1705,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès 1 mois",
       "remboursement": "Remboursé",
       "consignes": "Contre-indiqué en cas d'allergie vraie aux céphalosporines.",
       "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
@@ -1712,6 +1742,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès 1 mois",
       "remboursement": "Remboursé",
       "consignes": "Contre-indiqué en cas d'allergie vraie aux céphalosporines.",
       "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
@@ -1749,6 +1780,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès 1 mois",
       "remboursement": "Remboursé",
       "consignes": "Contre-indiqué en cas d'allergie vraie aux céphalosporines.",
       "source": "Trousseau, antibiothérapie ; Mémo infectio pédiatrique (GPIP)",
@@ -1782,6 +1814,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "remboursement": "Remboursé",
       "consignes": "Ne pas injecter avec une solution contenant du calcium.",
       "source": "Trousseau nov. 2026, pyélonéphrite : ceftriaxone 50 mg/kg/j en 1 injection (max 2 g/j) si plus de 3 mois en bon état général avec fièvre mal tolérée, fièvre de plus de 5 jours, vomissements ou antécédent d'infection urinaire",
@@ -2130,6 +2163,7 @@
         "Enfant"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "remboursement": "À vérifier",
       "consignes": "Donner de préférence au cours d'un repas.",
       "source": "Perfectionnement en Pédiatrie 2020, tableau III",
@@ -2156,6 +2190,7 @@
         "Enfant"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "remboursement": "À vérifier",
       "consignes": "Donner de préférence au cours d'un repas.",
       "source": "Perfectionnement en Pédiatrie 2020, tableau III",
@@ -2184,6 +2219,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "remboursement": "À vérifier",
       "consignes": "Donner de préférence au cours d'un repas.",
       "source": "Perfectionnement en Pédiatrie 2020, tableau III",
@@ -2210,6 +2246,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "remboursement": "À vérifier",
       "consignes": "Prendre de préférence au cours d'un repas.",
       "source": "Perfectionnement en Pédiatrie 2020, tableau III",
@@ -2237,6 +2274,7 @@
         "Enfant"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "à partir de 1 an",
       "remboursement": "À vérifier",
       "source": "Perfectionnement en Pédiatrie 2020, tableau III",
       "statut": "À valider",
@@ -2262,6 +2300,7 @@
         "Enfant"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "à partir de 1 an",
       "remboursement": "À vérifier",
       "source": "Perfectionnement en Pédiatrie 2020, tableau III",
       "statut": "À valider",
@@ -2288,6 +2327,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "à partir de 1 an",
       "remboursement": "À vérifier",
       "source": "Perfectionnement en Pédiatrie 2020, tableau III",
       "statut": "À valider",
@@ -2313,6 +2353,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "à partir de 1 an",
       "remboursement": "À vérifier",
       "source": "Perfectionnement en Pédiatrie 2020, tableau III",
       "statut": "À valider",
@@ -2343,6 +2384,7 @@
         "Nourrisson"
       ],
       "statutAMM": "AMM selon l indication",
+      "ageAMM": "à partir de 1 an",
       "remboursement": "À vérifier",
       "source": "Perfectionnement en Pédiatrie 2020, tableaux II et III",
       "statut": "À valider",
@@ -2373,6 +2415,7 @@
         "Nourrisson"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "dès la naissance",
       "remboursement": "À vérifier",
       "consignes": "Donner de préférence au cours d'un repas.",
       "source": "Perfectionnement en Pédiatrie 2020, tableau III ; RCP Tamiflu (seringue de 3 mL graduée en 0,1 mL)",
@@ -2400,6 +2443,7 @@
         "Adolescent"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "pas d'âge minimal au RCP",
       "remboursement": "À vérifier",
       "consignes": "Colore les larmes en orange ; retirer les lentilles. Ne jamais associer deux collyres antibiotiques.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
@@ -2510,6 +2554,7 @@
         "Adolescent"
       ],
       "statutAMM": "Hors AMM",
+      "ageAMM": "à partir de 12 ans",
       "remboursement": "À vérifier",
       "consignes": "Bien boire pendant le traitement.",
       "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
@@ -2568,11 +2613,12 @@
         "Enfant"
       ],
       "statutAMM": "Hors AMM",
+      "ageAMM": "18 ans et plus",
       "remboursement": "À vérifier",
       "consignes": "Bien boire pendant le traitement.",
       "source": "Antiviraux chez l'enfant en pratique de ville, Perfectionnement en Pédiatrie 2020 (doi 10.1016/j.perped.2020.03.009)",
       "statut": "À valider",
-      "aVerifier": "20 mg/kg par prise (max 1000 mg) : l'arrondi au comprimé de 500 mg peut s'écarter de la dose cible.",
+      "aVerifier": "Le RCP Zelitrex n'indique le zona que chez l'adulte, et n'établit rien avant 12 ans. 20 mg/kg par prise (max 1000 mg) : l'arrondi au comprimé de 500 mg peut s'écarter de la dose cible.",
       "pathologies": [
         "Zona"
       ]
@@ -2859,6 +2905,7 @@
         "Adolescent"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "à partir de 30 kg (selon la spécialité)",
       "remboursement": "À vérifier",
       "consignes": "Pas en cas de varicelle, de déshydratation ou de pneumopathie ; ne pas associer à un autre anti-inflammatoire ni à l'aspirine.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
@@ -3061,6 +3108,7 @@
         "Adolescent"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "à partir de 6 mois",
       "remboursement": "À vérifier",
       "conditions": [
         "Ordonnance sécurisée"
@@ -3496,6 +3544,7 @@
         "Adolescent"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "à partir de 2 ans",
       "remboursement": "À vérifier",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
@@ -3524,11 +3573,12 @@
         "Adolescent"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "18 ans et plus",
       "remboursement": "À vérifier",
       "consignes": "Utile en cas de vomissements.",
       "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
       "statut": "À valider",
-      "aVerifier": "AP-HM donne 3 suppositoires par jour sans préciser d'âge : posologie adulte probable, âge minimal à vérifier ; ligne limitée à l'adolescent par prudence. Remboursement à vérifier.",
+      "aVerifier": "ALERTE : le RCP du Spasfon suppositoire le réserve à l'adulte (« ce dosage n'est pas adapté à l'enfant »). La ligne est classée Adolescent : à retirer ou à confirmer. Remboursement à vérifier.",
       "pathologies": [
         "Douleur aiguë",
         "Gastro-entérite aiguë",
@@ -4153,11 +4203,12 @@
         "Adolescent"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "à partir de 1 an",
       "remboursement": "Remboursé",
       "consignes": "Rincer la bouche après chaque prise.",
       "source": "GINA 2024 (dose moyenne de corticoïde inhalé : plus de 200 à 500 µg/j de fluticasone de 6 à 11 ans)",
       "statut": "À valider",
-      "aVerifier": "Âge AMM du dosage 125 µg non vérifié (possiblement réservé à l'adolescent et l'adulte). Avis spécialisé conseillé avant de passer à la dose moyenne chez l'enfant.",
+      "aVerifier": "Âge d'après la posologie pédiatrique citée sur la fiche Flixotide 125 de la base publique (enfant de 1 à 4 ans) : à confirmer pour ce dosage. Avis spécialisé conseillé avant de passer à la dose moyenne chez l'enfant.",
       "pathologies": [
         "Asthme, traitement de fond"
       ]
@@ -4232,6 +4283,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "à partir de 10 kg",
       "remboursement": "Remboursé",
       "consignes": "Contre-indication relative en cas de varicelle ou de drépanocytose.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; Protocoles des urgences pédiatriques de la Timone",
@@ -4265,6 +4317,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "à partir de 10 kg",
       "remboursement": "Remboursé",
       "consignes": "Contre-indiqué en cas de varicelle ou de drépanocytose.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
@@ -4360,11 +4413,12 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "à partir de 12 ans",
       "remboursement": "À vérifier",
       "consignes": "À distance des autres médicaments (2 heures).",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Trousseau nov. 2026 donne « 1 sachet ou 5 mL » : un sachet contient 10 mL, soit le double ; dose selon l'âge (réduite avant 18 mois) et remboursement à vérifier.",
+      "aVerifier": "ALERTE : le RCP de GAVISCON suspension buvable (flacon) réserve la posologie à l'adulte et à l'enfant de plus de 12 ans ; avant, voir Gaviscon Nourrissons (jusqu'à 6 ans). Trousseau nov. 2026 donne « 1 sachet ou 5 mL » : un sachet contient 10 mL, soit le double ; remboursement à vérifier.",
       "pathologies": [
         "Épigastralgies"
       ]
@@ -4419,6 +4473,7 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "à partir de 1 an",
       "remboursement": "À vérifier",
       "consignes": "Réservé au reflux de l'enfant avec pyrosis, épigastralgies ou cassure pondérale ; avis gastro-pédiatrique si échec après une semaine.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
@@ -4696,11 +4751,12 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "à partir de 13 kg",
       "remboursement": "À vérifier",
       "consignes": "En complément du soluté de réhydratation orale, jamais à sa place.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026) ; RCP",
       "statut": "À valider",
-      "aVerifier": "Trousseau nov. 2026 : prescription non systématique. Posologie de 1,5 mg/kg par prise 3 fois par jour, seuil de 13 kg et durée maximale de 7 jours repris du RCP de mémoire, à vérifier. Au-delà de 27 kg, la ligne donne 2 sachets par prise. Remboursement à vérifier.",
+      "aVerifier": "Trousseau nov. 2026 : prescription non systématique. Seuil de 13 kg et 1,5 mg/kg par prise, 3 prises au plus par jour : conformes au RCP. Au-delà de 27 kg, la ligne donne 2 sachets par prise. Remboursement à vérifier.",
       "pathologies": [
         "Gastro-entérite aiguë"
       ],
@@ -4778,6 +4834,7 @@
         "Adolescent"
       ],
       "statutAMM": "À vérifier",
+      "ageAMM": "à partir de 1 an",
       "remboursement": "À vérifier",
       "consignes": "Pas de piscine ni de baignade pendant 7 à 10 jours.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
@@ -4856,10 +4913,11 @@
         "Adolescent"
       ],
       "statutAMM": "AMM",
+      "ageAMM": "à partir de 1 an",
       "remboursement": "À vérifier",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Durée non précisée par Trousseau ; composition, âge minimal et remboursement à vérifier.",
+      "aVerifier": "ALERTE : un RCP de DACRYOSERUM (copie ancienne du site mobile de la base publique) le contre-indique avant 12 mois et le limite avant 30 mois : à confirmer sur le RCP en vigueur. Durée non précisée par Trousseau ; remboursement à vérifier.",
       "pathologies": [
         "Conjonctivite",
         "Corps étranger ou érosion superficielle de l'œil"
@@ -4886,7 +4944,7 @@
       "consignes": "Utilisable même si le tympan est perforé (contrairement au Polydexa et aux autres aminosides, contre-indiqués). Tiédir l'unidose dans la main avant l'instillation. Pas de piscine ni de baignade pendant 7 à 10 jours.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "Âge minimal de l'AMM chez l'enfant et remboursement à vérifier. Trousseau nov. 2026 le propose aussi dans l'otorrhée simple sans fièvre et sur aérateur.",
+      "aVerifier": "ALERTE : le RCP d'Oflocet auriculaire indique les otorrhées (aérateur, évidement, otite chronique à tympan ouvert) et précise qu'aucune étude n'a été menée dans l'otite externe. Âge minimal de l'AMM chez l'enfant et remboursement à vérifier. Trousseau nov. 2026 le propose aussi dans l'otorrhée simple sans fièvre et sur aérateur.",
       "pathologies": [
         "Otite externe"
       ]
