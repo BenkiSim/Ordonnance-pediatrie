@@ -5862,7 +5862,7 @@
       "id": "acido-sang",
       "nom": "Bilan sanguin de l'acidocétose",
       "type": "Biologie",
-      "ligne": "Prélèvement sanguin : glycémie, cétonémie, gaz du sang veineux, ionogramme sanguin, urée, créatinine, phosphore, calcium",
+      "ligne": "Prélèvement sanguin : glycémie, cétonémie, gaz du sang veineux, ionogramme sanguin, urée, créatinine, phosphore, calcium, NFS",
       "pathologies": [
         "Acidocétose diabétique"
       ],
@@ -5871,10 +5871,23 @@
       "groupe": "Acidocétose diabétique"
     },
     {
+      "id": "acido-ecg",
+      "nom": "Acidocétose diabétique : ECG",
+      "type": "Autre examen",
+      "ligne": "Électrocardiogramme",
+      "pathologies": [
+        "Acidocétose diabétique"
+      ],
+      "ordre": 70,
+      "statut": "À valider",
+      "groupe": "Acidocétose diabétique",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
       "id": "anemie-sang",
       "nom": "Bilan sanguin de l'anémie",
       "type": "Biologie",
-      "ligne": "Prélèvement sanguin : NFS, plaquettes, réticulocytes, frottis sanguin, ferritine, CRP",
+      "ligne": "Prélèvement sanguin : NFS, plaquettes, réticulocytes, frottis sanguin, ferritine, CRP, créatinine, ASAT, ALAT, bilirubine totale",
       "pathologies": [
         "Anémie"
       ],
@@ -5946,6 +5959,19 @@
       "groupe": "Boiterie non fébrile"
     },
     {
+      "id": "cassure-sang",
+      "nom": "Cassure pondérale : sang",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : NFS, VS, CRP, glycémie, ionogramme sanguin, urée, créatinine, calcium, phosphore, ASAT, ALAT, albumine, préalbumine, ferritine, vitamine B9, vitamine B12, IgA anti-transglutaminase, IgA totales",
+      "pathologies": [
+        "Cassure pondérale"
+      ],
+      "ordre": 10,
+      "statut": "À valider",
+      "groupe": "Cassure pondérale",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
       "id": "coq-pcr",
       "nom": "PCR coqueluche",
       "type": "Biologie",
@@ -6009,6 +6035,71 @@
       "groupe": "Douleur abdominale aiguë"
     },
     {
+      "id": "thorax-sang",
+      "nom": "Douleur thoracique ou myocardite : sang",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : troponine, BNP, CPK, CRP, NFS, ionogramme sanguin, urée, créatinine, D-dimères",
+      "pathologies": [
+        "Douleur thoracique ou suspicion de myocardite"
+      ],
+      "ordre": 10,
+      "statut": "À valider",
+      "groupe": "Douleur thoracique ou suspicion de myocardite",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "thorax-ecg",
+      "nom": "Douleur thoracique ou myocardite : ECG",
+      "type": "Autre examen",
+      "ligne": "Électrocardiogramme",
+      "pathologies": [
+        "Douleur thoracique ou suspicion de myocardite"
+      ],
+      "ordre": 70,
+      "statut": "À valider",
+      "groupe": "Douleur thoracique ou suspicion de myocardite",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "thorax-ett",
+      "nom": "Douleur thoracique ou myocardite : ETT",
+      "type": "Autre examen",
+      "ligne": "Échocardiographie transthoracique",
+      "pathologies": [
+        "Douleur thoracique ou suspicion de myocardite"
+      ],
+      "ordre": 71,
+      "statut": "À valider",
+      "groupe": "Douleur thoracique ou suspicion de myocardite",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "dac-sang",
+      "nom": "Douleurs abdominales chroniques : sang",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : NFS, ionogramme sanguin, urée, créatinine, ASAT, ALAT, lipase, albumine, calcium, CRP, VS, IgA anti-transglutaminase, IgA totales",
+      "pathologies": [
+        "Douleurs abdominales chroniques"
+      ],
+      "ordre": 10,
+      "statut": "À valider",
+      "groupe": "Douleurs abdominales chroniques",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "palu-sang",
+      "nom": "Paludisme : sang",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : NFS, frottis-goutte épaisse, ionogramme sanguin, créatinine, bilirubine totale, glycémie",
+      "pathologies": [
+        "Fièvre au retour de zone de paludisme"
+      ],
+      "ordre": 10,
+      "statut": "À valider",
+      "groupe": "Fièvre au retour de zone de paludisme",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
       "id": "fn3-sang",
       "nom": "Bilan sanguin de la fièvre avant 3 mois",
       "type": "Biologie",
@@ -6035,10 +6126,75 @@
       "source": "Protocoles des urgences pédiatriques de Trousseau"
     },
     {
+      "id": "hematurie-sang",
+      "nom": "Hématurie : sang",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : NFS, plaquettes, TP, TCA, ionogramme sanguin, urée, créatinine, albumine, protidémie, calcium, phosphore",
+      "pathologies": [
+        "Hématurie"
+      ],
+      "ordre": 10,
+      "statut": "À valider",
+      "groupe": "Hématurie",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "hematurie-ecbu",
+      "nom": "Hématurie : ECBU",
+      "type": "Biologie",
+      "ligne": "Bandelette urinaire et ECBU avec antibiogramme",
+      "pathologies": [
+        "Hématurie"
+      ],
+      "ordre": 20,
+      "statut": "À valider",
+      "groupe": "Hématurie",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "hematurie-prot",
+      "nom": "Hématurie : protéinurie",
+      "type": "Biologie",
+      "ligne": "Protéinurie et créatininurie sur échantillon",
+      "pathologies": [
+        "Hématurie"
+      ],
+      "ordre": 21,
+      "statut": "À valider",
+      "groupe": "Hématurie",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "hematurie-cau",
+      "nom": "Hématurie : calciurie",
+      "type": "Biologie",
+      "ligne": "Calciurie sur échantillon",
+      "pathologies": [
+        "Hématurie"
+      ],
+      "ordre": 22,
+      "statut": "À valider",
+      "groupe": "Hématurie",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "hematurie-echo",
+      "nom": "Hématurie : échographie",
+      "type": "Imagerie",
+      "ligne": "Échographie rénale et des voies urinaires",
+      "pathologies": [
+        "Hématurie"
+      ],
+      "ordre": 60,
+      "statut": "À valider",
+      "groupe": "Hématurie",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
       "id": "hemolyse-sang",
       "nom": "Bilan d'hémolyse",
       "type": "Biologie",
-      "ligne": "Prélèvement sanguin : NFS, réticulocytes, LDH, haptoglobine, bilirubine totale et libre, test de Coombs direct, groupe sanguin, rhésus, RAI",
+      "ligne": "Prélèvement sanguin : NFS, réticulocytes, frottis sanguin, LDH, haptoglobine, bilirubine totale et libre, test de Coombs direct, groupe sanguin, rhésus, RAI",
       "pathologies": [
         "Hémolyse"
       ],
@@ -6050,7 +6206,7 @@
       "id": "ictere-sang",
       "nom": "Bilan sanguin de l'ictère du nourrisson",
       "type": "Biologie",
-      "ligne": "Prélèvement sanguin : bilirubine totale et libre (et conjuguée), NFS, réticulocytes, groupe sanguin, rhésus, test de Coombs direct, ASAT, ALAT, gamma-GT",
+      "ligne": "Prélèvement sanguin : bilirubine totale et libre, bilirubine conjuguée, NFS, réticulocytes, groupe sanguin, rhésus, test de Coombs direct, ASAT, ALAT, gamma-GT",
       "pathologies": [
         "Ictère du nourrisson"
       ],
@@ -6103,13 +6259,26 @@
       "id": "intox-sang",
       "nom": "Bilan sanguin de l'intoxication",
       "type": "Biologie",
-      "ligne": "Prélèvement sanguin : paracétamolémie, alcoolémie, glycémie, ionogramme sanguin, gaz du sang veineux, lactate",
+      "ligne": "Prélèvement sanguin : paracétamolémie, alcoolémie, glycémie, ionogramme sanguin, créatinine, gaz du sang veineux, lactate, ASAT, ALAT, CPK",
       "pathologies": [
         "Intoxication"
       ],
       "ordre": 10,
       "statut": "À valider",
       "groupe": "Intoxication"
+    },
+    {
+      "id": "intox-urine",
+      "nom": "Intoxication : toxiques urinaires",
+      "type": "Biologie",
+      "ligne": "Toxiques urinaires",
+      "pathologies": [
+        "Intoxication"
+      ],
+      "ordre": 20,
+      "statut": "À valider",
+      "groupe": "Intoxication",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
     },
     {
       "id": "intox-ecg",
@@ -6127,7 +6296,7 @@
       "id": "kawa-sang",
       "nom": "Bilan sanguin de Kawasaki",
       "type": "Biologie",
-      "ligne": "Prélèvement sanguin : NFS, plaquettes, CRP, VS, albumine, natrémie, ASAT, ALAT, gamma-GT",
+      "ligne": "Prélèvement sanguin : NFS, plaquettes, CRP, VS, albumine, ionogramme sanguin, ASAT, ALAT, gamma-GT",
       "pathologies": [
         "Kawasaki"
       ],
@@ -6139,7 +6308,7 @@
       "id": "kawa-bu",
       "nom": "Bandelette urinaire (leucocyturie)",
       "type": "Biologie",
-      "ligne": "Bandelette urinaire",
+      "ligne": "Bandelette urinaire et ECBU avec antibiogramme",
       "pathologies": [
         "Kawasaki"
       ],
@@ -6151,13 +6320,26 @@
       "id": "kawa-echo",
       "nom": "Échocardiographie",
       "type": "Autre examen",
-      "ligne": "Échocardiographie",
+      "ligne": "Échocardiographie transthoracique",
       "pathologies": [
         "Kawasaki"
       ],
       "ordre": 70,
       "statut": "À valider",
       "groupe": "Kawasaki"
+    },
+    {
+      "id": "kawa-ecg",
+      "nom": "Kawasaki : ECG",
+      "type": "Autre examen",
+      "ligne": "Électrocardiogramme",
+      "pathologies": [
+        "Kawasaki"
+      ],
+      "ordre": 70,
+      "statut": "À valider",
+      "groupe": "Kawasaki",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
     },
     {
       "id": "malaise-sang",
@@ -6183,6 +6365,33 @@
       "ordre": 70,
       "statut": "À valider",
       "groupe": "Malaise ou première convulsion non fébrile"
+    },
+    {
+      "id": "meningite-sang",
+      "nom": "Méningite : sang",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : NFS, CRP, procalcitonine, hémoculture, glycémie, ionogramme sanguin, créatinine",
+      "pathologies": [
+        "Méningite"
+      ],
+      "ordre": 10,
+      "statut": "À valider",
+      "groupe": "Méningite",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
+      "aVerifier": "La ponction lombaire n'est pas incluse (geste hospitalier)."
+    },
+    {
+      "id": "menorragie-sang",
+      "nom": "Ménorragies : sang",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : NFS, ferritine, TP, TCA, fibrinogène, bêta-HCG (adolescente)",
+      "pathologies": [
+        "Ménorragies"
+      ],
+      "ordre": 10,
+      "statut": "À valider",
+      "groupe": "Ménorragies",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
     },
     {
       "id": "mni-sang",
@@ -6252,7 +6461,7 @@
       "id": "sepsis-sang",
       "nom": "Bilan sanguin du sepsis",
       "type": "Biologie",
-      "ligne": "Prélèvement sanguin : NFS, plaquettes, CRP, procalcitonine, hémoculture, ionogramme sanguin, urée, créatinine, gaz du sang veineux, lactate, glycémie, TP, TCA, fibrinogène, ASAT, ALAT, bilirubine",
+      "ligne": "Prélèvement sanguin : NFS, plaquettes, CRP, procalcitonine, hémoculture, ionogramme sanguin, urée, créatinine, gaz du sang veineux, lactate, glycémie, TP, TCA, fibrinogène, ASAT, ALAT, bilirubine totale",
       "pathologies": [
         "Sepsis"
       ],
@@ -6260,6 +6469,110 @@
       "statut": "À valider",
       "groupe": "Sepsis",
       "source": "Protocoles des urgences pédiatriques de Trousseau"
+    },
+    {
+      "id": "sepsis-bu",
+      "nom": "Sepsis : bandelette urinaire",
+      "type": "Biologie",
+      "ligne": "Bandelette urinaire",
+      "pathologies": [
+        "Sepsis"
+      ],
+      "ordre": 20,
+      "statut": "À valider",
+      "groupe": "Sepsis",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "shu-sang",
+      "nom": "Syndrome hémolytique et urémique : sang",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : NFS, plaquettes, frottis sanguin, ionogramme sanguin, urée, créatinine, calcium, phosphore, albumine, LDH, haptoglobine, lipase, ASAT, ALAT, troponine, groupe sanguin, rhésus, RAI, TP, TCA",
+      "pathologies": [
+        "Syndrome hémolytique et urémique"
+      ],
+      "ordre": 10,
+      "statut": "À valider",
+      "groupe": "Syndrome hémolytique et urémique",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "shu-ecbu",
+      "nom": "Syndrome hémolytique et urémique : ECBU",
+      "type": "Biologie",
+      "ligne": "Bandelette urinaire et ECBU avec antibiogramme",
+      "pathologies": [
+        "Syndrome hémolytique et urémique"
+      ],
+      "ordre": 20,
+      "statut": "À valider",
+      "groupe": "Syndrome hémolytique et urémique",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "shu-ecg",
+      "nom": "Syndrome hémolytique et urémique : ECG",
+      "type": "Autre examen",
+      "ligne": "Électrocardiogramme",
+      "pathologies": [
+        "Syndrome hémolytique et urémique"
+      ],
+      "ordre": 70,
+      "statut": "À valider",
+      "groupe": "Syndrome hémolytique et urémique",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "nephrot-sang",
+      "nom": "Syndrome néphrotique : sang",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : ionogramme sanguin, urée, créatinine, protidémie, albumine, calcium, NFS, TP, TCA, complément C3, complément C4",
+      "pathologies": [
+        "Syndrome néphrotique"
+      ],
+      "ordre": 10,
+      "statut": "À valider",
+      "groupe": "Syndrome néphrotique",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "nephrot-ecbu",
+      "nom": "Syndrome néphrotique : ECBU",
+      "type": "Biologie",
+      "ligne": "Bandelette urinaire et ECBU avec antibiogramme",
+      "pathologies": [
+        "Syndrome néphrotique"
+      ],
+      "ordre": 20,
+      "statut": "À valider",
+      "groupe": "Syndrome néphrotique",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "nephrot-prot",
+      "nom": "Syndrome néphrotique : protéinurie",
+      "type": "Biologie",
+      "ligne": "Protéinurie et créatininurie sur échantillon",
+      "pathologies": [
+        "Syndrome néphrotique"
+      ],
+      "ordre": 21,
+      "statut": "À valider",
+      "groupe": "Syndrome néphrotique",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
+    },
+    {
+      "id": "nephrot-ionou",
+      "nom": "Syndrome néphrotique : ionogramme urinaire",
+      "type": "Biologie",
+      "ligne": "Ionogramme urinaire",
+      "pathologies": [
+        "Syndrome néphrotique"
+      ],
+      "ordre": 22,
+      "statut": "À valider",
+      "groupe": "Syndrome néphrotique",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)"
     }
   ],
   "packs": [
