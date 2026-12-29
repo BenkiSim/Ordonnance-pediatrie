@@ -33,7 +33,11 @@ Familles : 1 Anti-infectieux, 2 Antalgiques et antipyrétiques, 3 Respiratoire e
 
 ## Comportement de l'interface
 
-- Trois onglets : Médicaments (défaut), Bilans, Certificats. Poids, âge et « Tout nettoyer » sont communs.
+- Quatre onglets : Médicaments (défaut), Bilans, Certificats, Fiches conseils. Poids, âge et « Tout nettoyer » sont communs.
+- Recherche et liste des médicaments : une entrée par molécule. S'il y a plusieurs lignes, la colonne de droite liste les indications, le texte, la durée, l'aide et la source, et le prescripteur choisit.
+- Colonne de droite : texte de l'ordonnance d'abord, alertes ensuite, puis durées et mesures.
+- Bilans : les analyses se cochent une à une ; ni le motif ni le nom du groupe n'apparaissent sur l'ordonnance. Une analyse conditionnelle (« (avant 3 mois ...) », « (adolescente) ») n'est jamais ajoutée d'office. Les cadres diagnostiques restent un ajout rapide replié. Le texte d'un examen ne mentionne pas son indication.
+- Fiches conseils : textes des pathologies et PDF, rangés par rubrique (champ `categorie` obligatoire dans `fiches/fiches.json`), avec recherche.
 - Âge saisi (jours, mois, ans) : les lignes hors AMM (texte `ageAMM`) ou hors tranche (`ages`) restent prescriptibles mais grisées ; les actions groupées (packs, traitement de base) les sautent.
 - `ajoutAuto` (Notion : « Ajout automatique avec les lignes liées ») : seule une ligne liée ainsi marquée est cochée automatiquement (SRO, macrogol, chambre).
 - `cuillereMl`, `cuillereGraduationMl` : prescription possible en cuillères-mesure ; par défaut si l'arrondi reste à 10 % au plus.
@@ -43,7 +47,7 @@ Familles : 1 Anti-infectieux, 2 Antalgiques et antipyrétiques, 3 Respiratoire e
 
 ## Examens
 
-`id`, `nom`, `type` (Biologie, Imagerie, Kinésithérapie, Soins infirmiers, Autre examen), `ligne`, `groupe` (cadre diagnostique : un bouton ajoute tout le cadre), `pathologies`, `ordre`. Les prélèvements sanguins s'écrivent `Prélèvement sanguin : analyse, analyse` : ils sont fusionnés et rangés par groupe biologique (`GROUPES_BIOLOGIE`). Chaque analyse doit être reconnue par un groupe (vérifié par les tests).
+`id`, `nom`, `type` (Biologie, Imagerie, Kinésithérapie, Soins infirmiers, Autre examen), `ligne`, `groupe` (cadre diagnostique : un bouton ajoute tout le cadre), `pathologies`, `ordre`. Les prélèvements sanguins s'écrivent `Prélèvement sanguin : analyse, analyse` : ils sont fusionnés, une ligne par groupe biologique (`GROUPES_BIOLOGIE`, qui fixe l'ordre sans être écrit). Chaque analyse doit être reconnue par un groupe (vérifié par les tests).
 
 ## Publication
 

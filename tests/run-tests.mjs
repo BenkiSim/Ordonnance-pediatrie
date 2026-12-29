@@ -17,7 +17,7 @@ const ctx = {};
 vm.createContext(ctx);
 const NOMS = ["arrondirAuPas", "calculerDose", "genererTexteLigne", "construireOrdonnance", "comparerLignes", "formatMg", "lirePoids",
   "descriptionCalcul", "filtrerAge", "ammDansContexte", "indexPathologies", "rechercherPathologies", "memeNom", "indexLiees",
-  "cleProduit", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
+  "cleProduit", "analysesExamen", "listeAnalyses", "libelleExamen", "groupesProduits", "classerFiches", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
   "fichesPdfChoisies", "htmlFiche", "fusionnerEdition", "nomAffiche", "surfaceCorporelle", "aDuree", "optionsDuree", "dureeChoisie",
   "remplacerJours", "dureeLigneJours", "texteDuree", "genererCertificat", "ajouterJours", "formatDate", "lireDateISO", "estMateriel", "aBesoinDuPoids", "filtrerPoids",
   "lignesARetirer", "pathologiesParCategorie", "rechercherLignes", "lignesParFamille", "aGraduationKg", "dosePoids",
@@ -316,9 +316,8 @@ test("Filtre par poids : bornes inclusives, sans effet sans poids valide", () =>
 // ---------- Examens ----------
 test("Bilan sanguin : une ligne par groupe, dans l'ordre médical", () => {
   const l = M.formaterBilan("Prélèvement sanguin : CRP, NFS, LDH, test de Coombs direct, 2 hémocultures, CPK, bêta-HCG (adolescente)");
-  assert.deepEqual(Array.from(l), ["Prélèvement sanguin :", "- Hématologie : NFS", "- Immuno-hématologie : test de Coombs direct",
-    "- Inflammation et protéines : CRP", "- Bilan d'hémolyse : LDH", "- Enzymes musculaires : CPK", "- Microbiologie : 2 hémocultures",
-    "- Test de grossesse : bêta-HCG (adolescente)"]);
+  assert.deepEqual(Array.from(l), ["Prélèvement sanguin :", "- NFS", "- test de Coombs direct",
+    "- CRP", "- LDH", "- CPK", "- 2 hémocultures", "- bêta-HCG (adolescente)"]);
 });
 test("Examens : un bloc par type, prélèvements sanguins fusionnés", () => {
   const e = [
@@ -330,8 +329,30 @@ test("Examens : un bloc par type, prélèvements sanguins fusionnés", () => {
   ];
   const b = M.construireExamens(e);
   assert.deepEqual(Array.from(b, (x) => x.type), ["Biologie", "Imagerie", "Kinésithérapie"]);
-  assert.equal(b[0].texte, "Prélèvement sanguin :\n- Hématologie : NFS\n- Inflammation et protéines : CRP\n- Ionogramme et fonction rénale : ionogramme sanguin\n- Bandelette urinaire et ECBU");
+  assert.equal(b[0].texte, "Prélèvement sanguin :\n- NFS\n- CRP\n- ionogramme sanguin\n- Bandelette urinaire et ECBU");
   assert.equal(b[1].texte, "- Radiographie de thorax de face");
+});
+test("Analyses : sans motif, les conditionnelles ne sont pas ajoutées d'office", () => {
+  const e = { type: "Biologie", ligne: "Prélèvement sanguin : NFS, hémoculture (avant 3 mois ou signes de gravité), bilirubine totale et libre (et conjuguée)" };
+  const a = M.analysesExamen(e);
+  assert.deepEqual(Array.from(a.directes), ["NFS", "bilirubine totale et libre (et conjuguée)"]);
+  assert.equal(a.conditionnelles[0].nom, "hémoculture");
+  assert.equal(M.libelleExamen(e), "NFS, bilirubine totale et libre (et conjuguée)");
+  assert.equal(M.libelleExamen({ type: "Imagerie", ligne: "Échographie de hanche" }), "Échographie de hanche");
+});
+test("Recherche : une seule entrée par molécule", () => {
+  const l = [{ id: "a", molecule: "amoxicilline", nom: "A", ligne: "Clamoxyl 500 mg (amoxicilline) : x" },
+    { id: "b", molecule: "amoxicilline", nom: "B", ligne: "Amoxicilline 1 g comprimé : x" },
+    { id: "c", molecule: "salbutamol", nom: "Ventoline", ligne: "Ventoline : x" }];
+  const g = M.groupesProduits(l);
+  assert.deepEqual(Array.from(g, (x) => x.lignes.length), [2, 1]);
+  assert.equal(g[0].nom, "Amoxicilline (Clamoxyl)");
+});
+test("Fiches : rangées par rubrique et filtrables", () => {
+  const index = [{ nom: "Balanite", categories: ["Néphrologie et urologie"], synonymes: ["gland"], conseilsDetailles: "- Un conseil." }];
+  const pdf = [{ titre: "Plâtre", fichier: "p.pdf", categorie: "Traumatologie et plaies" }];
+  assert.deepEqual(Array.from(M.classerFiches(index, pdf, ""), (g) => g.categorie), ["Néphrologie et urologie", "Traumatologie et plaies"]);
+  assert.deepEqual(Array.from(M.classerFiches(index, pdf, "gland"), (g) => g.fiches[0].titre), ["Balanite"]);
 });
 test("Cadres diagnostiques : regroupement par groupe", () => {
   const c = M.cadresBilans([{ id: "a", groupe: "Sepsis" }, { id: "b", groupe: "Anémie" }, { id: "c", groupe: "Sepsis" }, { id: "d" }]);
@@ -513,8 +534,7 @@ test("Données : pathologies, liens, packs et examens renvoient à des élément
 });
 test("Données : chaque analyse d'un prélèvement sanguin est rangée dans un groupe", () => {
   for (const e of donnees.examens.filter((x) => /^Prélèvement sanguin : /.test(x.ligne))) {
-    const lignes = M.formaterBilan(e.ligne).slice(1);
-    for (const l of lignes) assert.ok(/^- [^:]+ : /.test(l), "analyse non rangée dans " + e.id + " : " + l);
+    for (const a of M.listeAnalyses([e])) assert.ok(M.GROUPES_BIOLOGIE.some(([, re]) => re.test(a)), "analyse non rangée dans " + e.id + " : " + a);
   }
 });
 test("Données : au moins 10 cadres de bilan", () => {
@@ -533,6 +553,9 @@ test("Données : certificats complets", () => {
 });
 test("Données : fiches PDF déclarées présentes dans fiches/pdf/", () => {
   assert.equal(M.fichesPdfValides(fiches).length, fiches.length, "fiche mal déclarée dans fiches/fiches.json");
+});
+test("Données : chaque fiche PDF a une rubrique", () => {
+  for (const f of fiches) assert.ok(f.categorie, "rubrique absente dans fiches/fiches.json : " + f.fichier);
 });
 test("Données : pathologies des fiches PDF présentes dans la base", () => {
   const noms = new Set(donnees.pathologies.map((p) => p.nom));
