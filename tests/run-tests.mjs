@@ -17,7 +17,7 @@ const ctx = {};
 vm.createContext(ctx);
 const NOMS = ["arrondirAuPas", "calculerDose", "genererTexteLigne", "construireOrdonnance", "comparerLignes", "formatMg", "lirePoids",
   "descriptionCalcul", "filtrerAge", "ammDansContexte", "indexPathologies", "rechercherPathologies", "memeNom", "indexLiees",
-  "cleProduit", "groupesAnalyses", "lignesDuPack", "regleRemboursement", "mentionsRemboursement", "ligneCatalogue", "texteSoins", "posologieUsuelle", "rappelDuree", "analysesExamen", "listeAnalyses", "libelleExamen", "groupesProduits", "classerFiches", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
+  "cleProduit", "groupesAnalyses", "lignesDuPack", "regleRemboursement", "localisationsPossibles", "localiser", "mentionsRemboursement", "ligneCatalogue", "texteSoins", "posologieUsuelle", "rappelDuree", "analysesExamen", "listeAnalyses", "libelleExamen", "groupesProduits", "classerFiches", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
   "fichesPdfChoisies", "htmlFiche", "fusionnerEdition", "nomAffiche", "surfaceCorporelle", "aDuree", "optionsDuree", "dureeChoisie",
   "remplacerJours", "dureeLigneJours", "texteDuree", "genererCertificat", "ajouterJours", "formatDate", "lireDateISO", "estMateriel", "aBesoinDuPoids", "filtrerPoids",
   "lignesARetirer", "pathologiesParCategorie", "rechercherLignes", "lignesParFamille", "aGraduationKg", "dosePoids",
@@ -580,6 +580,17 @@ test("Remboursement : repères, mentions et sources", () => {
   assert.ok(lignes[0].includes("anti-TNF") && lignes[1].endsWith("non remboursé") && lignes[2].endsWith("non remboursé"));
   assert.equal(M.mentionsRemboursement(catalogue, ["test IGRA (QuantiFERON)"], {}).length, 0);
   assert.equal(M.formaterBilan(lignes[0]).length, 1);
+});
+test("Matériel : localisation par liste ou texte libre", () => {
+  const de = (id) => donnees.lignes.find((l) => l.id === id);
+  const doigt = de("attelle-doigt"), genou = de("attelle-genou"), echarpe = de("echarpe");
+  assert.equal(M.localisationsPossibles(doigt).length, 10);
+  assert.ok(M.localiser(doigt.ligne, "index droit").includes("), index droit : à porter"));
+  assert.ok(M.localiser(genou.ligne, "côté gauche").includes(", côté gauche : "));
+  assert.ok(M.localiser(echarpe.ligne, "bras gauche").includes("adaptée, localisation : bras gauche ; à porter"));
+  assert.equal(M.localiser(genou.ligne, "  "), genou.ligne);
+  assert.equal(M.localisationsPossibles(de("cannes")).length, 0);
+  assert.equal(M.localisationsPossibles(de("chambre")).length, 0);
 });
 test("Données : chaque fiche PDF a une source", () => {
   for (const f of fiches) assert.ok(f.source, "source absente : " + f.fichier);

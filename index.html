@@ -249,6 +249,7 @@
   .rubrique input[type="text"] { width: 100%; min-height: 42px; margin: 4px 0 8px; }
   .ligne-cote { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .ligne-fiche .source-fiche { display: block; font-size: .76rem; color: var(--texte-doux); }
+  .ligne-duree select, .ligne-duree input[type="text"] { min-height: 42px; flex: 1 1 150px; }
   .ligne-duree.manquant { background: var(--orange-doux); border-radius: var(--rayon); padding-left: 8px; }
 </style>
 </head>
@@ -374,6 +375,10 @@
           <div class="reglage choix-indication" id="choix-indication" hidden></div>
           <div id="sortie"></div>
           <ul class="alertes" id="alertes"></ul>
+          <div class="reglage" id="reglage-localisations" hidden>
+            <div class="titre-reglage">Localisation du matériel</div>
+            <div id="choix-localisations"></div>
+          </div>
           <div class="reglage" id="reglage-durees" hidden>
             <div class="titre-reglage">Durée et mesure des traitements</div>
             <div id="choix-durees"></div>
@@ -739,6 +744,29 @@ function remplacerJours(texte, jours) {
 }
 
 // Remplace les marqueurs {mL}, {mg}, {unités} et {jours} ; accorde le nom qui suit {unités}.
+// Localisations proposées pour une ligne de matériel (liste vide : pas de localisation à préciser).
+const MARQUEUR_DOIGT = "doigt [à préciser], côté [droit ou gauche]";
+const MARQUEUR_COTE = "côté [droit ou gauche]";
+const ZONES_PANSEMENT = ["cuir chevelu", "visage", "tronc", "bras droit", "bras gauche", "avant-bras droit", "avant-bras gauche", "main droite", "main gauche",
+  "cuisse droite", "cuisse gauche", "genou droit", "genou gauche", "jambe droite", "jambe gauche", "pied droit", "pied gauche"];
+function localisationsPossibles(l) {
+  if (!estMateriel(l)) return [];
+  const ligne = l.ligne || "";
+  if (ligne.includes(MARQUEUR_DOIGT)) return ["pouce", "index", "majeur", "annulaire", "auriculaire"].flatMap((d) => [d + " droit", d + " gauche"]);
+  if (ligne.includes(MARQUEUR_COTE)) return ["côté droit", "côté gauche", "des deux côtés"];
+  if (/écharpe|gilet/i.test(l.nom || "")) return ["membre supérieur droit", "membre supérieur gauche"];
+  if (/bande|compresse|pansement/i.test(l.nom || "")) return ZONES_PANSEMENT;
+  return [];
+}
+// Écrit la localisation à la place du marqueur, sinon avant les consignes de la ligne.
+function localiser(ligne, saisie) {
+  const s = String(saisie || "").trim();
+  if (!s) return ligne;
+  for (const m of [MARQUEUR_DOIGT, MARQUEUR_COTE]) if (ligne.includes(m)) return ligne.replace(m, () => s);
+  const i = ligne.indexOf(" : ");
+  const ajout = ", localisation : " + s;
+  return i < 0 ? ligne + ajout : ligne.slice(0, i) + ajout + " ;" + ligne.slice(i + 2);
+}
 function genererTexteLigne(l, calc, jours) {
   let t = l.ligne || "";
   if (aDuree(l)) t = remplacerJours(t, jours === undefined ? (l.duree > 0 ? l.duree : null) : jours);
@@ -1701,6 +1729,7 @@ function lignesParFamille(lignes) {
     active: null, // pathologie affichée (onglet)
     sections: {}, // état ouvert ou fermé des sections repliables, par clé
     durees: {}, // id de ligne -> jours choisis
+    localisations: {}, // id de ligne de matériel -> localisation (liste ou texte libre)
     certificats: [],
     certificatsChoisis: [], // ids
     saisiesCertificats: {}, // id -> { cle: valeur }
@@ -2354,6 +2383,29 @@ function lignesParFamille(lignes) {
   }
 
   // Durée de chaque traitement coché : boutons des durées proposées et saisie libre.
+  // Reconstruit seulement quand le matériel coché change, pour ne pas interrompre la saisie libre.
+  function rendreLocalisations(selection) {
+    const lignes = selection.filter((l) => localisationsPossibles(l).length).sort(comparerLignes);
+    // Une ligne décochée oublie sa localisation (risque de mauvais côté à la prescription suivante).
+    for (const id of Object.keys(etat.localisations)) if (!etat.selection.has(id)) delete etat.localisations[id];
+    $("reglage-localisations").hidden = lignes.length === 0;
+    const boite = $("choix-localisations");
+    const signature = lignes.map((l) => l.id).join("|");
+    if (boite.dataset.signature === signature) return;
+    boite.dataset.signature = signature;
+    boite.replaceChildren(...lignes.map((l) => {
+      const options = localisationsPossibles(l);
+      const actuelle = etat.localisations[l.id] || "";
+      const liste = el("select", { "aria-label": "Localisation pour " + l.nom }, [el("option", { value: "", text: "Choisir..." })]
+        .concat(options.map((o) => el("option", { value: o, text: o }))));
+      const libre = el("input", { type: "text", placeholder: "ou texte libre", "aria-label": "Localisation libre pour " + l.nom });
+      if (options.includes(actuelle)) liste.value = actuelle; else libre.value = actuelle;
+      liste.addEventListener("change", () => { etat.localisations[l.id] = liste.value; libre.value = ""; rendreOrdonnance(); });
+      libre.addEventListener("input", () => { etat.localisations[l.id] = libre.value; liste.value = ""; rendreOrdonnance(); });
+      return el("div", { class: "ligne-duree" }, [el("span", { class: "nom-duree", text: l.nom }), liste, libre]);
+    }));
+  }
+
   function rendreDurees(selection) {
     const lignes = selection.filter((l) => aDuree(l) || aCuillere(l)).sort(comparerLignes);
     const brut = poidsCourant();
@@ -2450,7 +2502,9 @@ function lignesParFamille(lignes) {
     const brut = poidsCourant();
     const poids = brut === -1 ? NaN : brut;
     const qsp = Number($("opt-qsp").value) || null;
-    const res = construireOrdonnance(selection, poids, {
+    rendreLocalisations(selection);
+    const localisees = selection.map((l) => (etat.localisations[l.id] ? Object.assign({}, l, { ligne: localiser(l.ligne, etat.localisations[l.id]) }) : l));
+    const res = construireOrdonnance(localisees, poids, {
       mentions: $("opt-mentions").checked,
       separerExceptions: $("opt-exception").checked,
       separerMateriel: $("opt-materiel").checked,
@@ -2675,6 +2729,7 @@ function lignesParFamille(lignes) {
     etat.analyses.clear(); etat.libres.clear(); etat.indicationETT = ""; etat.modalite = "Radiographie";
     etat.soins = { bsi: false, actes: [], localisation: "", nettoyage: null, pansements: [], frequence: null, duree: null, ferie: false };
     etat.sections = {}; etat.produit = null; etat.mentions = {}; $("recherche-fiches").value = ""; $("raccourci-cadres").open = false;
+    etat.localisations = {}; delete $("choix-localisations").dataset.signature;
     etat.durees = {}; etat.examensChoisis.clear(); etat.origineExamens.clear(); etat.certificatsChoisis = []; etat.saisiesCertificats = {};
     etat.active = null; etat.sections = {};
     $("parcourir").open = false; $("parcourir-medicaments").open = false;
