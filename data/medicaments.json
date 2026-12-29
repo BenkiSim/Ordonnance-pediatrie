@@ -3557,7 +3557,7 @@
     },
     {
       "id": "phloro-supp",
-      "nom": "Phloroglucinol suppositoire 150 mg",
+      "nom": "Phloroglucinol suppositoire 150 mg (hors AMM avant 18 ans)",
       "molecule": "phloroglucinol",
       "famille": "2. Antalgiques et antipyrétiques",
       "situation": "Alternative",
@@ -3572,13 +3572,13 @@
       "ages": [
         "Adolescent"
       ],
-      "statutAMM": "À vérifier",
+      "statutAMM": "Hors AMM",
       "ageAMM": "18 ans et plus",
       "remboursement": "À vérifier",
       "consignes": "Utile en cas de vomissements.",
       "source": "Aide à la prescription des antalgiques en pédiatrie, AP-HM (2025)",
       "statut": "À valider",
-      "aVerifier": "ALERTE : le RCP du Spasfon suppositoire le réserve à l'adulte (« ce dosage n'est pas adapté à l'enfant »). La ligne est classée Adolescent : à retirer ou à confirmer. Remboursement à vérifier.",
+      "aVerifier": "Le RCP du Spasfon suppositoire le réserve à l'adulte (« ce dosage n'est pas adapté à l'enfant ») : ligne conservée en hors AMM pour l'adolescent, à retirer si cet usage n'est pas souhaité. Remboursement à vérifier.",
       "pathologies": [
         "Douleur aiguë",
         "Gastro-entérite aiguë",
@@ -4400,7 +4400,7 @@
       "molecule": "alginate de sodium et bicarbonate de sodium",
       "famille": "5. Digestif",
       "situation": "Traitement de base",
-      "ligne": "Gaviscon suspension buvable : 1 sachet ou 5 mL 3 à 4 fois par jour, après les repas et au coucher, pendant {jours} jours",
+      "ligne": "Gaviscon suspension buvable : 1 sachet ou 10 mL (2 cuillères à café) 3 fois par jour après les 3 principaux repas, et éventuellement au coucher, pendant {jours} jours",
       "duree": 10,
       "durees": [
         7,
@@ -4409,7 +4409,6 @@
       ],
       "aideDuree": "En attendant le résultat de la recherche d'Helicobacter pylori, 7 à 10 jours (Trousseau nov. 2026)",
       "ages": [
-        "Enfant",
         "Adolescent"
       ],
       "statutAMM": "AMM",
@@ -4418,7 +4417,7 @@
       "consignes": "À distance des autres médicaments (2 heures).",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "ALERTE : le RCP de GAVISCON suspension buvable (flacon) réserve la posologie à l'adulte et à l'enfant de plus de 12 ans ; avant, voir Gaviscon Nourrissons (jusqu'à 6 ans). Trousseau nov. 2026 donne « 1 sachet ou 5 mL » : un sachet contient 10 mL, soit le double ; remboursement à vérifier.",
+      "aVerifier": "Corrigé d'après le RCP (flacon) : réservé à l'adulte et à l'enfant de plus de 12 ans, 10 mL ou 1 sachet 3 fois par jour, éventuellement au coucher (doublé dans le reflux sévère) ; réévaluer après 7 jours sans amélioration, les durées proposées de 10 et 14 jours viennent de l'usage. Trousseau nov. 2026 donnait « 1 sachet ou 5 mL », 3 à 4 fois par jour. Avant 12 ans, aucune ligne : Gaviscon Nourrissons (jusqu'à 6 ans) n'est pas dans la base. Remboursement à vérifier.",
       "pathologies": [
         "Épigastralgies"
       ]
@@ -4925,10 +4924,10 @@
     },
     {
       "id": "oflocet-oe",
-      "nom": "Ofloxacine auriculaire, otite externe",
+      "nom": "Ofloxacine auriculaire, otite externe (hors AMM)",
       "molecule": "ofloxacine",
       "famille": "6. Soins locaux",
-      "situation": "Traitement de base",
+      "situation": "Alternative",
       "ligne": "Oflocet 1,5 mg/0,5 mL (ofloxacine) solution auriculaire en récipient unidose : 1 unidose dans l'oreille [droite ou gauche] matin et soir pendant {jours} jours",
       "duree": 7,
       "durees": [
@@ -4939,12 +4938,12 @@
         "Enfant",
         "Adolescent"
       ],
-      "statutAMM": "À vérifier",
+      "statutAMM": "Hors AMM",
       "remboursement": "À vérifier",
       "consignes": "Utilisable même si le tympan est perforé (contrairement au Polydexa et aux autres aminosides, contre-indiqués). Tiédir l'unidose dans la main avant l'instillation. Pas de piscine ni de baignade pendant 7 à 10 jours.",
       "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)",
       "statut": "À valider",
-      "aVerifier": "ALERTE : le RCP d'Oflocet auriculaire indique les otorrhées (aérateur, évidement, otite chronique à tympan ouvert) et précise qu'aucune étude n'a été menée dans l'otite externe. Âge minimal de l'AMM chez l'enfant et remboursement à vérifier. Trousseau nov. 2026 le propose aussi dans l'otorrhée simple sans fièvre et sur aérateur.",
+      "aVerifier": "Le RCP d'Oflocet auriculaire indique les otorrhées (aérateur, évidement, otite chronique à tympan ouvert) et précise qu'aucune étude n'a été menée dans l'otite externe : ligne passée en hors AMM et en alternative. Âge minimal de l'AMM chez l'enfant et remboursement à vérifier. Trousseau nov. 2026 le propose aussi dans l'otorrhée simple sans fièvre et sur aérateur.",
       "pathologies": [
         "Otite externe"
       ]
