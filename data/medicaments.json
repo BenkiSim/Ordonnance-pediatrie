@@ -5550,7 +5550,7 @@
       "nom": "Consulter en urgence si la Ventoline ne soulage pas, si elle…",
       "famille": "8. Conseils",
       "situation": "Traitement de base",
-      "ligne": "Consulter en urgence si la Ventoline ne soulage pas, si elle doit être reprise moins de 4 heures après ou si l'enfant a du mal à parler ; consultation de suivi chez le médecin traitant",
+      "ligne": "En cas de récidive, reprendre la Ventoline et le Solupred en fonction du plan d'action remis. Consulter en urgence si la Ventoline ne soulage pas, si elle doit être reprise moins de 4 heures après ou si l'enfant a du mal à parler ; consultation de suivi chez le médecin traitant",
       "statut": "À valider",
       "pathologies": [
         "Crise d'asthme"
@@ -6615,6 +6615,9 @@
         "salbu-asthme",
         "chambre",
         "pred-5",
+        "para-susp",
+        "para-500",
+        "para-1000",
         "cs-asthme"
       ],
       "ordre": 30,
