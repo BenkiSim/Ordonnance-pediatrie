@@ -35,7 +35,7 @@ Familles : 1 Anti-infectieux, 2 Antalgiques et antipyrétiques, 3 Respiratoire e
 
 - Quatre onglets : Médicaments (défaut), Bilans, Certificats, Fiches conseils. Poids, âge et « Tout nettoyer » sont communs.
 - Recherche et liste des médicaments : une entrée par molécule. S'il y a plusieurs lignes, la colonne de droite liste les indications, le texte, la durée, l'aide et la source, et le prescripteur choisit.
-- Colonne de droite : texte de l'ordonnance d'abord, alertes ensuite, puis durées et mesures.
+- Colonne de droite : texte de l'ordonnance d'abord, alertes ensuite, puis durées et mesures (molécule, durées, rappel d'une ligne) et posologie usuelle en évidence avec le calcul au poids. À la demande du prescripteur, les textes `aVerifier`, l'AMM à vérifier et les précautions de prise non écrites n'y sont pas affichés.
 - Bilans : les analyses se cochent une à une ; ni le motif ni le nom du groupe n'apparaissent sur l'ordonnance. Une analyse conditionnelle (« (avant 3 mois ...) », « (adolescente) ») n'est jamais ajoutée d'office. Les cadres diagnostiques restent un ajout rapide replié. Le texte d'un examen ne mentionne pas son indication.
 - Fiches conseils : textes des pathologies et PDF, rangés par rubrique (champ `categorie` obligatoire dans `fiches/fiches.json`), avec recherche.
 - Âge saisi (jours, mois, ans) : les lignes hors AMM (texte `ageAMM`) ou hors tranche (`ages`) restent prescriptibles mais grisées ; les actions groupées (packs, traitement de base) les sautent.
