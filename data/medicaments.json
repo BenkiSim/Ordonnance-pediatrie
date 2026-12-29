@@ -5896,6 +5896,35 @@
       "groupe": "Anémie"
     },
     {
+      "id": "immuno-sang",
+      "nom": "Avant immunosuppresseur : sang",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : NFS, plaquettes, CRP, ionogramme sanguin, urée, créatinine, ASAT, ALAT, électrophorèse des protéines sériques, Ag HBs, Ac anti-HBs, Ac anti-HBc, sérologie VHC, sérologie VIH, sérologie EBV, sérologie CMV, sérologie varicelle, sérologie rougeole, test IGRA (QuantiFERON), bêta-HCG (adolescente)",
+      "pathologies": [
+        "Avant immunosuppresseur ou biothérapie"
+      ],
+      "ordre": 10,
+      "statut": "À valider",
+      "groupe": "Avant immunosuppresseur ou biothérapie",
+      "situation": "Avant traitement",
+      "source": "AAP, Pediatrics 2016;138:e20161209 ; CRI (avant anti-TNF) ; mémo bilan avant biothérapie SFHGL",
+      "aVerifier": "À adapter au traitement prévu. Sérologie VIH avec accord."
+    },
+    {
+      "id": "immuno-rx",
+      "nom": "Avant immunosuppresseur : radiographie",
+      "type": "Imagerie",
+      "ligne": "Radiographie de thorax de face",
+      "pathologies": [
+        "Avant immunosuppresseur ou biothérapie"
+      ],
+      "ordre": 60,
+      "statut": "À valider",
+      "groupe": "Avant immunosuppresseur ou biothérapie",
+      "situation": "Avant traitement",
+      "source": "BSR 2019, mémo bilan avant biothérapie SFHGL"
+    },
+    {
       "id": "ioa-sang",
       "nom": "Bilan sanguin de la boiterie fébrile",
       "type": "Biologie",
