@@ -17,7 +17,7 @@ const ctx = {};
 vm.createContext(ctx);
 const NOMS = ["arrondirAuPas", "calculerDose", "genererTexteLigne", "construireOrdonnance", "comparerLignes", "formatMg", "lirePoids",
   "descriptionCalcul", "filtrerAge", "ammDansContexte", "indexPathologies", "rechercherPathologies", "memeNom", "indexLiees",
-  "cleProduit", "groupesAnalyses", "lignesDuPack", "ligneCatalogue", "texteSoins", "posologieUsuelle", "rappelDuree", "analysesExamen", "listeAnalyses", "libelleExamen", "groupesProduits", "classerFiches", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
+  "cleProduit", "groupesAnalyses", "lignesDuPack", "regleRemboursement", "mentionsRemboursement", "ligneCatalogue", "texteSoins", "posologieUsuelle", "rappelDuree", "analysesExamen", "listeAnalyses", "libelleExamen", "groupesProduits", "classerFiches", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
   "fichesPdfChoisies", "htmlFiche", "fusionnerEdition", "nomAffiche", "surfaceCorporelle", "aDuree", "optionsDuree", "dureeChoisie",
   "remplacerJours", "dureeLigneJours", "texteDuree", "genererCertificat", "ajouterJours", "formatDate", "lireDateISO", "estMateriel", "aBesoinDuPoids", "filtrerPoids",
   "lignesARetirer", "pathologiesParCategorie", "rechercherLignes", "lignesParFamille", "aGraduationKg", "dosePoids",
@@ -567,6 +567,19 @@ test("Données : catalogue des examens et des soins", () => {
   const soins = M.texteSoins(catalogue.soins, { bsi: true, actes: ["Détersion de fibrine"], pansements: ["hydrogel"], duree: "pendant 10 jours", ferie: true });
   assert.equal(soins.length, 2);
   assert.ok(soins[1].includes("détersion de la fibrine") && soins[1].includes("[fréquence à préciser]") && soins[1].includes("hydrogel"));
+});
+test("Remboursement : repères, mentions et sources", () => {
+  const noms = new Set(catalogue.biologie.flatMap((g) => g.analyses).concat(catalogue.prelevements));
+  for (const r of catalogue.remboursement) {
+    assert.ok(noms.has(r.examen), "examen absent du catalogue : " + r.examen);
+    assert.ok(["nr", "conditions"].includes(r.type) && r.resume && r.source, "règle incomplète : " + r.examen);
+  }
+  const lignes = M.mentionsRemboursement(catalogue, ["test IGRA (QuantiFERON)", "25-OH vitamine D", "NFS", "PCR virus respiratoires sur prélèvement nasopharyngé"],
+    { "test IGRA (QuantiFERON)": "Avant anti-TNF ou anti-JAK", "25-OH vitamine D": "nr" });
+  assert.equal(lignes.length, 3);
+  assert.ok(lignes[0].includes("anti-TNF") && lignes[1].endsWith("non remboursé") && lignes[2].endsWith("non remboursé"));
+  assert.equal(M.mentionsRemboursement(catalogue, ["test IGRA (QuantiFERON)"], {}).length, 0);
+  assert.equal(M.formaterBilan(lignes[0]).length, 1);
 });
 test("Données : chaque fiche PDF a une source", () => {
   for (const f of fiches) assert.ok(f.source, "source absente : " + f.fichier);

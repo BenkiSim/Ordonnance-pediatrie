@@ -104,6 +104,20 @@
     "plombémie",
     "bêta-HCG"
    ]
+  },
+  {
+   "groupe": "Sérologies et bilan avant immunosuppresseur",
+   "analyses": [
+    "test IGRA (QuantiFERON)",
+    "Ag HBs",
+    "Ac anti-HBs",
+    "Ac anti-HBc",
+    "sérologie VHC",
+    "sérologie VIH",
+    "sérologie varicelle",
+    "sérologie rougeole",
+    "électrophorèse des protéines sériques"
+   ]
   }
  ],
  "prelevements": [
@@ -435,5 +449,82 @@
    "pendant 21 jours",
    "jusqu'à cicatrisation"
   ]
- }
+ },
+ "remboursement": [
+  {
+   "examen": "test IGRA (QuantiFERON)",
+   "type": "conditions",
+   "resume": "Pris en charge seulement dans des indications précises : sujet contact (tout âge), migrant de moins de 18 ans d'un pays de forte incidence, avant anti-TNF ou anti-JAK, infection par le VIH, aide au diagnostic chez l'enfant (forme paucibacillaire ou extra-pulmonaire). Greffe et insuffisance rénale : à vérifier.",
+   "mentions": [
+    {
+     "libelle": "Avant anti-TNF ou anti-JAK",
+     "texte": "avant initiation d'un traitement par anti-TNF ou anti-JAK"
+    },
+    {
+     "libelle": "Sujet contact",
+     "texte": "sujet contact d'un cas de tuberculose maladie"
+    },
+    {
+     "libelle": "Migrant de moins de 18 ans",
+     "texte": "sujet migrant de moins de 18 ans provenant d'un pays de forte incidence de tuberculose"
+    },
+    {
+     "libelle": "Infection par le VIH",
+     "texte": "dépistage de l'infection tuberculeuse latente, infection par le VIH"
+    },
+    {
+     "libelle": "Aide au diagnostic",
+     "texte": "aide au diagnostic de tuberculose paucibacillaire ou extra-pulmonaire chez l'enfant"
+    }
+   ],
+   "source": "Décision UNCAM du 3 novembre 2026 (JO du 1er décembre 2026) ; HAS 2026"
+  },
+  {
+   "examen": "25-OH vitamine D",
+   "type": "conditions",
+   "resume": "Pris en charge seulement en cas de suspicion de rachitisme ou d'ostéomalacie, et dans quelques situations surtout adultes (transplantation rénale, chirurgie bariatrique, chutes, traitement de l'ostéoporose).",
+   "mentions": [
+    {
+     "libelle": "Rachitisme",
+     "texte": "suspicion de rachitisme"
+    },
+    {
+     "libelle": "Ostéomalacie",
+     "texte": "suspicion d'ostéomalacie"
+    },
+    {
+     "libelle": "Chirurgie bariatrique",
+     "texte": "bilan avant ou après chirurgie bariatrique"
+    }
+   ],
+   "source": "ameli.fr, mémo dosage de la vitamine D ; NABM 1139"
+  },
+  {
+   "examen": "IgE spécifiques trophallergènes",
+   "type": "conditions",
+   "resume": "5 trophallergènes identifiés au maximum par ordonnance, à nommer.",
+   "precision": "[allergènes à préciser, 5 au maximum]",
+   "source": "NABM, chapitre allergie"
+  },
+  {
+   "examen": "IgE spécifiques pneumallergènes",
+   "type": "conditions",
+   "resume": "5 pneumallergènes identifiés au maximum par ordonnance, à nommer.",
+   "precision": "[allergènes à préciser, 5 au maximum]",
+   "source": "NABM, chapitre allergie"
+  },
+  {
+   "examen": "PCR Bordetella pertussis sur aspiration ou écouvillonnage nasopharyngé",
+   "type": "conditions",
+   "resume": "Prise en charge sous conditions : indiquer l'ancienneté de la toux (moins de 3 semaines) et le statut vaccinal (pas de prise en charge si vaccination de moins de 3 ans).",
+   "precision": "toux depuis [durée] ; dernière vaccination contre la coqueluche le [date]",
+   "source": "NABM, chapitre Bordetella pertussis"
+  },
+  {
+   "examen": "PCR virus respiratoires sur prélèvement nasopharyngé",
+   "type": "nr",
+   "resume": "Panel multiplex non inscrit à la nomenclature en ville (la PCR grippe et SARS-CoV-2 l'est, sous conditions).",
+   "source": "HAS, janvier 2026"
+  }
+ ]
 }

@@ -237,6 +237,14 @@
   #liste-autres-examens .titre-categorie { margin-top: 6px; }
   .rubrique .choix { margin: 4px 0 8px; }
   .rubrique > summary .nb-coches { margin-left: 8px; }
+  button.non-rembourse { border: 2px solid #b42318; }
+  button.sous-conditions { border: 2px solid #b25e09; }
+  .repere { display: block; font-size: .68rem; font-weight: 700; text-transform: uppercase; }
+  button.non-rembourse[aria-pressed="false"] .repere { color: #b42318; }
+  button.sous-conditions[aria-pressed="false"] .repere { color: #8a4b08; }
+  #remboursement .regle { border-left: 5px solid #b25e09; background: #fff4e5; color: #3b2504; padding: 8px 10px; margin: 6px 0; border-radius: 6px; font-size: .9rem; }
+  #remboursement .regle.non-rembourse { border-left-color: #b42318; background: #fdecea; color: #4a100b; }
+  #remboursement .a-choisir { font-weight: 700; }
   .rubrique .intertitre, #liste-analyses .intertitre { font-size: .78rem; text-transform: uppercase; color: var(--texte-doux); margin: 8px 0 2px; }
   .rubrique input[type="text"] { width: 100%; min-height: 42px; margin: 4px 0 8px; }
   .ligne-cote { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -305,6 +313,7 @@
         </div>
 
         <div class="pane-bilans" hidden>
+          <div id="remboursement" hidden></div>
           <h3>Prise de sang</h3>
           <div id="liste-analyses"></div>
           <div id="catalogue-examens"></div>
@@ -1347,9 +1356,10 @@ const GROUPES_BIOLOGIE = [
   ["Hématologie", /\bnfs\b|plaquette|r[ée]ticulocyte|frottis|h[ée]mogramme|ferritine/i],
   ["Immuno-hématologie", /groupe sanguin|rh[ée]sus|coombs|\brai\b/i],
   ["Hémostase", /\btp\b|\btca\b|fibrinog|d-dim/i],
+  ["Sérologies et dépistage", /ag hbs|anti-hb[cs]|\bigra\b/i],
   ["Immunologie", /\biga\b|\bige\b|\bigg\b|transglutaminase|compl[ée]ment/i],
   ["Vitamines et fer", /vitamine|\bfer s[ée]rique|saturation|plomb/i],
-  ["Inflammation et protéines", /\bcrp\b|procalcitonine|\bvs\b|vitesse de s[ée]dimentation|albumin|protid/i],
+  ["Inflammation et protéines", /\bcrp\b|procalcitonine|\bvs\b|vitesse de s[ée]dimentation|albumin|protid|[ée]lectrophor[èe]se/i],
   ["Ionogramme et fonction rénale", /ionogramme|natr[ée]mie|kali[ée]mie|cr[ée]atinin|\bur[ée]e\b|calcium|magn[ée]s|phosphore|acide urique/i],
   ["Gaz du sang et métabolisme", /gaz du sang|lactate|glyc[ée]mie|c[ée]ton[ée]mie|ammoni|hba1c|lipidique/i],
   ["Bilan d'hémolyse", /\bldh\b|haptoglobine|bilirubine totale et libre/i],
@@ -1380,7 +1390,8 @@ function analyses(texte) {
 function formaterBilan(ligne) {
   const texte = String(ligne || "").trim();
   const i = texte.indexOf(" : ");
-  if (i < 0) return [PUCE + texte];
+  // Une mention de remboursement ("Examen, indication : ...") reste sur une ligne.
+  if (i < 0 || texte.slice(0, i).includes(", indication")) return [PUCE + texte];
   const entete = texte.slice(0, i).trim();
   const groupes = new Map();
   const autres = [];
@@ -1467,6 +1478,26 @@ function texteSoins(catalogue, choix) {
   if (choix.ferie) parties.push("dimanches et jours fériés inclus");
   lignes.push("Soins infirmiers à domicile : " + parties.join(" ; "));
   return lignes;
+}
+// Règle de remboursement d'un examen (analyse ou ligne), sans tenir compte de la casse.
+function regleRemboursement(catalogue, examen) {
+  const cle = String(examen).toLowerCase();
+  return ((catalogue && catalogue.remboursement) || []).find((r) => r.examen.toLowerCase() === cle) || null;
+}
+// Mentions à ajouter à l'ordonnance pour les examens cochés ; choix : examen -> libellé de la mention ou "nr".
+function mentionsRemboursement(catalogue, coches, choix) {
+  const res = [];
+  for (const examen of coches) {
+    const r = regleRemboursement(catalogue, examen);
+    if (!r) continue;
+    const nom = r.examen.charAt(0).toUpperCase() + r.examen.slice(1);
+    const c = (choix || {})[r.examen];
+    const m = (r.mentions || []).find((x) => x.libelle === c);
+    if (r.type === "nr" || c === "nr") res.push(nom + ", non remboursé");
+    else if (m) res.push(nom + ", indication : " + m.texte);
+    else if (r.precision) res.push(nom + ", " + r.precision);
+  }
+  return res;
 }
 // Libellé d'un examen dans l'interface : ce qui sera prescrit, pas le motif.
 function libelleExamen(e) {
@@ -1683,6 +1714,7 @@ function lignesParFamille(lignes) {
     libres: new Map(), // examens pris au catalogue : clé -> { type, ligne, site, cote }
     modalite: "Radiographie",
     indicationETT: "",
+    mentions: {}, // examen -> libellé de la mention de remboursement choisie, ou "nr"
     soins: { bsi: false, actes: [], localisation: "", nettoyage: null, pansements: [], frequence: null, duree: null, ferie: false },
   };
 
@@ -1783,6 +1815,7 @@ function lignesParFamille(lignes) {
       const noms = [...etat.analyses.values()].map((a) => a.nom);
       liste.push({ id: "prelevement", type: "Biologie", nom: ENTETE_SANG, ordre: 0, ligne: ENTETE_SANG + " : " + noms.join(", ") });
     }
+    mentionsRemboursement(etat.catalogue, examensCochesPourRemboursement(liste), etat.mentions).forEach((ligne, i) => liste.push({ id: "remb-" + i, type: "Biologie", nom: ligne, ordre: 95 + i, ligne }));
     const ett = (etat.catalogue.explorations || []).find((x) => x.indication);
     const indication = etat.indicationETT.trim();
     return ett && indication ? liste.map((e) => (e.ligne === ett.ligne ? Object.assign({}, e, { ligne: e.ligne + " ; indication : " + indication }) : e)) : liste;
@@ -1803,6 +1836,35 @@ function lignesParFamille(lignes) {
     return el("label", { class: "ligne-choix" + (coche ? " coche" : ""), for: id }, [c, contenu]);
   }
 
+  const examensCochesPourRemboursement = (liste) => [...etat.analyses.values()].map((a) => a.nom).concat(liste.filter((e) => e.id !== "prelevement").map((e) => e.ligne));
+  // Puce d'un examen, avec le repère de remboursement.
+  function puceExamen(texte, presse, onclick) {
+    const b = puce(texte, presse, onclick);
+    const r = regleRemboursement(etat.catalogue, texte);
+    if (r) {
+      b.classList.add(r.type === "nr" ? "non-rembourse" : "sous-conditions");
+      b.title = r.resume;
+      b.append(el("span", { class: "repere", text: r.type === "nr" ? "non remboursé" : "sous conditions" }));
+    }
+    return b;
+  }
+  function rendreRemboursement() {
+    const liste = etat.examens.filter((e) => etat.examensChoisis.has(e.id)).concat([...etat.libres.values()]);
+    const regles = examensCochesPourRemboursement(liste).map((x) => regleRemboursement(etat.catalogue, x)).filter(Boolean);
+    const boite = $("remboursement");
+    boite.hidden = !regles.length;
+    boite.replaceChildren(...(regles.length ? [el("div", { class: "titre-reglage", text: "Remboursement" })] : []), ...[...new Set(regles)].map((r) => {
+      const choix = etat.mentions[r.examen];
+      const options = (r.mentions || []).map((m) => m.libelle).concat(r.type === "nr" ? [] : ["nr"]);
+      return el("div", { class: "regle " + (r.type === "nr" ? "non-rembourse" : "sous-conditions") }, [
+        el("strong", { text: r.examen.charAt(0).toUpperCase() + r.examen.slice(1) + (r.type === "nr" ? " : non remboursé" : " : remboursé sous conditions") }),
+        el("div", { text: r.resume }),
+        options.length ? puces(options.map((o) => puce(o === "nr" ? "Hors indication : non remboursé" : o, choix === o, () => { etat.mentions[r.examen] = choix === o ? null : o; rendre(); }))) : null,
+        r.mentions && !choix ? el("div", { class: "a-choisir", text: "Choisir l'indication à écrire sur l'ordonnance." }) : null,
+        el("div", { class: "source-fiche", text: "Source : " + r.source }),
+      ]);
+    }));
+  }
   // Une ligne du catalogue est active si elle est prise au catalogue ou par un examen de la base au même texte.
   const examensDe = (ligne) => etat.examens.filter((e) => e.ligne === ligne);
   const actif = (cle, ligne) => etat.libres.has(cle) || examensDe(ligne).some(examenCoche);
@@ -1879,7 +1941,7 @@ function lignesParFamille(lignes) {
     const boutons = liste.map((ligne) => {
       const coche = actif("prel|" + ligne, ligne);
       if (coche) nombre++;
-      return puce(ligne, coche, () => { basculerLibre("prel|" + ligne, "Biologie", ligne, !coche, {}); rendre(); });
+      return puceExamen(ligne, coche, () => { basculerLibre("prel|" + ligne, "Biologie", ligne, !coche, {}); rendre(); });
     });
     return rubrique("cat|prelevements", "Urines, selles et prélèvements", nombre, [puces(boutons)]);
   }
@@ -1912,10 +1974,11 @@ function lignesParFamille(lignes) {
   }
 
   function rendreBilans() {
+    rendreRemboursement();
     $("liste-analyses").replaceChildren(...groupesAnalyses(etat.catalogue, etat.examens).flatMap((g) => [intertitre(g.groupe),
       puces(g.analyses.map((nom) => {
         const coche = etat.analyses.has(nom.toLowerCase());
-        return puce(nom, coche, () => { basculerAnalyse(nom, !coche, null); rendre(); });
+        return puceExamen(nom, coche, () => { basculerAnalyse(nom, !coche, null); rendre(); });
       }))]));
     $("catalogue-examens").replaceChildren(...[rubriquePrelevements(), rubriqueImagerie(), rubriqueExplorations(), rubriqueSoins(), rubriqueKine()].filter(Boolean));
   }
@@ -2611,7 +2674,7 @@ function lignesParFamille(lignes) {
     etat.selection.clear(); etat.pathologiesChoisies = []; etat.individuelles = []; etat.editions = {};
     etat.analyses.clear(); etat.libres.clear(); etat.indicationETT = ""; etat.modalite = "Radiographie";
     etat.soins = { bsi: false, actes: [], localisation: "", nettoyage: null, pansements: [], frequence: null, duree: null, ferie: false };
-    etat.sections = {}; etat.produit = null; $("recherche-fiches").value = ""; $("raccourci-cadres").open = false;
+    etat.sections = {}; etat.produit = null; etat.mentions = {}; $("recherche-fiches").value = ""; $("raccourci-cadres").open = false;
     etat.durees = {}; etat.examensChoisis.clear(); etat.origineExamens.clear(); etat.certificatsChoisis = []; etat.saisiesCertificats = {};
     etat.active = null; etat.sections = {};
     $("parcourir").open = false; $("parcourir-medicaments").open = false;
