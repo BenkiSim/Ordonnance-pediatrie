@@ -17,7 +17,7 @@ const ctx = {};
 vm.createContext(ctx);
 const NOMS = ["arrondirAuPas", "calculerDose", "genererTexteLigne", "construireOrdonnance", "comparerLignes", "formatMg", "lirePoids",
   "descriptionCalcul", "filtrerAge", "ammDansContexte", "indexPathologies", "rechercherPathologies", "memeNom", "indexLiees",
-  "cleProduit", "analysesExamen", "listeAnalyses", "libelleExamen", "groupesProduits", "classerFiches", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
+  "cleProduit", "posologieUsuelle", "rappelDuree", "analysesExamen", "listeAnalyses", "libelleExamen", "groupesProduits", "classerFiches", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
   "fichesPdfChoisies", "htmlFiche", "fusionnerEdition", "nomAffiche", "surfaceCorporelle", "aDuree", "optionsDuree", "dureeChoisie",
   "remplacerJours", "dureeLigneJours", "texteDuree", "genererCertificat", "ajouterJours", "formatDate", "lireDateISO", "estMateriel", "aBesoinDuPoids", "filtrerPoids",
   "lignesARetirer", "pathologiesParCategorie", "rechercherLignes", "lignesParFamille", "aGraduationKg", "dosePoids",
@@ -353,6 +353,12 @@ test("Fiches : rangées par rubrique et filtrables", () => {
   const pdf = [{ titre: "Plâtre", fichier: "p.pdf", categorie: "Traumatologie et plaies" }];
   assert.deepEqual(Array.from(M.classerFiches(index, pdf, ""), (g) => g.categorie), ["Néphrologie et urologie", "Traumatologie et plaies"]);
   assert.deepEqual(Array.from(M.classerFiches(index, pdf, "gland"), (g) => g.fiches[0].titre), ["Balanite"]);
+});
+test("Posologie usuelle et rappel de durée courts", () => {
+  assert.equal(M.posologieUsuelle({ doseMgKg: 60, prises: 4, doseMax: 4000 }).startsWith("60 mg/kg/jour en 4 prises, soit 15 mg/kg par prise ; maximum "), true);
+  assert.equal(M.posologieUsuelle({}), "");
+  assert.equal(M.rappelDuree({ contexte: "Cystite", aideDuree: "5 jours (Trousseau nov. 2026)", source: "Protocoles des urgences pédiatriques de Trousseau (nov. 2026)" }),
+    "Cystite · 5 jours · Trousseau");
 });
 test("Cadres diagnostiques : regroupement par groupe", () => {
   const c = M.cadresBilans([{ id: "a", groupe: "Sepsis" }, { id: "b", groupe: "Anémie" }, { id: "c", groupe: "Sepsis" }, { id: "d" }]);

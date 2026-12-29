@@ -127,7 +127,9 @@
   li.a-info { background: var(--gris-doux); color: var(--gris); }
   details.calculs { margin-top: 10px; font-size: .85rem; }
   details.calculs summary { cursor: pointer; color: var(--accent); }
-  details.calculs li { margin: 4px 0; }
+  details.calculs li { margin: 8px 0; }
+  details.calculs .posologie { display: block; font-size: .95rem; font-weight: 700; color: var(--accent); }
+  details.calculs .calcul { display: block; color: var(--texte-doux); }
   .message-copie { font-size: .85rem; color: var(--vert); margin-left: 8px; }
   .discret { color: var(--texte-doux); font-size: .8rem; }
   .entete-choix { display: flex; justify-content: flex-end; margin-top: 10px; }
@@ -162,11 +164,12 @@
   }
   .choix a.lien-fiche:hover { background: var(--fond-doux); }
   .choix button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-  .ligne-duree { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 0; border-top: 1px solid var(--bord); }
+  .ligne-duree { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 4px 0; border-top: 1px solid var(--bord); }
   .ligne-duree:first-of-type { border-top: 0; }
-  .ligne-duree .nom-duree { flex: 1 1 180px; font-size: .9rem; font-weight: 600; }
-  .ligne-duree .aide-duree { flex-basis: 100%; font-size: .8rem; color: var(--texte-doux); }
-  .ligne-duree input[type="number"] { width: 76px; min-height: 42px; }
+  .ligne-duree .nom-duree { flex: 1 1 130px; font-size: .9rem; font-weight: 600; }
+  .ligne-duree .choix { margin: 0; }
+  .ligne-duree .aide-duree { flex-basis: 100%; font-size: .76rem; line-height: 1.3; color: var(--texte-doux); }
+  .ligne-duree input[type="number"] { width: 64px; min-height: 42px; }
   .packs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 4px; }
   .packs .bouton.pack { min-height: 42px; background: var(--accent-doux); border-color: var(--accent-doux); color: var(--accent); }
   .packs .bouton.pack:hover { border-color: var(--accent); }
@@ -366,8 +369,8 @@
             <div class="titre-reglage">Examens proposés avec les traitements cochés (ajoutés à l'onglet Bilans)</div>
             <div class="choix" id="liste-examens-proposes"></div>
           </div>
-          <details class="calculs" id="bloc-calculs" hidden>
-            <summary>Détail des calculs au poids</summary>
+          <details class="calculs" id="bloc-calculs" open hidden>
+            <summary>Posologie et calcul au poids</summary>
             <ul id="calculs"></ul>
           </details>
         </div>
@@ -1006,8 +1009,6 @@ function construireOrdonnance(selection, poids, options) {
       + "alors que la loi la demande pour une prescription hors AMM (art. L. 5121-12-1 du code de la santé publique) : "
       + listeNoms(sansMentionHorsAMM) + ". À ajouter à la main ou à réactiver dans Réglages.");
   }
-  const ammAVerifier = triees.filter((l) => l.statutAMM === "AMM selon l indication" && ammDansContexte(l).aVerifier);
-  if (ammAVerifier.length) ajouter("attention", `AMM selon l'indication, à vérifier pour la pathologie choisie : ${listeNoms(ammAVerifier)}.`);
   const nr = triees.filter((l) => l.remboursement === "Non remboursé");
   if (nr.length) ajouter("info", `Non remboursé : ${listeNoms(nr)}.`);
   const avecMention = triees.filter((l) => texteMention(l) && (texteMention(l) !== MENTION_HORS_AMM || options.mentionHorsAMM === true));
@@ -1022,11 +1023,6 @@ function construireOrdonnance(selection, poids, options) {
       ajouter("attention", `${l.nom} : à prescrire avec ${nom || "une ligne liée"}, non sélectionnée.`);
     }
   }
-  const avecConsignes = triees.filter((l) => l.consignes);
-  if (avecConsignes.length && !options.consignes) {
-    ajouter("info", `Précautions de prise non écrites (interrupteur Conseils désactivé) : ${listeNoms(avecConsignes)}.`);
-  }
-
   // Durée globale (QSP)
   if (options.duree) {
     const jours = options.duree * 30;
@@ -1047,8 +1043,6 @@ function construireOrdonnance(selection, poids, options) {
   for (const [texte, ls] of grouper("bilan")) ajouter("info", `Bilan et suivi (${listeNoms(ls)}) : ${texte}`);
   for (const [texte, ls] of grouper("conditionsRemboursement")) ajouter("info", `Conditions de remboursement (${listeNoms(ls)}) : ${texte}`);
 
-  const aVerifier = triees.filter((l) => l.aVerifier);
-  for (const l of aVerifier) ajouter("attention", `${l.nom} : à vérifier, ${l.aVerifier}`);
   const aValider = triees.filter((l) => l.statut !== "Validée");
   if (aValider.length) ajouter("info", `${aValider.length} ligne(s) non encore validée(s) dans la base.`);
 
@@ -1084,6 +1078,31 @@ function descriptionCalcul(l, c, poids) {
   else if (c.unite === "unités") conversion = `${formatMg(c.mgCible)} mg ÷ ${formatNombre(l.dosageUnitaire, 4)} mg par unité, arrondi au pas de ${formatNombre(c.pas)} = ${formatNombre(c.quantite)} unité(s) (${formatMg(c.mgFinal)} mg)`;
   else conversion = `arrondi au pas de ${formatNombre(c.pas)} mg = ${formatMg(c.mgFinal)} mg`;
   return `${l.nom} : ${base}${plafond} ; ${conversion}.`;
+}
+
+// Posologie usuelle d'une ligne calculée, rappelée au-dessus du détail du calcul.
+function posologieUsuelle(l) {
+  const surface = l.doseMgM2 > 0;
+  const jour = surface ? l.doseMgM2 : l.doseMgKg;
+  if (!(jour > 0) || !(l.prises > 0)) return "";
+  const unite = surface ? " mg/m²" : " mg/kg";
+  const prises = l.prises === 1 ? "en 1 prise par jour"
+    : "en " + formatNombre(l.prises, 0) + " prises, soit " + formatNombre(jour / l.prises, 2) + unite + " par prise";
+  return formatNombre(jour, 3) + unite + "/jour " + prises + (l.doseMax > 0 ? " ; maximum " + texteMax(l) : "");
+}
+
+// Rappel court sous la durée : indication, aide à la prescription et source abrégée, sans répétition.
+const SOURCES_COURTES = [[/trousseau/i, "Trousseau"], [/gpip|infectio p[ée]diatrique/i, "GPIP"], [/timone|ap-hm/i, "AP-HM"],
+  [/notice|rcp|ansm/i, "RCP"], [/\bhas\b/i, "HAS"]];
+function sourceCourte(source) {
+  const t = String(source || "");
+  const noms = SOURCES_COURTES.filter(([re]) => re.test(t)).map(([, nom]) => nom);
+  return noms.length ? noms.join(", ") : t;
+}
+function rappelDuree(l) {
+  const aide = String(l.aideDuree || "").replace(/\s*\([^()]*(trousseau|gpip)[^()]*(\([^()]*\))?[^()]*\)/gi, "").trim();
+  const source = sourceCourte(l.source);
+  return [l.contexte || (l.pathologies || []).join(", "), aide, source].filter(Boolean).join(" · ");
 }
 
 // Bornes de poids de la ligne (poidsMin, poidsMax, en kg, inclusives). Sans poids valide saisi : ligne conservée.
@@ -2111,7 +2130,8 @@ function lignesParFamille(lignes) {
     const poids = brut === -1 ? NaN : brut;
     $("reglage-durees").hidden = lignes.length === 0;
     $("choix-durees").replaceChildren(...lignes.map((l) => {
-      const enfants = [el("span", { class: "nom-duree", text: nomAffiche(l) })];
+      const court = l.molecule && !estMateriel(l) ? l.molecule.charAt(0).toUpperCase() + l.molecule.slice(1) : l.nom;
+      const enfants = [el("span", { class: "nom-duree", title: nomAffiche(l), text: court })];
       let manquant = false;
       if (aDuree(l)) {
         const actuelle = dureeChoisie(l, etat.durees);
@@ -2129,7 +2149,7 @@ function lignesParFamille(lignes) {
         enfants.push(groupeChoix([["cuillere", "Cuillère-mesure"], ["mL", "mL"]], mesureChoisie(l, poids, etat.mesures),
           (v) => { etat.mesures[l.id] = v; rendreOrdonnance(); rendreListes(); }, "Mesure pour " + l.nom));
       }
-      if (l.aideDuree) enfants.push(el("span", { class: "aide-duree", text: l.aideDuree }));
+      enfants.push(el("span", { class: "aide-duree", title: [l.aideDuree, l.source].filter(Boolean).join("\n"), text: rappelDuree(l) }));
       return el("div", { class: "ligne-duree" + (manquant ? " manquant" : "") }, enfants);
     }));
   }
@@ -2239,8 +2259,15 @@ function lignesParFamille(lignes) {
       ...fiches.map((f) => el("button", { type: "button", text: "Imprimer : " + f.nom, onclick: () => imprimerFiche(f) })),
       ...pdf.map((f) => el("a", { class: "lien-fiche", href: "fiches/pdf/" + encodeURIComponent(f.fichier), target: "_blank", rel: "noopener", text: "PDF : " + f.titre })));
     $("alertes").replaceChildren(...res.alertes.map((a) => el("li", { class: "a-" + a.niveau, text: a.texte })));
-    $("calculs").replaceChildren(...res.details.map((d) => el("li", { text: descriptionCalcul(d.ligne, d.calcul, poids) })));
-    $("bloc-calculs").hidden = res.details.length === 0;
+    // La posologie usuelle est rappelée même sans poids saisi.
+    const calculs = new Map(res.details.map((d) => [d.ligne.id, d]));
+    const doses = selection.filter(posologieUsuelle).sort(comparerLignes);
+    $("calculs").replaceChildren(...doses.map((l) => {
+      const d = calculs.get(l.id);
+      return el("li", null, [el("span", { class: "posologie", text: (l.molecule ? l.molecule.charAt(0).toUpperCase() + l.molecule.slice(1) : l.nom) + " : " + posologieUsuelle(l) }),
+        d ? el("span", { class: "calcul", text: descriptionCalcul(d.ligne, d.calcul, poids) }) : null]);
+    }));
+    $("bloc-calculs").hidden = doses.length === 0;
     rendreChoixIndication();
     majOnglets();
     majBoutonOrdonnance();
