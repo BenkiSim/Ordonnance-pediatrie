@@ -3819,6 +3819,38 @@
       ]
     },
     {
+      "id": "debridat-enfant",
+      "nom": "Trimébutine (Débridat enfant), douleurs abdominales",
+      "molecule": "trimébutine",
+      "famille": "2. Antalgiques et antipyrétiques",
+      "situation": "Alternative",
+      "ligne": "Débridat enfant 4,8 mg/mL (trimébutine) granulés pour suspension buvable : {mL} mL 3 fois par jour si douleurs abdominales, pendant {jours} jours",
+      "doseMgKg": 4.8,
+      "prises": 3,
+      "concentration": 4.8,
+      "mgParGraduation": 1.6,
+      "duree": 3,
+      "durees": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "ages": [
+        "Enfant",
+        "Adolescent"
+      ],
+      "statutAMM": "AMM",
+      "ageAMM": "à partir de 2 ans",
+      "remboursement": "À vérifier",
+      "source": "Notice et RCP Débridat enfant 4,8 mg/mL (ANSM)",
+      "statut": "À valider",
+      "aVerifier": "Posologie de la notice : 1 mL/kg/jour en 3 prises, lue sur la seringue graduée en kg. Dose maximale, poids maximal couvert par la seringue, durée et remboursement à vérifier.",
+      "pathologies": [
+        "Douleur aiguë"
+      ]
+    },
+    {
       "id": "aerius-cp",
       "nom": "Desloratadine 5 mg, 12 ans et plus",
       "molecule": "desloratadine",
