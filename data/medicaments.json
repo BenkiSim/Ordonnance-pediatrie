@@ -47,6 +47,19 @@
       "conseilsDetailles": "- Le traitement de fond se prend tous les jours, même quand l'enfant va bien. Il ne soulage pas une crise.\n- Utiliser la chambre d'inhalation pour les sprays : agiter, 1 bouffée à la fois, laisser l'enfant respirer 5 à 10 fois dans la chambre.\n- Rincer la bouche ou boire un verre d'eau après la cortisone inhalée.\n- Ventoline en cas de gêne, de toux ou de sifflement ; si elle est nécessaire plus de 2 fois par semaine, l'asthme n'est pas contrôlé : consulter.\n- Éviter le tabac dans l'entourage de l'enfant.\n- Consultation de suivi dans 1 à 3 mois pour adapter le traitement.\n- Appeler le 15 si la gêne ne cède pas après la Ventoline, si l'enfant a du mal à parler ou si ses lèvres deviennent bleues."
     },
     {
+      "nom": "Balanite",
+      "synonymes": [
+        "balanoposthite",
+        "inflammation du gland",
+        "prépuce"
+      ],
+      "categories": [
+        "Néphrologie et urologie",
+        "Infectiologie"
+      ],
+      "conseilsDetailles": "- Préparer le bain au 1/10 : 1 volume de solution antiseptique pour 9 volumes d'eau (par exemple 10 mL de solution et 90 mL d'eau), à refaire à chaque bain.\n- Baigner la verge environ 10 minutes, 3 à 4 fois par jour, pendant 3 jours.\n- Ne pas décalotter de force.\n- Ne jamais appliquer de Dakin pur sur la verge.\n- Consulter en cas de fièvre, d'impossibilité d'uriner ou de rougeur qui dépasse la verge."
+    },
+    {
       "nom": "Bouchon de cérumen",
       "synonymes": [
         "cérumen",
@@ -335,6 +348,20 @@
         "Infectiologie",
         "ORL"
       ]
+    },
+    {
+      "nom": "Panaris non collecté",
+      "synonymes": [
+        "panaris",
+        "panari",
+        "doigt infecté",
+        "périonyxis"
+      ],
+      "categories": [
+        "Infectiologie",
+        "Traumatologie"
+      ],
+      "conseilsDetailles": "- Préparer le bain au 1/10 : 1 volume de solution antiseptique pour 9 volumes d'eau (par exemple 10 mL de solution et 90 mL d'eau), à refaire à chaque bain.\n- Tremper le doigt au moins 10 minutes, 3 à 4 fois par jour.\n- Ne pas utiliser d'eau chaude : risque de brûlure.\n- L'évolution est lente : amélioration en 10 jours en moyenne.\n- Consulter sans attendre en cas de collection de pus, de douleur qui empêche de dormir, de fièvre, de traînée rouge, de doigt replié ou très gonflé.\n- Faire contrôler le doigt par le médecin."
     },
     {
       "nom": "Plaies et pansements",
@@ -4923,6 +4950,100 @@
       ]
     },
     {
+      "id": "balanite-dakin",
+      "nom": "Dakin dilué au 1/10, bains de la verge (balanite)",
+      "molecule": "hypochlorite de sodium",
+      "famille": "6. Soins locaux",
+      "situation": "Traitement de base",
+      "ligne": "Dakin Cooper stabilisé solution : bains de la verge dans la solution diluée au 1/10 (1 volume de Dakin pour 9 volumes d'eau), 3 à 4 fois par jour pendant 10 minutes, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        3,
+        5
+      ],
+      "aideDuree": "3 jours (Trousseau nov. 2026)",
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026), balanite",
+      "statut": "À valider",
+      "aVerifier": "Trousseau propose un bain de siège au Septivon (1 bouchon pour 5 L d'eau) ou l'Amukine, et contre-indique le Dakin pur ; le Dakin dilué au 1/10 est l'habitude de prescription. La notice du Dakin demande de l'employer pur. Remboursement à vérifier.",
+      "pathologies": [
+        "Balanite"
+      ],
+      "ages": []
+    },
+    {
+      "id": "panaris-dakin",
+      "nom": "Dakin dilué au 1/10, bains du doigt (panaris)",
+      "molecule": "hypochlorite de sodium",
+      "famille": "6. Soins locaux",
+      "situation": "Traitement de base",
+      "ligne": "Dakin Cooper stabilisé solution : bains du doigt dans la solution diluée au 1/10 (1 volume de Dakin pour 9 volumes d'eau), 3 à 4 fois par jour pendant 10 minutes, pendant {jours} jours",
+      "duree": 10,
+      "durees": [
+        5,
+        7,
+        10
+      ],
+      "aideDuree": "Amélioration en 10 jours en moyenne (Trousseau nov. 2026)",
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "source": "Protocoles des urgences pédiatriques de Trousseau (nov. 2026), infection des doigts",
+      "statut": "À valider",
+      "aVerifier": "Sources contradictoires : Trousseau préconise le Dakin dilué au 1/10 ; la notice du Dakin demande de l'employer pur ; un cours ECN sur les infections des parties molles déconseille les bains de Dakin dans le panaris (brûlure, surinfection). Remboursement à vérifier.",
+      "pathologies": [
+        "Panaris non collecté"
+      ],
+      "ages": []
+    },
+    {
+      "id": "balanite-exomedine",
+      "nom": "Exomédine diluée au 1/10, bains de la verge (balanite)",
+      "molecule": "hexamidine",
+      "famille": "6. Soins locaux",
+      "situation": "Alternative",
+      "ligne": "Exomédine (hexamidine) 1 pour 1000 solution : bains de la verge dans la solution diluée au 1/10 (1 volume de solution pour 9 volumes d'eau), 3 à 4 fois par jour pendant 10 minutes, pendant {jours} jours",
+      "duree": 3,
+      "durees": [
+        3,
+        5
+      ],
+      "aideDuree": "3 jours (Trousseau nov. 2026)",
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "source": "Habitude de prescription",
+      "statut": "À valider",
+      "aVerifier": "Aucune source retrouvée pour l'Exomédine dans la balanite, ni pour la dilution au 1/10 de l'hexamidine. Trousseau propose Septivon ou Amukine. Remboursement à vérifier.",
+      "pathologies": [
+        "Balanite"
+      ],
+      "ages": []
+    },
+    {
+      "id": "panaris-exomedine",
+      "nom": "Exomédine diluée au 1/10, bains du doigt (panaris)",
+      "molecule": "hexamidine",
+      "famille": "6. Soins locaux",
+      "situation": "Alternative",
+      "ligne": "Exomédine (hexamidine) 1 pour 1000 solution : bains du doigt dans la solution diluée au 1/10 (1 volume de solution pour 9 volumes d'eau), 3 à 4 fois par jour pendant 10 minutes, pendant {jours} jours",
+      "duree": 10,
+      "durees": [
+        5,
+        7,
+        10
+      ],
+      "aideDuree": "Amélioration en 10 jours en moyenne (Trousseau nov. 2026)",
+      "statutAMM": "À vérifier",
+      "remboursement": "À vérifier",
+      "source": "Habitude de prescription ; bains d'hexamidine cités par le cours ECN sur les infections des parties molles",
+      "statut": "À valider",
+      "aVerifier": "La dilution au 1/10 de l'hexamidine n'a pas de source : le cours ECN et les solutions d'hexamidine au RCP la donnent sans dilution, et diluer divise la concentration par 10. Trousseau ne cite pas l'Exomédine. Remboursement à vérifier.",
+      "pathologies": [
+        "Panaris non collecté"
+      ],
+      "ages": []
+    },
+    {
       "id": "oflocet-oe",
       "nom": "Ofloxacine auriculaire, otite externe (hors AMM)",
       "molecule": "ofloxacine",
@@ -5606,7 +5727,7 @@
       "id": "copro",
       "nom": "Coproculture",
       "type": "Biologie",
-      "ligne": "Coproculture (diarrhée glairo-sanglante, fièvre élevée ou retour de voyage)",
+      "ligne": "Coproculture",
       "pathologies": [
         "Gastro-entérite aiguë"
       ],
@@ -5759,7 +5880,7 @@
       "id": "ioa-echo",
       "nom": "Échographie de hanche",
       "type": "Imagerie",
-      "ligne": "Échographie de hanche (recherche d'épanchement)",
+      "ligne": "Échographie de hanche",
       "pathologies": [
         "Boiterie fébrile ou infection ostéo-articulaire"
       ],
@@ -5847,7 +5968,7 @@
       "id": "abdo-echo",
       "nom": "Échographie abdominale",
       "type": "Imagerie",
-      "ligne": "Échographie abdominale et pelvienne (appendicite, invagination)",
+      "ligne": "Échographie abdominale et pelvienne",
       "pathologies": [
         "Douleur abdominale aiguë"
       ],
@@ -5986,7 +6107,7 @@
       "id": "kawa-bu",
       "nom": "Bandelette urinaire (leucocyturie)",
       "type": "Biologie",
-      "ligne": "Bandelette urinaire (leucocyturie aseptique)",
+      "ligne": "Bandelette urinaire",
       "pathologies": [
         "Kawasaki"
       ],
@@ -5998,7 +6119,7 @@
       "id": "kawa-echo",
       "nom": "Échocardiographie",
       "type": "Autre examen",
-      "ligne": "Échocardiographie (coronaires)",
+      "ligne": "Échocardiographie",
       "pathologies": [
         "Kawasaki"
       ],
@@ -6023,7 +6144,7 @@
       "id": "malaise-ecg",
       "nom": "Électrocardiogramme",
       "type": "Autre examen",
-      "ligne": "Électrocardiogramme (QT corrigé)",
+      "ligne": "Électrocardiogramme",
       "pathologies": [
         "Malaise ou première convulsion non fébrile"
       ],
@@ -6087,7 +6208,7 @@
       "id": "purpnf-bu",
       "nom": "Bandelette urinaire (purpura)",
       "type": "Biologie",
-      "ligne": "Bandelette urinaire (hématurie, protéinurie)",
+      "ligne": "Bandelette urinaire",
       "pathologies": [
         "Purpura non fébrile"
       ],
