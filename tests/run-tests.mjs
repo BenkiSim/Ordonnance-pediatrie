@@ -17,7 +17,7 @@ const ctx = {};
 vm.createContext(ctx);
 const NOMS = ["arrondirAuPas", "calculerDose", "genererTexteLigne", "construireOrdonnance", "comparerLignes", "formatMg", "lirePoids",
   "descriptionCalcul", "filtrerAge", "ammDansContexte", "indexPathologies", "rechercherPathologies", "memeNom", "indexLiees",
-  "cleProduit", "groupesAnalyses", "ligneCatalogue", "texteSoins", "posologieUsuelle", "rappelDuree", "analysesExamen", "listeAnalyses", "libelleExamen", "groupesProduits", "classerFiches", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
+  "cleProduit", "groupesAnalyses", "lignesDuPack", "ligneCatalogue", "texteSoins", "posologieUsuelle", "rappelDuree", "analysesExamen", "listeAnalyses", "libelleExamen", "groupesProduits", "classerFiches", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
   "fichesPdfChoisies", "htmlFiche", "fusionnerEdition", "nomAffiche", "surfaceCorporelle", "aDuree", "optionsDuree", "dureeChoisie",
   "remplacerJours", "dureeLigneJours", "texteDuree", "genererCertificat", "ajouterJours", "formatDate", "lireDateISO", "estMateriel", "aBesoinDuPoids", "filtrerPoids",
   "lignesARetirer", "pathologiesParCategorie", "rechercherLignes", "lignesParFamille", "aGraduationKg", "dosePoids",
@@ -570,6 +570,14 @@ test("Données : catalogue des examens et des soins", () => {
 });
 test("Données : chaque fiche PDF a une source", () => {
   for (const f of fiches) assert.ok(f.source, "source absente : " + f.fichier);
+});
+test("Pack : une seule présentation par molécule, selon le poids et l'âge", () => {
+  const parId = new Map([["s", { id: "s", molecule: "paracétamol", poidsMax: 26 }], ["c", { id: "c", molecule: "paracétamol", poidsMin: 27 }], ["x", { id: "x" }], ["y", { id: "y" }]]);
+  const pack = { lignes: ["x", "s", "c", "y"] };
+  const ids = (poids, horsAge) => Array.from(M.lignesDuPack(pack, parId, poids, horsAge), (l) => l.id);
+  assert.deepEqual(ids(NaN), ["x", "s", "y"]);
+  assert.deepEqual(ids(40), ["x", "c", "y"]);
+  assert.deepEqual(ids(NaN, (l) => l.id === "s"), ["x", "c", "y"]);
 });
 test("Données : certificats complets", () => {
   assert.ok(certificats.length >= 4);

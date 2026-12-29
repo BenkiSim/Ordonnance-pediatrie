@@ -1110,6 +1110,18 @@ function rappelDuree(l) {
   return [l.contexte || (l.pathologies || []).join(", "), aide, source].filter(Boolean).join(" · ");
 }
 
+// Lignes qu'un pack coche : hors âge et hors poids écartées, puis une seule présentation par molécule
+// (la première du pack qui convient), par exemple suspension ou comprimé de paracétamol.
+function lignesDuPack(pack, parId, poids, horsAge) {
+  const molecules = new Set();
+  return (pack.lignes || []).map((id) => parId.get(id)).filter((l) => {
+    if (!l || (horsAge && horsAge(l)) || !filtrerPoids(l, poids)) return false;
+    const m = String(l.molecule || "").toLowerCase();
+    if (m && molecules.has(m)) return false;
+    molecules.add(m);
+    return true;
+  });
+}
 // Bornes de poids de la ligne (poidsMin, poidsMax, en kg, inclusives). Sans poids valide saisi : ligne conservée.
 function filtrerPoids(l, poids) {
   if (!(poids >= POIDS_MIN && poids <= POIDS_MAX)) return true;
@@ -2047,10 +2059,8 @@ function lignesParFamille(lignes) {
         bloc.append(el("div", { class: "packs" }, [el("span", { class: "titre-reglage", text: "Packs :" })].concat(packs.map((k) =>
           el("button", { type: "button", class: "bouton petit pack", title: [k.notes, k.statut !== "Validé" ? "Pack à valider" : ""].filter(Boolean).join(" ; "),
             text: k.nom, onclick: () => {
-              for (const id of k.lignes) {
-                const l = etat.parId.get(id);
-                if (l && !horsAge(l) && filtrerPoids(l, poids)) cocher(id, p);
-              }
+              // Une ligne propre au pack (hors de la pathologie) va dans les ajouts individuels, pour pouvoir la décocher.
+              for (const l of lignesDuPack(k, etat.parId, poids, horsAge)) cocher(l.id, (l.pathologies || []).some((x) => memeNom(x, p)) ? p : null);
               for (const id of k.examens || []) basculerExamen(id, true, p);
               rendre();
             } })))));
