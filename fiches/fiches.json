@@ -1,6 +1,7 @@
 {
  "fiches": [
   {"titre": "Asthme : plan d'action", "fichier": "asthme-plan-action.pdf", "categorie": "Pneumologie", "pathologies": ["Crise d'asthme"], "source": "Trousseau", "remplace": ["Crise d'asthme"]},
+  {"titre": "Asthme : plan d'action Ventoline et Solupred", "fichier": "asthme-plan-action-timone.pdf", "categorie": "Pneumologie", "pathologies": ["Crise d'asthme"], "source": "Timone-Enfants, CHU de Marseille (2015)"},
   {"titre": "Asthme : chambre d'inhalation", "fichier": "chambre-inhalation.pdf", "categorie": "Pneumologie", "pathologies": ["Crise d'asthme"], "source": "Trousseau"},
   {"titre": "Bronchiolite", "fichier": "bronchiolite.pdf", "categorie": "Pneumologie", "pathologies": ["Bronchiolite"], "source": "Trousseau", "remplace": ["Bronchiolite"]},
   {"titre": "Constipation (enfant)", "fichier": "constipation.pdf", "categorie": "Gastro-entérologie", "pathologies": ["Constipation"], "source": "Trousseau"},
