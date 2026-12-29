@@ -1,0 +1,439 @@
+{
+ "_lisezmoi": "Catalogue des examens et soins proposés à la carte dans l'onglet Bilans. Modifiable à la main ; à faire relire par un pédiatre.",
+ "biologie": [
+  {
+   "groupe": "Hématologie et hémostase",
+   "analyses": [
+    "NFS",
+    "plaquettes",
+    "réticulocytes",
+    "frottis sanguin",
+    "frottis-goutte épaisse",
+    "groupe sanguin",
+    "rhésus",
+    "RAI",
+    "test de Coombs direct",
+    "TP",
+    "TCA",
+    "fibrinogène",
+    "D-dimères"
+   ]
+  },
+  {
+   "groupe": "Inflammation et infection",
+   "analyses": [
+    "CRP",
+    "procalcitonine",
+    "VS",
+    "hémoculture",
+    "2 hémocultures",
+    "MNI-test",
+    "sérologie EBV",
+    "sérologie CMV",
+    "sérologie toxoplasmose",
+    "sérologie parvovirus B19"
+   ]
+  },
+  {
+   "groupe": "Ionogramme, rein, métabolisme",
+   "analyses": [
+    "ionogramme sanguin",
+    "urée",
+    "créatinine",
+    "calcium",
+    "phosphore",
+    "magnésium",
+    "glycémie",
+    "HbA1c",
+    "cétonémie",
+    "gaz du sang veineux",
+    "lactate",
+    "ammoniémie",
+    "acide urique",
+    "protidémie",
+    "albumine",
+    "préalbumine",
+    "bilan lipidique"
+   ]
+  },
+  {
+   "groupe": "Foie, pancréas, muscle, cœur",
+   "analyses": [
+    "ASAT",
+    "ALAT",
+    "gamma-GT",
+    "phosphatases alcalines",
+    "bilirubine totale",
+    "bilirubine totale et libre",
+    "bilirubine conjuguée",
+    "lipase",
+    "LDH",
+    "haptoglobine",
+    "CPK",
+    "troponine",
+    "BNP"
+   ]
+  },
+  {
+   "groupe": "Fer, vitamines, hormones",
+   "analyses": [
+    "ferritine",
+    "fer sérique",
+    "coefficient de saturation de la transferrine",
+    "vitamine B9",
+    "vitamine B12",
+    "25-OH vitamine D",
+    "TSH",
+    "T4 libre",
+    "cortisol"
+   ]
+  },
+  {
+   "groupe": "Immunologie, allergie, toxiques",
+   "analyses": [
+    "IgA totales",
+    "IgA anti-transglutaminase",
+    "IgG, IgA, IgM",
+    "IgE totales",
+    "IgE spécifiques trophallergènes",
+    "IgE spécifiques pneumallergènes",
+    "complément C3",
+    "complément C4",
+    "paracétamolémie",
+    "alcoolémie",
+    "plombémie",
+    "bêta-HCG"
+   ]
+  }
+ ],
+ "prelevements": [
+  "Bandelette urinaire",
+  "Bandelette urinaire et ECBU avec antibiogramme",
+  "Protéinurie et créatininurie sur échantillon",
+  "Ionogramme urinaire",
+  "Calciurie sur échantillon",
+  "Toxiques urinaires",
+  "Coproculture",
+  "Examen parasitologique des selles",
+  "Virologie des selles",
+  "PCR virus respiratoires sur prélèvement nasopharyngé",
+  "PCR Bordetella pertussis sur aspiration ou écouvillonnage nasopharyngé",
+  "Test rapide du streptocoque A",
+  "Prélèvement bactériologique de la plaie"
+ ],
+ "imagerie": [
+  {
+   "modalite": "Radiographie",
+   "sites": [
+    {
+     "nom": "Thorax",
+     "ligne": "Radiographie de thorax de face"
+    },
+    {
+     "nom": "Abdomen",
+     "ligne": "Radiographie de l'abdomen sans préparation"
+    },
+    {
+     "nom": "Bassin",
+     "ligne": "Radiographie du bassin de face"
+    },
+    {
+     "nom": "Hanches",
+     "ligne": "Radiographies du bassin de face et des deux hanches de profil"
+    },
+    {
+     "nom": "Rachis cervical",
+     "ligne": "Radiographie du rachis cervical de face et de profil"
+    },
+    {
+     "nom": "Rachis thoracolombaire",
+     "ligne": "Radiographie du rachis thoracique et lombaire de face et de profil"
+    },
+    {
+     "nom": "Rachis entier",
+     "ligne": "Radiographie du rachis entier de face et de profil"
+    },
+    {
+     "nom": "Âge osseux",
+     "ligne": "Radiographie de la main et du poignet gauches de face pour âge osseux"
+    },
+    {
+     "nom": "Clavicule",
+     "ligne": "Radiographie de la clavicule {cote} de face",
+     "cote": "f"
+    },
+    {
+     "nom": "Épaule",
+     "ligne": "Radiographie de l'épaule {cote} de face et de profil",
+     "cote": "f"
+    },
+    {
+     "nom": "Humérus",
+     "ligne": "Radiographie de l'humérus {cote} de face et de profil",
+     "cote": "m"
+    },
+    {
+     "nom": "Coude",
+     "ligne": "Radiographie du coude {cote} de face et de profil",
+     "cote": "m"
+    },
+    {
+     "nom": "Avant-bras",
+     "ligne": "Radiographie de l'avant-bras {cote} de face et de profil",
+     "cote": "m"
+    },
+    {
+     "nom": "Poignet",
+     "ligne": "Radiographie du poignet {cote} de face et de profil",
+     "cote": "m"
+    },
+    {
+     "nom": "Main",
+     "ligne": "Radiographie de la main {cote} de face et de trois quarts",
+     "cote": "f"
+    },
+    {
+     "nom": "Fémur",
+     "ligne": "Radiographie du fémur {cote} de face et de profil",
+     "cote": "m"
+    },
+    {
+     "nom": "Genou",
+     "ligne": "Radiographie du genou {cote} de face et de profil",
+     "cote": "m"
+    },
+    {
+     "nom": "Jambe",
+     "ligne": "Radiographie de la jambe {cote} de face et de profil",
+     "cote": "f"
+    },
+    {
+     "nom": "Cheville",
+     "ligne": "Radiographie de la cheville {cote} de face et de profil",
+     "cote": "f"
+    },
+    {
+     "nom": "Pied",
+     "ligne": "Radiographie du pied {cote} de face et de trois quarts",
+     "cote": "m"
+    }
+   ]
+  },
+  {
+   "modalite": "Échographie",
+   "sites": [
+    {
+     "nom": "Abdomen",
+     "ligne": "Échographie abdominale"
+    },
+    {
+     "nom": "Abdomen et pelvis",
+     "ligne": "Échographie abdominale et pelvienne"
+    },
+    {
+     "nom": "Reins et voies urinaires",
+     "ligne": "Échographie rénale et des voies urinaires"
+    },
+    {
+     "nom": "Pelvis",
+     "ligne": "Échographie pelvienne"
+    },
+    {
+     "nom": "Scrotum",
+     "ligne": "Échographie scrotale"
+    },
+    {
+     "nom": "Hanches",
+     "ligne": "Échographie de hanche"
+    },
+    {
+     "nom": "Cou",
+     "ligne": "Échographie cervicale"
+    },
+    {
+     "nom": "Thyroïde",
+     "ligne": "Échographie de la thyroïde"
+    },
+    {
+     "nom": "Thorax",
+     "ligne": "Échographie pleurale"
+    },
+    {
+     "nom": "Transfontanellaire",
+     "ligne": "Échographie transfontanellaire"
+    },
+    {
+     "nom": "Parties molles",
+     "ligne": "Échographie des parties molles [localisation]"
+    },
+    {
+     "nom": "Articulation",
+     "ligne": "Échographie articulaire [articulation]"
+    }
+   ]
+  },
+  {
+   "modalite": "TDM",
+   "sites": [
+    {
+     "nom": "Cérébrale",
+     "ligne": "TDM cérébrale"
+    },
+    {
+     "nom": "Sinus",
+     "ligne": "TDM des sinus"
+    },
+    {
+     "nom": "Rochers",
+     "ligne": "TDM des rochers"
+    },
+    {
+     "nom": "Massif facial",
+     "ligne": "TDM du massif facial"
+    },
+    {
+     "nom": "Rachis cervical",
+     "ligne": "TDM du rachis cervical"
+    },
+    {
+     "nom": "Thorax",
+     "ligne": "TDM thoracique"
+    },
+    {
+     "nom": "Abdomen et pelvis",
+     "ligne": "TDM abdomino-pelvienne"
+    },
+    {
+     "nom": "Os ou articulation",
+     "ligne": "TDM osseuse [localisation]"
+    }
+   ]
+  },
+  {
+   "modalite": "IRM",
+   "sites": [
+    {
+     "nom": "Cérébrale",
+     "ligne": "IRM cérébrale"
+    },
+    {
+     "nom": "Médullaire",
+     "ligne": "IRM médullaire"
+    },
+    {
+     "nom": "Rachis",
+     "ligne": "IRM du rachis [niveau]"
+    },
+    {
+     "nom": "Hanches",
+     "ligne": "IRM des hanches et du bassin"
+    },
+    {
+     "nom": "Genou",
+     "ligne": "IRM du genou {cote}",
+     "cote": "m"
+    },
+    {
+     "nom": "Cheville",
+     "ligne": "IRM de la cheville {cote}",
+     "cote": "f"
+    },
+    {
+     "nom": "Abdomen et pelvis",
+     "ligne": "IRM abdomino-pelvienne"
+    },
+    {
+     "nom": "Os ou articulation",
+     "ligne": "IRM ostéo-articulaire [localisation]"
+    }
+   ]
+  }
+ ],
+ "explorations": [
+  {
+   "nom": "ECG",
+   "ligne": "Électrocardiogramme"
+  },
+  {
+   "nom": "ETT",
+   "ligne": "Échocardiographie transthoracique",
+   "indication": true
+  },
+  {
+   "nom": "EEG",
+   "ligne": "Électroencéphalogramme"
+  },
+  {
+   "nom": "EFR",
+   "ligne": "Explorations fonctionnelles respiratoires"
+  }
+ ],
+ "soins": {
+  "bsi": "Bilan de soins infirmiers (BSI) pour soins infirmiers de dépendance à domicile",
+  "actes": [
+   {
+    "nom": "Pansement de plaie",
+    "texte": "pansement de la plaie"
+   },
+   {
+    "nom": "Détersion de fibrine",
+    "texte": "détersion de la fibrine et pansement de la plaie"
+   },
+   {
+    "nom": "Pansement de brûlure",
+    "texte": "pansement de brûlure"
+   },
+   {
+    "nom": "Méchage",
+    "texte": "méchage et pansement"
+   },
+   {
+    "nom": "Surveillance de suture",
+    "texte": "surveillance de la suture et pansement"
+   },
+   {
+    "nom": "Ablation des fils",
+    "texte": "ablation des fils à J[jour]"
+   },
+   {
+    "nom": "Ablation des agrafes",
+    "texte": "ablation des agrafes à J[jour]"
+   },
+   {
+    "nom": "Injection",
+    "texte": "injection de [produit et dose]"
+   },
+   {
+    "nom": "Prise de sang à domicile",
+    "texte": "prélèvement sanguin à domicile"
+   }
+  ],
+  "nettoyage": [
+   "sérum physiologique",
+   "eau et savon doux"
+  ],
+  "pansements": [
+   "interface",
+   "tulle gras",
+   "hydrocellulaire",
+   "hydrogel",
+   "alginate",
+   "hydrofibre",
+   "compresses stériles",
+   "pansement adhésif absorbant"
+  ],
+  "frequences": [
+   "tous les jours",
+   "tous les 2 jours",
+   "3 fois par semaine",
+   "2 fois par semaine"
+  ],
+  "durees": [
+   "pendant 7 jours",
+   "pendant 10 jours",
+   "pendant 15 jours",
+   "pendant 21 jours",
+   "jusqu'à cicatrisation"
+  ]
+ }
+}

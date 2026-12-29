@@ -17,7 +17,7 @@ const ctx = {};
 vm.createContext(ctx);
 const NOMS = ["arrondirAuPas", "calculerDose", "genererTexteLigne", "construireOrdonnance", "comparerLignes", "formatMg", "lirePoids",
   "descriptionCalcul", "filtrerAge", "ammDansContexte", "indexPathologies", "rechercherPathologies", "memeNom", "indexLiees",
-  "cleProduit", "posologieUsuelle", "rappelDuree", "analysesExamen", "listeAnalyses", "libelleExamen", "groupesProduits", "classerFiches", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
+  "cleProduit", "groupesAnalyses", "ligneCatalogue", "texteSoins", "posologieUsuelle", "rappelDuree", "analysesExamen", "listeAnalyses", "libelleExamen", "groupesProduits", "classerFiches", "construireExamens", "formaterBilan", "examensProposes", "cadresBilans", "fichesConseils", "fichesPdfValides",
   "fichesPdfChoisies", "htmlFiche", "fusionnerEdition", "nomAffiche", "surfaceCorporelle", "aDuree", "optionsDuree", "dureeChoisie",
   "remplacerJours", "dureeLigneJours", "texteDuree", "genererCertificat", "ajouterJours", "formatDate", "lireDateISO", "estMateriel", "aBesoinDuPoids", "filtrerPoids",
   "lignesARetirer", "pathologiesParCategorie", "rechercherLignes", "lignesParFamille", "aGraduationKg", "dosePoids",
@@ -353,6 +353,16 @@ test("Fiches : rangées par rubrique et filtrables", () => {
   const pdf = [{ titre: "Plâtre", fichier: "p.pdf", categorie: "Traumatologie et plaies" }];
   assert.deepEqual(Array.from(M.classerFiches(index, pdf, ""), (g) => g.categorie), ["Néphrologie et urologie", "Traumatologie et plaies"]);
   assert.deepEqual(Array.from(M.classerFiches(index, pdf, "gland"), (g) => g.fiches[0].titre), ["Balanite"]);
+  const remplace = [{ titre: "Bains", fichier: "b.pdf", categorie: "Autres", source: "Trousseau", remplace: ["Balanite"] }];
+  assert.deepEqual(Array.from(M.classerFiches(index, remplace, ""), (g) => g.fiches[0].titre), ["Bains"]);
+  assert.equal(M.fichesConseils(["Balanite"], index, remplace).length, 0);
+});
+test("Imagerie : côté accordé, ou à compléter", () => {
+  const f = { ligne: "Radiographie de la cheville {cote}", cote: "f" }, m = { ligne: "Radiographie du genou {cote}", cote: "m" };
+  assert.equal(M.ligneCatalogue(f, "droite"), "Radiographie de la cheville droite");
+  assert.equal(M.ligneCatalogue(m, "droite"), "Radiographie du genou droit");
+  assert.equal(M.ligneCatalogue(m, "gauche"), "Radiographie du genou gauche");
+  assert.equal(M.ligneCatalogue(m), "Radiographie du genou [droit ou gauche]");
 });
 test("Posologie usuelle et rappel de durée courts", () => {
   assert.equal(M.posologieUsuelle({ doseMgKg: 60, prises: 4, doseMax: 4000 }).startsWith("60 mg/kg/jour en 4 prises, soit 15 mg/kg par prise ; maximum "), true);
@@ -476,6 +486,7 @@ test("Points à compléter : valeurs manquantes et espaces réservés, hors iden
 const donnees = JSON.parse(await lire("data/medicaments.json"));
 const certificats = JSON.parse(await lire("data/certificats.json")).certificats;
 const fiches = JSON.parse(await lire("fiches/fiches.json")).fiches;
+const catalogue = JSON.parse(await lire("data/examens-courants.json"));
 const ids = new Set(donnees.lignes.map((l) => l.id));
 const nomsPathologies = new Set(donnees.pathologies.map((p) => p.nom));
 const groupes = new Set(donnees.examens.map((e) => e.groupe).filter(Boolean));
@@ -545,6 +556,20 @@ test("Données : chaque analyse d'un prélèvement sanguin est rangée dans un g
 });
 test("Données : au moins 10 cadres de bilan", () => {
   assert.ok(M.cadresBilans(donnees.examens).length >= 10);
+});
+test("Données : catalogue des examens et des soins", () => {
+  for (const g of catalogue.biologie) for (const a of g.analyses) assert.ok(M.GROUPES_BIOLOGIE.some(([, re]) => re.test(a)), "analyse non rangée : " + a);
+  const toutes = catalogue.biologie.flatMap((g) => g.analyses);
+  assert.equal(new Set(toutes.map((a) => a.toLowerCase())).size, toutes.length, "analyse en double");
+  assert.equal(M.groupesAnalyses(catalogue, donnees.examens).filter((g) => g.groupe === "Autres analyses").length, 0,
+    "analyse d'un cadre absente du catalogue : " + JSON.stringify(M.groupesAnalyses(catalogue, donnees.examens).at(-1).analyses));
+  assert.deepEqual(catalogue.imagerie.map((m) => m.modalite), ["Radiographie", "Échographie", "TDM", "IRM"]);
+  const soins = M.texteSoins(catalogue.soins, { bsi: true, actes: ["Détersion de fibrine"], pansements: ["hydrogel"], duree: "pendant 10 jours", ferie: true });
+  assert.equal(soins.length, 2);
+  assert.ok(soins[1].includes("détersion de la fibrine") && soins[1].includes("[fréquence à préciser]") && soins[1].includes("hydrogel"));
+});
+test("Données : chaque fiche PDF a une source", () => {
+  for (const f of fiches) assert.ok(f.source, "source absente : " + f.fichier);
 });
 test("Données : certificats complets", () => {
   assert.ok(certificats.length >= 4);
@@ -629,7 +654,7 @@ test("Export Notion : catégories des pathologies exportées", () => {
   assert.deepEqual(Array.from(r.categories), ["ORL"]);
 });
 test("Aucun tiret long dans le module ni dans les données", () => {
-  for (const [nom, texte] of [["index.html", html], ["scripts/export-notion.mjs", scriptExport], ["data/medicaments.json", JSON.stringify(donnees)], ["data/certificats.json", JSON.stringify(certificats)]]) {
+  for (const [nom, texte] of [["index.html", html], ["scripts/export-notion.mjs", scriptExport], ["data/medicaments.json", JSON.stringify(donnees)], ["data/certificats.json", JSON.stringify(certificats)], ["data/examens-courants.json", JSON.stringify(catalogue)], ["fiches/fiches.json", JSON.stringify(fiches)]]) {
     assert.ok(!texte.includes("\u2014"), "tiret long dans " + nom);
   }
 });

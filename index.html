@@ -235,6 +235,12 @@
   .ligne-fiche { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 0; border-top: 1px solid var(--bord); }
   .ligne-fiche .lien-fiche, .ligne-fiche button { flex: none; }
   #liste-autres-examens .titre-categorie { margin-top: 6px; }
+  .rubrique .choix { margin: 4px 0 8px; }
+  .rubrique > summary .nb-coches { margin-left: 8px; }
+  .rubrique .intertitre, #liste-analyses .intertitre { font-size: .78rem; text-transform: uppercase; color: var(--texte-doux); margin: 8px 0 2px; }
+  .rubrique input[type="text"] { width: 100%; min-height: 42px; margin: 4px 0 8px; }
+  .ligne-cote { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .ligne-fiche .source-fiche { display: block; font-size: .76rem; color: var(--texte-doux); }
   .ligne-duree.manquant { background: var(--orange-doux); border-radius: var(--rayon); padding-left: 8px; }
 </style>
 </head>
@@ -284,7 +290,7 @@
         <div class="onglets" id="puces" role="tablist" aria-label="Pathologies choisies"></div>
 
         <div class="pane-medicaments">
-          <details class="raccourci parcourir" id="parcourir" open>
+          <details class="raccourci parcourir" id="parcourir">
             <summary>Parcourir les pathologies <span class="discret" id="resume-parcourir"></span></summary>
             <div id="liste-categories"></div>
           </details>
@@ -300,9 +306,8 @@
 
         <div class="pane-bilans" hidden>
           <h3>Prise de sang</h3>
-          <div class="choix" id="liste-analyses"></div>
-          <h3>Autres examens</h3>
-          <div id="liste-autres-examens"></div>
+          <div id="liste-analyses"></div>
+          <div id="catalogue-examens"></div>
           <div id="examens-pathologies"></div>
           <details class="raccourci" id="raccourci-cadres">
             <summary>Ajout rapide par situation <span class="discret">(le motif n'est pas écrit sur l'ordonnance)</span></summary>
@@ -1218,8 +1223,15 @@ function ficheTexte(e) {
     : null;
 }
 
-function fichesConseils(pathologiesChoisies, index) {
-  return pathologiesChoisies.map((p) => ficheTexte(trouverPathologie(index, p))).filter(Boolean);
+// Pathologies dont la fiche texte est remplacée par une fiche PDF ("remplace" dans fiches.json).
+function fichesRemplacees(pdf) {
+  return new Set(fichesPdfValides(pdf).flatMap((f) => f.remplace || []).map(cleNom));
+}
+const SOURCE_FICHE_TEXTE = "Rédigée pour le module, à valider";
+
+function fichesConseils(pathologiesChoisies, index, pdf) {
+  const remplacees = fichesRemplacees(pdf);
+  return pathologiesChoisies.filter((p) => !remplacees.has(cleNom(p))).map((p) => ficheTexte(trouverPathologie(index, p))).filter(Boolean);
 }
 
 // Fiches PDF déposées dans fiches/pdf/ et listées dans fiches/fiches.json : { titre, fichier, pathologies }.
@@ -1256,15 +1268,17 @@ function classerFiches(index, pdf, saisie) {
     if (!groupes.has(categorie)) groupes.set(categorie, []);
     groupes.get(categorie).push(fiche);
   };
+  const remplacees = fichesRemplacees(pdf);
   for (const e of index || []) {
+    if (remplacees.has(cleNom(e.nom))) continue;
     const f = ficheTexte(e);
     const c = (e.categories || [])[0] || "Autres";
-    if (f) ajouter(RUBRIQUES_FICHES[c] || c, { titre: e.nom, type: "texte", fiche: f }, e.synonymes || []);
+    if (f) ajouter(RUBRIQUES_FICHES[c] || c, { titre: e.nom, type: "texte", fiche: f, source: SOURCE_FICHE_TEXTE }, e.synonymes || []);
   }
   for (const f of fichesPdfValides(pdf)) {
     const e = trouverPathologie(index || [], (f.pathologies || [])[0] || "");
     const c = f.categorie || (e && (e.categories || [])[0]) || "Autres";
-    ajouter(RUBRIQUES_FICHES[c] || c, { titre: f.titre, type: "pdf", fichier: f.fichier }, f.pathologies || []);
+    ajouter(RUBRIQUES_FICHES[c] || c, { titre: f.titre, type: "pdf", fichier: f.fichier, source: f.source || "Source non mentionnée" }, (f.pathologies || []).concat(f.fichier));
   }
   return [...groupes.keys()].sort((a, b) => (a === "Autres") - (b === "Autres") || a.localeCompare(b, "fr"))
     .map((categorie) => ({ categorie, fiches: groupes.get(categorie).sort((a, b) => a.titre.localeCompare(b.titre, "fr")) }));
@@ -1321,12 +1335,16 @@ const GROUPES_BIOLOGIE = [
   ["Hématologie", /\bnfs\b|plaquette|r[ée]ticulocyte|frottis|h[ée]mogramme|ferritine/i],
   ["Immuno-hématologie", /groupe sanguin|rh[ée]sus|coombs|\brai\b/i],
   ["Hémostase", /\btp\b|\btca\b|fibrinog|d-dim/i],
-  ["Inflammation et protéines", /\bcrp\b|procalcitonine|\bvs\b|vitesse de s[ée]dimentation|albumin/i],
-  ["Ionogramme et fonction rénale", /ionogramme|natr[ée]mie|kali[ée]mie|cr[ée]atinin|\bur[ée]e\b|calcium|magn[ée]s|phosphore/i],
-  ["Gaz du sang et métabolisme", /gaz du sang|lactate|glyc[ée]mie|c[ée]ton[ée]mie|ammoni/i],
+  ["Immunologie", /\biga\b|\bige\b|\bigg\b|transglutaminase|compl[ée]ment/i],
+  ["Vitamines et fer", /vitamine|\bfer s[ée]rique|saturation|plomb/i],
+  ["Inflammation et protéines", /\bcrp\b|procalcitonine|\bvs\b|vitesse de s[ée]dimentation|albumin|protid/i],
+  ["Ionogramme et fonction rénale", /ionogramme|natr[ée]mie|kali[ée]mie|cr[ée]atinin|\bur[ée]e\b|calcium|magn[ée]s|phosphore|acide urique/i],
+  ["Gaz du sang et métabolisme", /gaz du sang|lactate|glyc[ée]mie|c[ée]ton[ée]mie|ammoni|hba1c|lipidique/i],
   ["Bilan d'hémolyse", /\bldh\b|haptoglobine|bilirubine totale et libre/i],
   ["Bilan hépatique", /\basat\b|\balat\b|gamma-gt|phosphatases alcalines|bilirubin|lipase/i],
   ["Enzymes musculaires", /\bcpk\b|cr[ée]atine kinase/i],
+  ["Cœur", /troponine|\bbnp\b/i],
+  ["Hormones", /\btsh\b|\bt4\b|cortisol/i],
   ["Microbiologie", /h[ée]moculture|\bpcr\b|culture/i],
   ["Sérologies", /s[ée]rolog|mni-test/i],
   ["Toxicologie", /parac[ée]tamol[ée]mie|toxique|alcool[ée]mie/i],
@@ -1400,6 +1418,43 @@ function listeAnalyses(examens) {
     }
   }
   return [...vues.values()].sort((a, b) => rangAnalyse(a) - rangAnalyse(b));
+}
+// Analyses proposées à cocher : le catalogue, puis celles des examens de la base qui n'y sont pas.
+function groupesAnalyses(catalogue, examens) {
+  const vues = new Set();
+  const res = [];
+  for (const g of (catalogue && catalogue.biologie) || []) {
+    for (const a of g.analyses) vues.add(a.toLowerCase());
+    res.push({ groupe: g.groupe, analyses: g.analyses });
+  }
+  const autres = listeAnalyses(examens).filter((a) => !vues.has(a.toLowerCase()));
+  if (autres.length) res.push({ groupe: "Autres analyses", analyses: autres });
+  return res;
+}
+// Texte d'un examen du catalogue ; "{cote}" est accordé selon le genre ("m" : droit, "f" : droite).
+function ligneCatalogue(site, cote) {
+  const texte = cote === "gauche" ? "gauche" : cote === "droite" ? (site.cote === "f" ? "droite" : "droit")
+    : "[" + (site.cote === "f" ? "droite" : "droit") + " ou gauche]";
+  return String(site.ligne).replace("{cote}", texte);
+}
+// Ordonnance de soins infirmiers composée à partir des choix : le BSI, puis une ligne de soins.
+function texteSoins(catalogue, choix) {
+  if (!catalogue || !choix) return [];
+  const lignes = [];
+  if (choix.bsi) lignes.push(catalogue.bsi);
+  const actes = catalogue.actes.filter((a) => (choix.actes || []).includes(a.nom)).map((a) => a.texte);
+  if (!actes.length) return lignes;
+  const parties = [actes.join(", ")];
+  const lieu = String(choix.localisation || "").trim();
+  if (lieu) parties.push("localisation : " + lieu);
+  if (choix.nettoyage) parties.push("nettoyage : " + choix.nettoyage);
+  const pansements = catalogue.pansements.filter((x) => (choix.pansements || []).includes(x));
+  if (pansements.length) parties.push("pansement : " + pansements.join(", "));
+  parties.push(choix.frequence || "[fréquence à préciser]");
+  parties.push(choix.duree || "[durée à préciser]");
+  if (choix.ferie) parties.push("dimanches et jours fériés inclus");
+  lignes.push("Soins infirmiers à domicile : " + parties.join(" ; "));
+  return lignes;
 }
 // Libellé d'un examen dans l'interface : ce qui sera prescrit, pas le motif.
 function libelleExamen(e) {
@@ -1612,6 +1667,11 @@ function lignesParFamille(lignes) {
     autoIds: new Set(),
     analyses: new Map(), // analyse en minuscules -> { nom, origine }
     produit: null, // produit dont les indications sont proposées à droite
+    catalogue: {}, // examens et soins à la carte (data/examens-courants.json)
+    libres: new Map(), // examens pris au catalogue : clé -> { type, ligne, site, cote }
+    modalite: "Radiographie",
+    indicationETT: "",
+    soins: { bsi: false, actes: [], localisation: "", nettoyage: null, pansements: [], frequence: null, duree: null, ferie: false },
   };
 
   const $ = (id) => document.getElementById(id);
@@ -1705,11 +1765,15 @@ function lignesParFamille(lignes) {
   // Examens à écrire : les examens cochés, plus un prélèvement sanguin fait des analyses cochées.
   function examensSelectionnes() {
     const liste = etat.examens.filter((e) => etat.examensChoisis.has(e.id));
+    for (const [cle, x] of etat.libres) liste.push({ id: cle, type: x.type, nom: x.ligne, ordre: x.type === "Imagerie" ? 60 : x.type === "Biologie" ? 30 : 75, ligne: x.ligne });
+    texteSoins(etat.catalogue.soins, etat.soins).forEach((ligne, i) => liste.push({ id: "soins-" + i, type: "Soins infirmiers", nom: ligne, ordre: 85 + i, ligne }));
     if (etat.analyses.size) {
       const noms = [...etat.analyses.values()].map((a) => a.nom);
       liste.push({ id: "prelevement", type: "Biologie", nom: ENTETE_SANG, ordre: 0, ligne: ENTETE_SANG + " : " + noms.join(", ") });
     }
-    return liste;
+    const ett = (etat.catalogue.explorations || []).find((x) => x.indication);
+    const indication = etat.indicationETT.trim();
+    return ett && indication ? liste.map((e) => (e.ligne === ett.ligne ? Object.assign({}, e, { ligne: e.ligne + " ; indication : " + indication }) : e)) : liste;
   }
 
   function examenChoix(e, contexte) {
@@ -1727,19 +1791,121 @@ function lignesParFamille(lignes) {
     return el("label", { class: "ligne-choix" + (coche ? " coche" : ""), for: id }, [c, contenu]);
   }
 
-  function rendreAnalyses() {
-    $("liste-analyses").replaceChildren(...listeAnalyses(etat.examens).map((nom) => {
-      const coche = etat.analyses.has(nom.toLowerCase());
-      return el("button", { type: "button", "aria-pressed": String(coche), text: nom, onclick: () => { basculerAnalyse(nom, !coche, null); rendre(); } });
-    }));
-    const noeuds = [];
-    for (const [type] of TYPES_EXAMENS) {
-      const vus = new Set();
-      const liste = etat.examens.filter((e) => e.type === type && !estPrelevement(e) && !vus.has(e.ligne) && vus.add(e.ligne));
-      if (!liste.length) continue;
-      noeuds.push(section("examens|" + type, type, liste.map((e) => examenChoix(e, null)), liste.filter(examenCoche).length, false));
+  // Une ligne du catalogue est active si elle est prise au catalogue ou par un examen de la base au même texte.
+  const examensDe = (ligne) => etat.examens.filter((e) => e.ligne === ligne);
+  const actif = (cle, ligne) => etat.libres.has(cle) || examensDe(ligne).some(examenCoche);
+  function basculerLibre(cle, type, ligne, coche, detail) {
+    for (const e of examensDe(ligne)) if (examenCoche(e)) basculerExamen(e.id, false);
+    if (coche) etat.libres.set(cle, Object.assign({ type, ligne }, detail));
+    else etat.libres.delete(cle);
+  }
+  const puce = (texte, presse, onclick, titre) => el("button", { type: "button", "aria-pressed": String(presse), title: titre || "", text: texte, onclick });
+  const puces = (enfants) => el("div", { class: "choix" }, enfants);
+  const intertitre = (texte) => el("div", { class: "intertitre", text: texte });
+  function rubrique(cle, titre, nombre, noeuds) {
+    const d = el("details", { class: "raccourci rubrique" });
+    d.open = etat.sections[cle] === true;
+    d.addEventListener("toggle", () => { etat.sections[cle] = d.open; });
+    d.append(el("summary", null, [titre, nombre ? el("span", { class: "nb-coches", text: nombre + (nombre > 1 ? " cochés" : " coché") }) : null]));
+    d.append(...noeuds.filter(Boolean));
+    return d;
+  }
+  const cleImagerie = (modalite, site) => "img|" + modalite + "|" + site.nom;
+
+  function rubriqueImagerie() {
+    const modalites = etat.catalogue.imagerie || [];
+    if (!modalites.length) return null;
+    if (!modalites.some((m) => m.modalite === etat.modalite)) etat.modalite = modalites[0].modalite;
+    const choisis = [];
+    for (const m of modalites) for (const site of m.sites) {
+      const cle = cleImagerie(m.modalite, site);
+      if (actif(cle, ligneCatalogue(site, (etat.libres.get(cle) || {}).cote))) choisis.push({ m, site, cle });
     }
-    $("liste-autres-examens").replaceChildren(...noeuds);
+    const courante = modalites.find((m) => m.modalite === etat.modalite);
+    const sites = courante.sites.map((site) => {
+      const cle = cleImagerie(courante.modalite, site);
+      const ligne = ligneCatalogue(site, (etat.libres.get(cle) || {}).cote);
+      const coche = actif(cle, ligne);
+      return puce(site.nom, coche, () => { basculerLibre(cle, "Imagerie", ligne, !coche, {}); rendre(); }, ligne);
+    });
+    // Côté des membres cochés, toutes modalités confondues.
+    const cotes = choisis.filter((c) => c.site.cote).map((c) => {
+      const cote = (etat.libres.get(c.cle) || {}).cote;
+      return el("div", { class: "ligne-cote" }, [el("span", { text: c.m.modalite + " : " + c.site.nom.toLowerCase() }),
+        groupeChoix([["droite", "Droite"], ["gauche", "Gauche"]], cote, (v) => {
+          basculerLibre(c.cle, "Imagerie", ligneCatalogue(c.site, cote), false, {});
+          basculerLibre(c.cle, "Imagerie", ligneCatalogue(c.site, v), true, { cote: v });
+          rendre();
+        }, "Côté, " + c.site.nom)]);
+    });
+    return rubrique("cat|imagerie", "Imagerie", choisis.length, [
+      groupeChoix(modalites.map((m) => [m.modalite, m.modalite]), etat.modalite, (v) => { etat.modalite = v; rendreBilans(); }, "Type d'imagerie"),
+      intertitre("Localisation"), puces(sites), ...cotes]);
+  }
+
+  function rubriqueExplorations() {
+    const liste = etat.catalogue.explorations || [];
+    if (!liste.length) return null;
+    let nombre = 0, champ = null;
+    const boutons = liste.map((x) => {
+      const coche = actif("exp|" + x.nom, x.ligne);
+      if (coche) nombre++;
+      if (coche && x.indication) {
+        const input = el("input", { type: "text", value: etat.indicationETT, placeholder: "Indication de l'" + x.nom, "aria-label": "Indication de l'" + x.nom });
+        input.addEventListener("input", () => { etat.indicationETT = input.value; rendreOrdonnance(); });
+        champ = input;
+      }
+      return puce(x.nom, coche, () => { basculerLibre("exp|" + x.nom, "Autre examen", x.ligne, !coche, {}); rendre(); }, x.ligne);
+    });
+    return rubrique("cat|explorations", "ECG, ETT et explorations", nombre, [puces(boutons), champ]);
+  }
+
+  function rubriquePrelevements() {
+    const liste = etat.catalogue.prelevements || [];
+    if (!liste.length) return null;
+    let nombre = 0;
+    const boutons = liste.map((ligne) => {
+      const coche = actif("prel|" + ligne, ligne);
+      if (coche) nombre++;
+      return puce(ligne, coche, () => { basculerLibre("prel|" + ligne, "Biologie", ligne, !coche, {}); rendre(); });
+    });
+    return rubrique("cat|prelevements", "Urines, selles et prélèvements", nombre, [puces(boutons)]);
+  }
+
+  function rubriqueSoins() {
+    const cat = etat.catalogue.soins;
+    if (!cat) return null;
+    const c = etat.soins;
+    const dans = (liste, v) => (liste.includes(v) ? liste.filter((x) => x !== v) : liste.concat(v));
+    const maj = (champ, v) => { c[champ] = v; rendre(); };
+    const unique = (champ, valeurs) => puces(valeurs.map((v) => puce(v, c[champ] === v, () => maj(champ, c[champ] === v ? null : v))));
+    const lieu = el("input", { type: "text", value: c.localisation, placeholder: "Localisation (ex. avant-bras droit)", "aria-label": "Localisation des soins" });
+    lieu.addEventListener("input", () => { c.localisation = lieu.value; rendreOrdonnance(); });
+    return rubrique("cat|soins", "Soins infirmiers (IDE)", c.actes.length + (c.bsi ? 1 : 0), [
+      puces([puce("Bilan de soins infirmiers (BSI)", c.bsi, () => maj("bsi", !c.bsi), cat.bsi)]),
+      intertitre("Soins"), puces(cat.actes.map((a) => puce(a.nom, c.actes.includes(a.nom), () => maj("actes", dans(c.actes, a.nom)), a.texte))),
+      lieu,
+      intertitre("Nettoyage"), unique("nettoyage", cat.nettoyage),
+      intertitre("Pansement"), puces(cat.pansements.map((v) => puce(v, c.pansements.includes(v), () => maj("pansements", dans(c.pansements, v))))),
+      intertitre("Fréquence"), unique("frequence", cat.frequences),
+      intertitre("Durée"), unique("duree", cat.durees),
+      puces([puce("Dimanches et jours fériés inclus", c.ferie, () => maj("ferie", !c.ferie))]),
+    ]);
+  }
+
+  function rubriqueKine() {
+    const vus = new Set();
+    const liste = etat.examens.filter((e) => e.type === "Kinésithérapie" && !vus.has(e.ligne) && vus.add(e.ligne));
+    return liste.length ? rubrique("cat|kine", "Kinésithérapie", liste.filter(examenCoche).length, liste.map((e) => examenChoix(e, null))) : null;
+  }
+
+  function rendreBilans() {
+    $("liste-analyses").replaceChildren(...groupesAnalyses(etat.catalogue, etat.examens).flatMap((g) => [intertitre(g.groupe),
+      puces(g.analyses.map((nom) => {
+        const coche = etat.analyses.has(nom.toLowerCase());
+        return puce(nom, coche, () => { basculerAnalyse(nom, !coche, null); rendre(); });
+      }))]));
+    $("catalogue-examens").replaceChildren(...[rubriquePrelevements(), rubriqueImagerie(), rubriqueExplorations(), rubriqueSoins(), rubriqueKine()].filter(Boolean));
   }
 
   // Panneau de droite : les indications et durées du produit choisi dans la recherche.
@@ -1863,16 +2029,6 @@ function lignesParFamille(lignes) {
     if (etat.active && !etat.pathologiesChoisies.includes(etat.active)) etat.active = null;
     if (!etat.active && etat.pathologiesChoisies.length) etat.active = etat.pathologiesChoisies[etat.pathologiesChoisies.length - 1];
     const p = etat.active;
-    if (!p && !etat.individuelles.length) {
-      conteneur.append(el("div", { class: "accueil" }, [
-        el("strong", { text: "Pour commencer" }),
-        el("ol", null, [
-          el("li", { text: "Saisir le poids (calcul des doses) et l'âge (contrôle de l'AMM)." }),
-          el("li", { text: "Chercher une pathologie, un bilan ou un médicament, ou parcourir les pathologies par catégorie." }),
-          el("li", { text: "Cocher les lignes : l'ordonnance se rédige à côté, prête à copier." }),
-        ]),
-      ]));
-    }
     if (p) {
       const toutes = lignesDePathologie(p);
       const lignes = toutes.filter((l) => filtrerPoids(l, poids) && !estConseil(l));
@@ -2008,7 +2164,8 @@ function lignesParFamille(lignes) {
     const saisie = $("recherche-fiches").value;
     const groupes = classerFiches(etat.pathologies, etat.fichesPdf, saisie);
     $("bibliotheque-fiches").replaceChildren(...groupes.map((g) => section("fiches|" + g.categorie + (saisie ? "|recherche" : ""), g.categorie,
-      g.fiches.map((f) => el("div", { class: "ligne-fiche" }, [el("span", { text: f.titre + (f.type === "pdf" ? " (PDF)" : "") }),
+      g.fiches.map((f) => el("div", { class: "ligne-fiche" }, [el("span", null, [f.titre + (f.type === "pdf" ? " (PDF)" : ""),
+        el("span", { class: "source-fiche", text: "Source : " + f.source })]),
         f.type === "pdf" ? lienFiche(f) : el("button", { type: "button", class: "bouton petit", text: "Imprimer", onclick: () => imprimerFiche(f.fiche) })])),
       0, Boolean(saisie))));
     if (!groupes.length) $("bibliotheque-fiches").append(el("p", { class: "vide", text: "Aucune fiche." }));
@@ -2252,12 +2409,12 @@ function lignesParFamille(lignes) {
     $("liste-examens-proposes").replaceChildren(...proposes.map((e) => el("button", { type: "button",
       title: e.ligne, text: "+ " + libelleExamen(e), onclick: () => { basculerExamen(e.id, true, null); rendre(); } })));
     rendreCertificats();
-    const fiches = fichesConseils(etat.pathologiesChoisies, etat.pathologies);
+    const fiches = fichesConseils(etat.pathologiesChoisies, etat.pathologies, etat.fichesPdf);
     const pdf = fichesPdfChoisies(etat.pathologiesChoisies, etat.fichesPdf);
     $("aucune-fiche").hidden = fiches.length + pdf.length > 0;
     $("liste-fiches").replaceChildren(
       ...fiches.map((f) => el("button", { type: "button", text: "Imprimer : " + f.nom, onclick: () => imprimerFiche(f) })),
-      ...pdf.map((f) => el("a", { class: "lien-fiche", href: "fiches/pdf/" + encodeURIComponent(f.fichier), target: "_blank", rel: "noopener", text: "PDF : " + f.titre })));
+      ...pdf.map((f) => el("a", { class: "lien-fiche", href: "fiches/pdf/" + encodeURIComponent(f.fichier), target: "_blank", rel: "noopener", text: "PDF : " + f.titre + " (" + (f.source || "source non mentionnée") + ")" })));
     $("alertes").replaceChildren(...res.alertes.map((a) => el("li", { class: "a-" + a.niveau, text: a.texte })));
     // La posologie usuelle est rappelée même sans poids saisi.
     const calculs = new Map(res.details.map((d) => [d.ligne.id, d]));
@@ -2275,8 +2432,11 @@ function lignesParFamille(lignes) {
 
   // ---- Onglets Médicaments, Bilans, Certificats, Fiches conseils ----
   const ONGLETS = { medicaments: "Médicaments", bilans: "Bilans", certificats: "Certificats", fiches: "Fiches conseils" };
+  function nombreBilans() {
+    return etat.examensChoisis.size + etat.analyses.size + etat.libres.size + etat.soins.actes.length + (etat.soins.bsi ? 1 : 0);
+  }
   function majOnglets() {
-    const nombres = { medicaments: etat.selection.size, bilans: etat.examensChoisis.size + etat.analyses.size, certificats: etat.certificatsChoisis.length };
+    const nombres = { medicaments: etat.selection.size, bilans: nombreBilans(), certificats: etat.certificatsChoisis.length };
     for (const [cle, titre] of Object.entries(ONGLETS)) {
       const actif = cle === etat.onglet;
       $("tab-" + cle).textContent = titre + (nombres[cle] ? " (" + nombres[cle] + ")" : "");
@@ -2300,7 +2460,7 @@ function lignesParFamille(lignes) {
 
   let ordonnanceVisible = false;
   function majBoutonOrdonnance() {
-    const n = etat.selection.size + etat.examensChoisis.size + etat.analyses.size + etat.certificatsChoisis.length;
+    const n = etat.selection.size + nombreBilans() + etat.certificatsChoisis.length;
     $("aller-ordonnance").textContent = n ? "Voir l'ordonnance (" + n + ")" : "Voir l'ordonnance";
     $("aller-ordonnance").hidden = ordonnanceVisible || n === 0;
   }
@@ -2317,7 +2477,7 @@ function lignesParFamille(lignes) {
     rendreCategories();
     rendreMedicaments();
     rendreRaccourcis();
-    rendreAnalyses();
+    rendreBilans();
     rendreExamensPathologies();
     rendreBibliotheque();
     rendreListes();
@@ -2439,10 +2599,12 @@ function lignesParFamille(lignes) {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("menu-reglages").open) { $("menu-reglages").open = false; $("menu-reglages").querySelector("summary").focus(); } });
   $("effacer").addEventListener("click", () => {
     etat.selection.clear(); etat.pathologiesChoisies = []; etat.individuelles = []; etat.editions = {};
-    etat.analyses.clear(); etat.produit = null; $("recherche-fiches").value = ""; $("raccourci-cadres").open = false;
+    etat.analyses.clear(); etat.libres.clear(); etat.indicationETT = ""; etat.modalite = "Radiographie";
+    etat.soins = { bsi: false, actes: [], localisation: "", nettoyage: null, pansements: [], frequence: null, duree: null, ferie: false };
+    etat.sections = {}; etat.produit = null; $("recherche-fiches").value = ""; $("raccourci-cadres").open = false;
     etat.durees = {}; etat.examensChoisis.clear(); etat.origineExamens.clear(); etat.certificatsChoisis = []; etat.saisiesCertificats = {};
     etat.active = null; etat.sections = {};
-    $("parcourir").open = true; $("parcourir-medicaments").open = false;
+    $("parcourir").open = false; $("parcourir-medicaments").open = false;
     $("opt-qsp").value = ""; majResumeReglages();
     etat.mesures = {}; etat.onglet = "medicaments";
     $("poids").value = ""; $("age").value = ""; $("age-unite").value = "ans"; $("opt-conseils").checked = false;
@@ -2459,7 +2621,9 @@ function lignesParFamille(lignes) {
     charger("data/medicaments.json"),
     charger("data/certificats.json").catch(() => ({ certificats: [] })),
     charger("fiches/fiches.json").catch(() => ({ fiches: [] })),
-  ]).then(([json, certs, fiches]) => {
+    charger("data/examens-courants.json").catch(() => ({})),
+  ]).then(([json, certs, fiches, catalogue]) => {
+    etat.catalogue = catalogue;
     etat.lignes = (json.lignes || []).filter((l) => l && l.id && l.ligne);
     etat.parId = new Map(etat.lignes.map((l) => [l.id, l]));
     etat.liees = indexLiees(etat.lignes);
